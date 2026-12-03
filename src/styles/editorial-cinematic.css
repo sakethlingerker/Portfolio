@@ -254,24 +254,29 @@ p {
 
 .rail-brand-badge .brand-logo {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-end;
 }
 
-.rail-brand-badge .logo-letters {
+.rail-brand-badge .brand-logo .logo-letters {
   font-family: var(--font-display, 'Syne', sans-serif);
-  font-size: 1.45rem;
-  font-weight: 800;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-style: normal;
   color: #ffffff;
   letter-spacing: -0.02em;
+  line-height: 1;
+  text-transform: none;
+  white-space: nowrap;
 }
 
-.rail-brand-badge .logo-dot {
+.rail-brand-badge .brand-logo .logo-dot {
   display: inline-block;
-  width: 6px;
-  height: 6px;
+  width: 5.5px;
+  height: 5.5px;
   background: #F45135;
   border-radius: 50%;
-  margin-left: 2px;
+  margin-left: 3px;
+  margin-bottom: 2px;
   box-shadow: 0 0 8px rgba(244, 81, 53, 0.85);
 }
 
@@ -1417,7 +1422,7 @@ p {
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.16em;
-  color: var(--cyan);
+  color: var(--accent);
   text-transform: uppercase;
   margin-bottom: 18px;
 }
@@ -1468,9 +1473,15 @@ p {
 }
 
 .proof-assessment-item:hover {
-  border-color: rgba(0, 229, 163, 0.35);
+  border-color: rgba(244, 81, 53, 0.4);
   background: rgba(18, 25, 21, 0.9);
   transform: translateY(-2px);
+}
+
+.proof-assessment-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-color: var(--accent);
 }
 
 .proof-assessment-stat {
@@ -1490,7 +1501,7 @@ p {
 .stat-symbol {
   font-size: clamp(26px, 2.8vw, 36px);
   font-weight: 600;
-  color: var(--cyan);
+  color: var(--accent);
   margin-left: 2px;
 }
 
@@ -1515,7 +1526,7 @@ p {
   align-items: center;
   gap: 6px;
   font-size: 11px;
-  color: var(--cyan);
+  color: var(--accent);
   letter-spacing: 0.04em;
   transition: color 0.2s ease;
   white-space: nowrap;
@@ -1523,6 +1534,10 @@ p {
 
 .assessment-cta svg {
   transition: transform 0.2s ease;
+}
+
+.proof-assessment-item:hover .assessment-cta {
+  color: var(--accent-hover, #FF725E);
 }
 
 .proof-assessment-item:hover .assessment-cta svg {
@@ -1553,6 +1568,8 @@ p {
 .credentials-list {
   display: flex;
   flex-direction: column;
+  gap: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .credential-row {
@@ -1561,7 +1578,10 @@ p {
   align-items: center;
   gap: 24px;
   padding: 18px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 0;
   text-decoration: none;
   color: inherit;
   transition: background 0.2s ease, border-color 0.2s ease, padding-left 0.2s ease;
@@ -1573,7 +1593,7 @@ p {
 
 .credential-row:hover {
   background: rgba(255, 255, 255, 0.02);
-  border-bottom-color: rgba(0, 229, 163, 0.2);
+  border-bottom-color: rgba(244, 81, 53, 0.4);
   padding-left: 8px;
 }
 
@@ -1648,8 +1668,27 @@ p {
 }
 
 .credential-row:hover .credential-action {
-  color: var(--cyan);
+  color: #F45135;
   transform: translate(2px, -2px);
+}
+
+/* Explicit non-boxed styling for Selected Proof credentials */
+.proof-credentials .credentials-list {
+  gap: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.proof-credentials .credential-row {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.proof-credentials .credential-row:hover {
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom-color: rgba(244, 81, 53, 0.4);
 }
 
 
@@ -1681,7 +1720,7 @@ body.light-mode .proof-assessment-item {
 }
 
 body.light-mode .proof-assessment-item:hover {
-  border-color: rgba(0, 168, 118, 0.45);
+  border-color: rgba(244, 81, 53, 0.45);
   background: #fbfcfb;
 }
 
@@ -1711,7 +1750,7 @@ body.light-mode .credential-row {
 
 body.light-mode .credential-row:hover {
   background: #ffffff;
-  border-bottom-color: rgba(0, 168, 118, 0.4);
+  border-bottom-color: rgba(244, 81, 53, 0.4);
 }
 
 
@@ -1784,8 +1823,12 @@ body.light-mode .credential-date {
     flex-direction: column;
     align-items: flex-start;
     gap: 6px;
-    padding: 16px 36px 16px 8px;
+    padding: 16px 36px 16px 0;
     position: relative;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 0;
   }
   .credential-category {
     font-size: 10px;
@@ -2019,25 +2062,125 @@ body.light-mode .credential-date {
 }
 
 .all-projects-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  background: #121815;
-  color: var(--ink);
-  border: 1px solid var(--line-strong);
-  padding: 14px 28px;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  justify-content: center;
+  gap: 9px;
+  height: 42px;
+  padding: 0 20px;
+  background: transparent;
+  border: none;
+  color: #EDEDE8;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 11.5px;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
+  text-decoration: none;
   cursor: pointer;
-  transition: all 0.3s;
+  white-space: nowrap;
+  box-sizing: border-box;
+  isolation: isolate;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              color 0.2s ease;
+}
+
+.all-projects-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: skewX(-14deg);
+  background: rgba(14, 18, 16, 0.88);
+  border: 1px solid rgba(244, 81, 53, 0.42);
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.all-projects-btn .studio-btn-folder {
+  flex-shrink: 0;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.all-projects-btn .studio-btn-label {
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.all-projects-btn .studio-btn-arrow {
+  color: rgba(237, 237, 232, 0.85);
+  flex-shrink: 0;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
 }
 
 .all-projects-btn:hover {
-  border-color: var(--accent);
-  background: #17211c;
-  color: var(--accent);
+  transform: translateY(-2px);
+  color: #FFFFFF;
+}
+
+.all-projects-btn:hover::before {
+  border-color: #F45135;
+  background: rgba(244, 81, 53, 0.08);
+  box-shadow: 0 4px 16px rgba(244, 81, 53, 0.25),
+              0 0 10px rgba(244, 81, 53, 0.12);
+}
+
+.all-projects-btn:hover .studio-btn-folder {
+  transform: scale(1.06);
+}
+
+.all-projects-btn:hover .studio-btn-arrow {
+  color: #F45135;
+  transform: translateX(3px);
+}
+
+.all-projects-btn:active {
+  transform: translateY(0);
+}
+
+.all-projects-btn:active::before {
+  transform: skewX(-14deg) scale(0.99);
+}
+
+body.light-mode .all-projects-btn {
+  color: #1a221d;
+}
+
+body.light-mode .all-projects-btn::before {
+  background: rgba(245, 247, 245, 0.94);
+  border-color: rgba(244, 81, 53, 0.5);
+}
+
+body.light-mode .all-projects-btn:hover {
+  color: #F45135;
+}
+
+body.light-mode .all-projects-btn:hover::before {
+  background: rgba(244, 81, 53, 0.08);
+  border-color: #F45135;
+}
+
+@media (max-width: 480px) {
+  .all-projects-btn {
+    height: 40px;
+    padding: 0 16px;
+    font-size: 11px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 340px) {
+  .all-projects-btn {
+    height: 38px;
+    padding: 0 12px;
+    font-size: 10px;
+    gap: 6px;
+  }
 }
 
 /* ==========================================================================
@@ -2424,11 +2567,11 @@ body.light-mode .tools-grid span:hover {
     padding: 0 4%;
   }
 
-  .rail-brand-accents,
-  .rail-nav,
-  .rail-connector-right,
-  .rail-trailing-accents,
-  .rail-talk-wrapper {
+  .topbar .rail-brand-accents,
+  .topbar .rail-nav,
+  .topbar .rail-connector-right,
+  .topbar .rail-trailing-accents,
+  .topbar .rail-talk-wrapper {
     display: none !important;
   }
 
@@ -2597,8 +2740,13 @@ body.light-mode .tools-grid span:hover {
   .brand-monogram {
     gap: 7px;
   }
-  .brand-logo .logo-letters {
-    font-size: 1.45rem;
+  .rail-brand-badge {
+    padding: 0 13px;
+    height: 36px;
+  }
+  .brand-logo .logo-letters,
+  .rail-brand-badge .brand-logo .logo-letters {
+    font-size: 1.02rem;
   }
   .brand-name {
     font-size: 13px;
