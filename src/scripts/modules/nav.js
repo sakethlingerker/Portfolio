@@ -33,6 +33,18 @@ function setupFooterNav(currentPage) {
   const base = import.meta.env?.BASE_URL || "/";
   const normalizedBase = base.endsWith("/") ? base : `${base}/`;
 
+  const footerBrand = document.querySelector('.footer-brand-col a[data-footer-brand]');
+  if (footerBrand) {
+    footerBrand.setAttribute('href', normalizedBase);
+  }
+
+  const resumeHref = `${normalizedBase}assets/Saketh_Lingerker_8688791352.pdf`;
+  document
+    .querySelectorAll('a[data-resume-link], .footer-links-list a[href*="Saketh_Lingerker_8688791352.pdf"]')
+    .forEach((link) => {
+      link.setAttribute('href', resumeHref);
+    });
+
   const footerLinks = document.querySelectorAll('.footer-nav-col a[data-footer-link]');
 
   footerLinks.forEach((link) => {

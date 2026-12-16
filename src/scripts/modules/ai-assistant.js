@@ -173,20 +173,18 @@ function createWidgetDOM() {
   toggleBtn.setAttribute("aria-controls", "ai-assistant-drawer");
   toggleBtn.setAttribute("aria-label", `Open ${AI_BRAND_NAME} \u2014 ${AI_BRAND_SUBTITLE}`);
   toggleBtn.innerHTML = `
-    <span class="ai-toggle-shell" aria-hidden="true">
-      <span class="ai-toggle-border"></span>
-      <span class="ai-toggle-fill"></span>
-    </span>
     <span class="ai-toggle-icon-wrap" aria-hidden="true">
-      <svg class="ai-toggle-icon ai-toggle-icon-sparkle" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg class="ai-toggle-icon ai-toggle-icon-sparkle" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/>
         <path d="M5 18l.9 2.1L8 21l-2.1.9L5 24l-.9-2.1L2 21l2.1-.9L5 18z" transform="translate(0 -2)"/>
       </svg>
-      <svg class="ai-toggle-icon ai-toggle-icon-close" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <svg class="ai-toggle-icon ai-toggle-icon-close" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <line x1="18" y1="6" x2="6" y2="18"></line>
         <line x1="6" y1="6" x2="18" y2="18"></line>
       </svg>
     </span>
+    <span class="ai-toggle-label" aria-hidden="true">${escapeHtml(AI_BRAND_NAME)}</span>
+    <span id="ai-toggle-status-dot" class="ai-toggle-status-dot" data-state="ready" aria-hidden="true"></span>
     <span class="ai-toggle-tooltip" role="tooltip">${escapeHtml(AI_BRAND_NAME)} // ${escapeHtml(AI_BRAND_SUBTITLE)}</span>
   `;
 
@@ -268,6 +266,7 @@ export function initPortfolioAI() {
   const closeBtn = document.getElementById("ai-close-drawer-btn");
   const resetBtn = document.getElementById("ai-new-chat-btn");
   const statusDot = document.getElementById("ai-status-dot");
+  const toggleStatusDot = document.getElementById("ai-toggle-status-dot");
   const statusLabel = document.getElementById("ai-drawer-status");
   const contextBar = document.getElementById("ai-context-bar");
   const contextLabel = document.getElementById("ai-context-label");
@@ -281,6 +280,7 @@ export function initPortfolioAI() {
 
   function setStatusState(stateKey, text) {
     if (statusDot) statusDot.setAttribute("data-state", stateKey);
+    if (toggleStatusDot) toggleStatusDot.setAttribute("data-state", stateKey);
     if (statusLabel) {
       statusLabel.setAttribute("data-state", stateKey);
       statusLabel.textContent = text;

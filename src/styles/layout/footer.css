@@ -25,7 +25,7 @@
 
 .footer-top-row {
   display: grid;
-  grid-template-columns: 1.15fr 0.95fr 1.4fr;
+  grid-template-columns: minmax(220px, 1fr) auto auto;
   gap: 48px;
   align-items: start;
 }
@@ -84,15 +84,15 @@
   color: #F45135;
 }
 
-/* Balanced horizontal layout on desktop for the 4 page links */
+/* Single-line horizontal navigation on desktop (>= 1025px) */
 .footer-nav-links {
   list-style: none;
   padding: 0;
   margin: 0;
   display: flex;
   flex-direction: row;
-  flex-wrap: wrap;
-  gap: 12px 24px;
+  flex-wrap: nowrap;
+  gap: 12px 22px;
   align-items: center;
 }
 
@@ -118,13 +118,19 @@
   transform: translateX(2px);
 }
 
+.footer-nav-links li a:focus-visible {
+  outline: 2px solid var(--accent, #FF521B);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
 .footer-nav-links li a.active,
 .footer-nav-links li a[aria-current="page"] {
   color: var(--accent, #FF521B);
   font-weight: 500;
 }
 
-/* Balanced horizontal layout for Connect links on desktop */
+/* Compact icon-only Connect bar with distinct CV badge button */
 .footer-links-list {
   list-style: none;
   padding: 0;
@@ -132,7 +138,7 @@
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  gap: 12px 20px;
+  gap: 10px;
   align-items: center;
 }
 
@@ -142,33 +148,73 @@
 }
 
 .footer-links-list li a {
-  font-family: var(--font-body, 'Inter', sans-serif);
-  font-size: 13.5px;
-  color: #a4b5a6;
+  position: relative;
+  min-width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: #b8b5b0;
   text-decoration: none;
-  transition: color 0.2s ease, transform 0.2s ease;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
   white-space: nowrap;
+  transition: color 0.2s ease,
+              transform 0.2s var(--ease-cinematic, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.footer-links-list li a svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: block;
 }
 
 .footer-links-list li a:hover {
-  color: #F45135;
-  transform: translateX(2px);
+  color: var(--accent, #FF521B);
+  transform: translateY(-2px);
 }
 
-.footer-links-list li a i {
-  font-size: 13.5px;
-  width: 15px;
-  text-align: center;
-  color: #8b968e;
-  transition: color 0.2s ease;
-  flex-shrink: 0;
+.footer-links-list li a:focus-visible {
+  outline: 2px solid var(--accent, #FF521B);
+  outline-offset: 2px;
 }
 
-.footer-links-list li a:hover i {
-  color: #F45135;
+.footer-links-list li a[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 4px 8px;
+  background: rgba(12, 11, 10, 0.96);
+  border: 1px solid var(--border-accent, rgba(255, 82, 27, 0.35));
+  border-radius: 0;
+  color: var(--text-primary, #F5F3F0);
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+  z-index: 20;
+  transition: opacity 0.16s ease, transform 0.18s var(--ease-cinematic, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.footer-links-list li a[data-tooltip]:hover::after,
+.footer-links-list li a[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (hover: none) {
+  .footer-links-list li a[data-tooltip]::after {
+    display: none;
+  }
 }
 
 .footer-bottom-bar {
@@ -189,34 +235,34 @@
 
 /* ==========================================================================
    FLOATING BACK TO TOP BUTTON
-   Fixed circular trigger with subtle dark backdrop and coral accent
+   Harmonized with bottom-right NEXUS launcher pill
    ========================================================================== */
 .floating-back-to-top {
   position: fixed;
-  bottom: 28px;
-  right: 28px;
+  bottom: 72px;
+  right: 20px;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  background: rgba(14, 18, 15, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #c5d3c7;
+  border-radius: 999px;
+  background: rgba(18, 16, 15, 0.94);
+  border: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.12));
+  color: var(--text-secondary, #A8A29E);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 95;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  z-index: 1140;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(12px);
-  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-              visibility 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-              background 0.2s ease,
+  transform: translateY(10px);
+  transition: opacity 0.24s var(--ease-cinematic, cubic-bezier(0.16, 1, 0.3, 1)),
+              visibility 0.24s var(--ease-cinematic, cubic-bezier(0.16, 1, 0.3, 1)),
+              transform 0.24s var(--ease-cinematic, cubic-bezier(0.16, 1, 0.3, 1)),
+              background-color 0.2s ease,
               border-color 0.2s ease,
               color 0.2s ease,
               box-shadow 0.2s ease;
@@ -230,65 +276,66 @@
 }
 
 .floating-back-to-top:hover {
-  background: rgba(244, 81, 53, 0.14);
-  border-color: rgba(244, 81, 53, 0.6);
-  color: #F45135;
-  transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(244, 81, 53, 0.28);
+  background: var(--bg-surface-elevated, #181412);
+  border-color: var(--accent, #FF521B);
+  color: var(--accent, #FF521B);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .floating-back-to-top:active {
-  transform: translateY(-1px);
+  transform: translateY(0);
 }
 
 .floating-back-to-top:focus-visible {
-  outline: 2px solid #F45135;
+  outline: 2px solid var(--accent, #FF521B);
   outline-offset: 3px;
 }
 
 @media (max-width: 768px) {
   .floating-back-to-top {
-    bottom: 20px;
-    right: 20px;
-    width: 40px;
-    height: 40px;
-  }
-}
-
-@media (max-width: 375px) {
-  .floating-back-to-top {
-    bottom: 16px;
+    bottom: 68px;
     right: 16px;
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .floating-back-to-top,
+  .footer-links-list li a,
+  .footer-links-list li a[data-tooltip]::after {
+    transition: opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
   .floating-back-to-top {
-    transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
     transform: none !important;
   }
 }
 
 /* ==========================================================================
-   LAPTOP ADAPTATION (769px - 1024px)
-   Balanced column gaps and natural wrapping for narrower laptop viewports
+   TABLET & NARROW LAPTOP ADAPTATION (769px - 1024px)
+   Allows footer navigation to wrap gracefully below 1025px
    ========================================================================== */
 @media (max-width: 1024px) {
   .footer-top-row {
-    gap: 32px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 28px 36px;
   }
 
-  .footer-nav-links,
-  .footer-links-list {
+  .footer-brand-col {
+    grid-column: 1 / -1;
+  }
+
+  .footer-nav-links {
+    flex-wrap: wrap;
     gap: 10px 18px;
   }
 }
 
 /* ==========================================================================
-   MOBILE & TABLET RESPONSIVE FOOTER (<= 768px)
-   Compact 2-column grid for navigation & connect links without vertical bloat
+   MOBILE & SMALL TABLET RESPONSIVE FOOTER (<= 768px)
+   Compact 2-column grid for navigation & horizontal icon bar for connect
    ========================================================================== */
 @media (max-width: 768px) {
   .global-editorial-footer {
@@ -305,6 +352,7 @@
   }
 
   .footer-brand-col {
+    grid-column: auto;
     max-width: 100%;
     gap: 10px;
   }
@@ -313,21 +361,18 @@
     gap: 12px;
   }
 
-  /* Compact 2-column grid for navigation & connect on mobile */
-  .footer-nav-links,
-  .footer-links-list {
+  /* Compact 2-column grid for navigation on mobile */
+  .footer-nav-links {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px 16px;
   }
 
-  .footer-nav-links li,
-  .footer-links-list li {
+  .footer-nav-links li {
     min-width: 0;
   }
 
-  .footer-nav-links li a,
-  .footer-links-list li a {
+  .footer-nav-links li a {
     font-size: 13px;
     min-height: 36px;
     padding: 6px 0;
@@ -339,11 +384,11 @@
     white-space: nowrap;
   }
 
-  .footer-links-list li a i {
-    font-size: 13px;
-    width: 14px;
-    text-align: center;
-    flex-shrink: 0;
+  .footer-links-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
   .footer-bottom-bar {
@@ -368,22 +413,15 @@
     gap: 22px;
   }
 
-  .footer-nav-links,
-  .footer-links-list {
+  .footer-nav-links {
     gap: 8px 12px;
   }
 
-  .footer-nav-links li a,
-  .footer-links-list li a {
+  .footer-nav-links li a {
     font-size: 12px;
     gap: 6px;
     min-height: 34px;
     padding: 5px 0;
-  }
-
-  .footer-links-list li a i {
-    font-size: 12px;
-    width: 13px;
   }
 
   .footer-subtext {
