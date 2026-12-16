@@ -100,7 +100,7 @@ body.light-mode .project-modal-content {
 }
 
 .top-tags .project-tag {
-    background: rgba(139, 92, 246, 0.1);
+    background: rgba(255, 82, 27, 0.1);
     color: var(--accent);
     padding: 5px 12px;
     border-radius: 50px;
@@ -209,7 +209,7 @@ body.light-mode .top-tags .project-tag {
 }
 
 .project-link.secondary {
-    background-color: rgba(139, 92, 246, 0.1);
+    background-color: rgba(255, 82, 27, 0.1);
     color: var(--text);
 }
 

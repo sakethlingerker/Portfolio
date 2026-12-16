@@ -281,7 +281,66 @@
    Legacy / Backward Compatibility Mappings
    -------------------------------------------------------------------------- */
 .btn-editorial-primary {
-  composes: btn-segmented;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 24px;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  box-sizing: border-box;
+  border: none;
+  background: transparent;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  color: var(--text-primary, #F5F3F0);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-editorial-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: skewX(-14deg);
+  background: rgba(18, 16, 15, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+  transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.btn-editorial-primary:hover {
+  transform: translateY(-2px);
+  color: #FFFFFF;
+}
+
+.btn-editorial-primary:hover::before {
+  border-color: var(--accent, #FF521B);
+  background: rgba(255, 82, 27, 0.08);
+  box-shadow: 0 4px 20px rgba(255, 82, 27, 0.28),
+              0 0 10px rgba(255, 82, 27, 0.15);
+}
+
+.btn-editorial-primary:focus-visible {
+  outline: 2px solid var(--accent, #FF521B);
+  outline-offset: 4px;
+}
+
+.btn-editorial-primary:active {
+  transform: translateY(0);
 }
 
 /* --------------------------------------------------------------------------

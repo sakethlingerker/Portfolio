@@ -1,35 +1,53 @@
-/* ===== CSS Variables ===== */
+/* ===== Canonical Portfolio Design Tokens ===== */
 :root {
-  /* Font Family Tokens */
+  /* Typography Tokens */
   --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
-  --font-display: 'Syne', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --font-display: 'Syne', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
 
-  /* New "Deep Zinc" Dark Theme */
-  --navbar-bg: rgba(9, 9, 11, 0.8);
-  /* Zinc 950 with opacity */
-  --dark-bg: #09090b;
-  /* Zinc 950 - Deep Charcoal */
-  --darker-bg: #000000;
-  /* Pure Black for contrast */
-  --card-bg: #18181b;
-  /* Zinc 900 */
-  --text: #fafafa;
-  /* Zinc 50 */
-  --text-secondary: #a1a1aa;
-  /* Zinc 400 */
-  
-  /* Vibrant Accents */
-  --accent: #8b5cf6;
-  --accent-rgb: 139, 92, 246;
-  /* Violet 500 */
-  --accent-light: #d8b4fe;
-  /* Violet 300 */
-  --gradient-hero: linear-gradient(135deg, #8b5cf6, #ec4899);
-  /* Violet to Pink */
+  /* Core Dark Obsidian & Fiery-Orange System */
+  --bg-canvas: #0A0908;
+  --bg-surface: #12100F;
+  --bg-surface-elevated: #181412;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-accent: rgba(255, 82, 27, 0.35);
+  --text-primary: #F5F3F0;
+  --text-secondary: #A8A29E; /* WCAG AA readable on obsidian surfaces */
+  --text-muted: #96908B;
+  --accent: #FF521B;
+  --accent-emerald: #2EE59D; /* Metric deltas & live status only */
 
-  --success: #10b981;
+  /* Derived Accent & Motion Tokens */
+  --accent-rgb: 255, 82, 27;
+  --accent-hover: #FF725E;
+  --accent-light: #FF8C66;
+  --accent-soft: rgba(255, 82, 27, 0.12);
+  --accent-glow: rgba(255, 82, 27, 0.25);
+  --gradient-hero: linear-gradient(135deg, #FF521B, #FF725E);
   --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Compatibility Aliases for Editorial & Component Stylesheets */
+  --bg: var(--bg-canvas);
+  --dark-bg: var(--bg-canvas);
+  --darker-bg: #050404;
+  --card-bg: var(--bg-surface);
+  --navbar-bg: rgba(10, 9, 8, 0.85);
+  --text: var(--text-primary);
+  --ink: var(--text-primary);
+  --muted: var(--text-secondary);
+  --line: var(--border-hairline);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --cyan: var(--accent-emerald);
+  --cyan-soft: rgba(46, 229, 157, 0.12);
+  --lime: #d2f898;
+  --lime-soft: rgba(210, 248, 152, 0.12);
+  --proof-bg: #dfe4da;
+  --proof-ink: #162019;
+  --proof-muted: #56634f;
+  --proof-line: #b2bda8;
+  --contact-bg: #e95b43;
+  --success: var(--accent-emerald);
 }
 
 body.light-mode {
@@ -37,7 +55,7 @@ body.light-mode {
   --dark-bg: #f8faf9;
   --darker-bg: #eef2ef;
   --card-bg: #ffffff;
-  --accent: #00b87a;
+  --accent: #FF521B;
   --text: #111827;
   --text-secondary: #4b5563;
   background-color: #f8faf9;
@@ -45,6 +63,6 @@ body.light-mode {
 }
 
 body.dark {
-  background-color: var(--dark-bg);
-  color: var(--text);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
 }

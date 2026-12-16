@@ -8,7 +8,7 @@
 
 import { initGlobalNav } from "../modules/nav.js";
 import { initJourneyTimeline } from "../modules/ui.js";
-import { initCertifications } from "../modules/certifications.js";
+import { initCertifications, initAboutCredentials } from "../modules/certifications.js";
 import { initWorkbench } from "../modules/workbench.js";
 import { initScrollReveals } from "../animations/scroll-reveal.ts";
 import { setupGlobalErrorHandling } from "../modules/utils.js";
@@ -30,15 +30,12 @@ async function initAboutPage() {
   // Initialize exact 8-stage cinematic hero portrait animation & HUD frame on About page
   initCinematicHeroPortrait();
 
-  // Initialize interactive Systems Atlas
+  // Initialize dynamic Systems Atlas & Credentials Evidence before GSAP measurements
   initSystemsAtlas();
-
-  // Initialize The Journey Timeline & collapsible credential drawers
+  initAboutCredentials();
   initJourneyTimeline();
-
-  // Initialize Certifications filtering and modal inspection
   initCertifications();
-  initCredentialsFilter();
+  initAboutAskAI();
 
   // Initialize Workbench in background for Ctrl+K
   try {
@@ -47,38 +44,28 @@ async function initAboutPage() {
     console.warn("Workbench initialization warning:", err);
   }
 
-  // Initialize GSAP scroll reveals
+  // Initialize GSAP scroll reveals after dynamic DOM layout is settled
   const scrollController = initScrollReveals();
   window.scrollAnimationController = scrollController;
+  requestAnimationFrame(() => {
+    scrollController?.refresh?.();
+  });
 
   // Register Service Worker
   registerServiceWorker();
 }
 
-function initCredentialsFilter() {
-  const filterButtons = document.querySelectorAll(".cert-filter-btn");
-  const credentialRows = document.querySelectorAll(".credentials-list .credential-row");
-  if (!filterButtons.length || !credentialRows.length) return;
+function initAboutAskAI() {
+  const askBtn = document.getElementById("about-closing-ask-ai-btn");
+  if (!askBtn) return;
 
-  filterButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const filter = btn.dataset.filter;
-      filterButtons.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-
-      credentialRows.forEach((row) => {
-        const category = row.dataset.category;
-        const shouldShow = filter === "all" || category === filter;
-        row.style.display = shouldShow ? "grid" : "none";
-      });
-
-      if (
-        window.scrollAnimationController &&
-        typeof window.scrollAnimationController.refresh === "function"
-      ) {
-        window.scrollAnimationController.refresh();
-      }
-    });
+  askBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    const prompt =
+      "Give me a quick recruiter summary of Saketh's background, IIIT Hyderabad research, core technical strengths, and verified credentials.";
+    if (typeof window.openSakethAIWithPrompt === "function") {
+      window.openSakethAIWithPrompt(prompt, { page: "about" });
+    }
   });
 }
 

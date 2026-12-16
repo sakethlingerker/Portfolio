@@ -35,17 +35,17 @@ body.preloader-active {
 .loader {
     width: 80px;
     height: 70px;
-    border: 5px solid #8b5cf6;
+    border: 5px solid var(--accent, #FF521B);
     padding: 0 8px;
     box-sizing: border-box;
     background:
         linear-gradient(#ffffff 0 0) 0 0/8px 20px,
         linear-gradient(#ffffff 0 0) 100% 0/8px 20px,
         radial-gradient(farthest-side, #ffffff 90%, #0000) 0 5px/8px 8px content-box,
-        #8b5cf6;
+        var(--accent, #FF521B);
     background-repeat: no-repeat;
     animation: loader-bounce 2s infinite linear;
-    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+    box-shadow: 0 0 20px rgba(255, 82, 27, 0.3);
 }
 
 @keyframes loader-bounce {
@@ -95,7 +95,7 @@ body.preloader-active {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: rgba(139, 92, 246, 0.7);
+    background-color: rgba(255, 82, 27, 0.7);
     animation: pulse-dot 1.4s ease-in-out infinite;
 }
 

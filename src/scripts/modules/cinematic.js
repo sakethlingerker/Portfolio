@@ -1,4 +1,8 @@
-import { PORTRAIT_PARTICLES } from './portrait-particles.js';
+import {
+  PORTRAIT_PARTICLES,
+  observePortraitVisibility,
+  prefersReducedPortraitMotion,
+} from './portrait-particles.js';
 import { bindToolkitAccordion } from './skills.js';
 
 /**
@@ -177,8 +181,8 @@ export function initCinematicHeroPortrait() {
   const cinematicImg = revealLayer ? revealLayer.querySelector('.cinematic-portrait-img') : null;
 
   // Exact portrait dimensions (Display-picture.jpg)
-  const IMG_W = 7086;
-  const IMG_H = 7526;
+  const IMG_W = 1417;
+  const IMG_H = 1505;
 
   // Coordinate mapping ensuring exact alignment with object-fit: cover, object-position: center center
   function getCoverTransform(cW, cH) {
@@ -216,15 +220,72 @@ export function initCinematicHeroPortrait() {
 
   let animationStarted = false;
   let animId = null;
+  let isInViewport = true;
+  let pausedAt = null;
+  let pausedTotal = 0;
+  let stepCallback = null;
+
+  const drawStaticSettledFrame = () => {
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = canvas.offsetWidth || rect.width || 340;
+    const H =
+      canvas.offsetHeight ||
+      rect.height ||
+      Math.round(W * (window.innerWidth <= 480 ? 1.26 : (window.innerWidth <= 768 ? 1.15 : 1.06)));
+
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    canvas.style.width = `${W}px`;
+    canvas.style.height = `${H}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    const transform = getCoverTransform(W, H);
+    PORTRAIT_PARTICLES.forEach((kp) => {
+      const x = transform.mapX(kp.x);
+      const y = transform.mapY(kp.y);
+      ctx.fillStyle = '#FF521B';
+      ctx.globalAlpha = kp.isFace ? 0.28 : 0.18;
+      ctx.beginPath();
+      ctx.arc(x, y, (kp.r || 1.4) * 0.9, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+  };
+
+  const pauseLoop = () => {
+    if (animId) {
+      cancelAnimationFrame(animId);
+      animId = null;
+      pausedAt = performance.now();
+    }
+  };
+
+  const resumeLoop = () => {
+    if (!animationStarted || !stepCallback || animId || !isInViewport) return;
+    if (pausedAt !== null) {
+      pausedTotal += performance.now() - pausedAt;
+      pausedAt = null;
+    }
+    animId = requestAnimationFrame(stepCallback);
+  };
 
   const startCinematicSequence = (force = false) => {
-    if (!force && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!force && prefersReducedPortraitMotion()) {
       finalizeInstant();
+      drawStaticSettledFrame();
       return;
     }
 
     if (animationStarted) return;
     animationStarted = true;
+    pausedAt = null;
+    pausedTotal = 0;
 
     // Stage 1 initial setup
     wrapper.classList.remove('stage-2', 'stage-3', 'stage-4', 'stage-5', 'stage-6', 'stage-7', 'stage-8', 'stage-final');
@@ -308,8 +369,12 @@ export function initCinematicHeroPortrait() {
     let startTime = null;
 
     function step(timestamp) {
+      if (!isInViewport) {
+        animId = null;
+        return;
+      }
       if (!startTime) startTime = timestamp;
-      const elapsed = timestamp - startTime;
+      const elapsed = timestamp - startTime - pausedTotal;
 
       ctx.save();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -544,10 +609,17 @@ export function initCinematicHeroPortrait() {
       }
 
       ctx.restore();
-      animId = requestAnimationFrame(step);
+      if (isInViewport) {
+        animId = requestAnimationFrame(step);
+      } else {
+        animId = null;
+      }
     }
 
-    animId = requestAnimationFrame(step);
+    stepCallback = step;
+    if (isInViewport) {
+      animId = requestAnimationFrame(step);
+    }
   };
 
   // Expose restart function globally for verification and manual re-triggers
@@ -578,21 +650,19 @@ export function initCinematicHeroPortrait() {
     window.restartHeroAnimation();
   });
 
-  // Trigger once upon view
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          setTimeout(() => startCinematicSequence(false), 200);
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-
-    observer.observe(wrapper);
-  } else {
-    setTimeout(() => startCinematicSequence(false), 300);
-  }
+  // Gate requestAnimationFrame strictly to viewport & page visibility
+  observePortraitVisibility(wrapper, (visible) => {
+    isInViewport = visible;
+    if (visible) {
+      if (!animationStarted) {
+        startCinematicSequence(false);
+      } else {
+        resumeLoop();
+      }
+    } else {
+      pauseLoop();
+    }
+  });
 }
 
 

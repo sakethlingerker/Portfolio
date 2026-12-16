@@ -139,7 +139,7 @@ body.light-mode .ide-sidebar {
     width: 42px;
     height: 42px;
     border-radius: 10px;
-    background: linear-gradient(135deg, var(--accent) 0%, #a855f7 100%);
+    background: linear-gradient(135deg, var(--accent) 0%, #FF725E 100%);
     color: #ffffff;
     font-family: 'JetBrains Mono', monospace;
     font-weight: 800;
@@ -147,7 +147,7 @@ body.light-mode .ide-sidebar {
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+    box-shadow: 0 4px 12px rgba(255, 82, 27, 0.3);
 }
 
 .profile-info h4 {
@@ -246,7 +246,7 @@ body.light-mode .category-item:hover {
 }
 
 .category-item.active {
-    background: rgba(139, 92, 246, 0.15);
+    background: rgba(255, 82, 27, 0.15);
     color: var(--accent-light);
     font-weight: 600;
 }
@@ -303,7 +303,7 @@ body.light-mode .project-list-item:hover {
 }
 
 .project-list-item.active {
-    background: linear-gradient(90deg, rgba(139, 92, 246, 0.2) 0%, rgba(139, 92, 246, 0.05) 100%);
+    background: linear-gradient(90deg, rgba(255, 82, 27, 0.2) 0%, rgba(255, 82, 27, 0.05) 100%);
     border-left-color: var(--accent);
 }
 
@@ -435,14 +435,14 @@ body.light-mode .project-studio-hero {
 body.light-mode .project-title-large { color: #0f172a; }
 
 .featured-pill-badge {
-    background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%);
+    background: linear-gradient(135deg, var(--accent, #FF521B) 0%, #FF725E 100%);
     color: #ffffff;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.7rem;
     font-weight: 700;
     padding: 4px 10px;
     border-radius: 50px;
-    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+    box-shadow: 0 4px 12px rgba(255, 82, 27, 0.35);
 }
 
 .project-subtitle-text {
@@ -462,8 +462,8 @@ body.light-mode .project-subtitle-text { color: #475569; }
 }
 
 .tag-pill {
-    background: rgba(139, 92, 246, 0.12);
-    border: 1px solid rgba(139, 92, 246, 0.3);
+    background: rgba(255, 82, 27, 0.12);
+    border: 1px solid rgba(255, 82, 27, 0.3);
     color: var(--accent-light);
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
@@ -494,12 +494,12 @@ body.light-mode .tag-pill {
     align-items: center;
     gap: 8px;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
-    box-shadow: 0 6px 18px rgba(139, 92, 246, 0.35);
+    box-shadow: 0 6px 18px rgba(255, 82, 27, 0.35);
 }
 
 .btn-studio-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(139, 92, 246, 0.5);
+    box-shadow: 0 10px 25px rgba(255, 82, 27, 0.5);
 }
 
 .btn-studio-secondary {
@@ -711,8 +711,8 @@ body.light-mode .stat-val { color: var(--accent); }
 }
 
 .arch-node {
-    background: rgba(139, 92, 246, 0.08);
-    border: 1px solid rgba(139, 92, 246, 0.25);
+    background: rgba(255, 82, 27, 0.08);
+    border: 1px solid rgba(255, 82, 27, 0.25);
     border-radius: 8px;
     padding: 10px 14px;
     font-family: 'JetBrains Mono', monospace;

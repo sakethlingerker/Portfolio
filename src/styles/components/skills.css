@@ -3,8 +3,8 @@
    ========================================================================== */
 
 :root {
-  --accent-purple: #8b5cf6;
-  --accent-purple-light: rgba(139, 92, 246, 0.4);
+  --accent-purple: var(--accent, #FF521B);
+  --accent-purple-light: rgba(255, 82, 27, 0.4);
   --accent-blue: #3b82f6;
   --accent-blue-light: rgba(59, 130, 246, 0.4);
   --accent-green: #10b981;
@@ -158,7 +158,7 @@ body.light-mode .glow-sphere {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, var(--accent) 0%, rgba(139, 92, 246, 0.1) 100%);
+  background: linear-gradient(90deg, var(--accent) 0%, rgba(255, 82, 27, 0.1) 100%);
 }
 
 .skills-glowing-line .line-glow-dot {
@@ -262,12 +262,12 @@ body.light-mode .glow-sphere {
 .hub-ring {
   position: absolute;
   border-radius: 50%;
-  border: 1px dashed rgba(139, 92, 246, 0.15);
+  border: 1px dashed rgba(255, 82, 27, 0.15);
   pointer-events: none;
 }
 
 body.light-mode .hub-ring {
-  border-color: rgba(139, 92, 246, 0.08);
+  border-color: rgba(255, 82, 27, 0.08);
 }
 
 .hub-ring-outer {
@@ -287,7 +287,7 @@ body.light-mode .hub-ring {
   width: 100px;
   height: 100px;
   border-style: solid;
-  border-color: rgba(139, 92, 246, 0.05);
+  border-color: rgba(255, 82, 27, 0.05);
 }
 
 .hub-center-glass {
@@ -299,7 +299,7 @@ body.light-mode .hub-ring {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), 0 0 20px rgba(139, 92, 246, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), 0 0 20px rgba(255, 82, 27, 0.15);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -309,7 +309,7 @@ body.light-mode .hub-ring {
 body.light-mode .hub-center-glass {
   background: rgba(255, 255, 255, 0.8);
   border-color: rgba(0, 0, 0, 0.06);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04), 0 0 20px rgba(139, 92, 246, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04), 0 0 20px rgba(255, 82, 27, 0.08);
 }
 
 .hub-code-icon {
@@ -433,8 +433,8 @@ body.light-mode .hub-center-glass {
 }
 
 .card-purple:hover {
-  box-shadow: 0 25px 45px rgba(139, 92, 246, 0.22);
-  border-color: rgba(139, 92, 246, 0.3);
+  box-shadow: 0 25px 45px rgba(255, 82, 27, 0.22);
+  border-color: rgba(255, 82, 27, 0.3);
 }
 
 .card-blue:hover {
@@ -478,9 +478,9 @@ body.light-mode .hub-center-glass {
 }
 
 .bg-purple {
-  background: rgba(139, 92, 246, 0.15);
+  background: rgba(255, 82, 27, 0.15);
   color: var(--accent-purple);
-  border: 1px solid rgba(139, 92, 246, 0.25);
+  border: 1px solid rgba(255, 82, 27, 0.25);
 }
 
 .bg-blue {
@@ -555,7 +555,7 @@ body.light-mode .hub-center-glass {
 }
 
 .container-ai .skill-label-item:hover .skill-text {
-  text-shadow: 0 0 10px rgba(139, 92, 246, 0.2);
+  text-shadow: 0 0 10px rgba(255, 82, 27, 0.2);
 }
 
 .container-se .skill-label-item:hover .skill-text {
@@ -625,7 +625,7 @@ body.light-mode .hub-center-glass {
 }
 
 .toolbox-dock-card:hover {
-  border-color: rgba(139, 92, 246, 0.2);
+  border-color: rgba(255, 82, 27, 0.2);
 }
 
 .toolbox-dock-items {
@@ -677,7 +677,7 @@ body.light-mode .hub-center-glass {
 .toolbox-dock-item:hover i,
 .toolbox-dock-item:hover .toolbox-dock-svg-icon {
   transform: scale(1.1);
-  filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.3));
+  filter: drop-shadow(0 0 8px rgba(255, 82, 27, 0.3));
 }
 
 .toolbox-dock-divider {
@@ -898,11 +898,11 @@ body.light-mode .hub-center-glass {
 @keyframes hubPulse {
   0%, 100% {
     transform: scale(1);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), 0 0 20px rgba(139, 92, 246, 0.15);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), 0 0 20px rgba(255, 82, 27, 0.15);
   }
   50% {
     transform: scale(1.05);
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.22), 0 0 28px rgba(139, 92, 246, 0.28);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.22), 0 0 28px rgba(255, 82, 27, 0.28);
   }
 }
 

@@ -86,7 +86,7 @@
   background: rgba(244, 81, 53, 0.35);
 }
 
-/* Editorial Title: Let's (off-white) talk. (coral) */
+/* Editorial Title / Concrete Focus Heading */
 .contact-title {
   font-family: var(--font-display, 'Syne', sans-serif);
   font-size: clamp(3.6rem, 6.2vw, 5.8rem);
@@ -96,23 +96,141 @@
   margin: 0 0 24px 0;
 }
 
+.contact-title.contact-focus-heading {
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+
 .title-white {
   display: block;
-  color: #F1F1ED;
+  color: var(--text-primary, #F5F3F0);
 }
 
 .title-coral {
   display: block;
-  color: var(--accent, #F45135);
+  color: var(--accent, #FF521B);
 }
 
 /* Description */
 .contact-desc {
   font-size: clamp(14.5px, 1.15vw, 15.5px);
   line-height: 1.68;
-  color: #A5AAA6;
+  color: var(--text-secondary, #A8A29E);
   max-width: 460px;
-  margin: 0 0 20px 0;
+  margin: 0 0 18px 0;
+}
+
+/* Hairline Direct Channels Strip */
+.direct-channels-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 460px;
+  padding: 14px 0 18px;
+  margin-bottom: 12px;
+  border-top: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.08));
+  border-bottom: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.08));
+}
+
+.direct-email-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.direct-email-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--accent, #FF521B);
+  font-weight: 600;
+}
+
+.direct-email-value {
+  font-size: 12.5px;
+  color: var(--text-primary, #F5F3F0);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.18s ease;
+}
+
+.direct-email-value:hover {
+  color: var(--accent, #FF521B);
+}
+
+.direct-copy-btn {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--bg-surface, #12100F);
+  border: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.14));
+  color: var(--text-secondary, #A8A29E);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+
+.direct-copy-btn:hover,
+.direct-copy-btn:focus-visible {
+  border-color: var(--accent, #FF521B);
+  color: var(--text-primary, #F5F3F0);
+  background: rgba(255, 82, 27, 0.1);
+  outline: none;
+}
+
+.direct-copy-btn.is-copied {
+  border-color: rgba(46, 229, 157, 0.45);
+  color: var(--accent-emerald, #2EE59D);
+  background: rgba(46, 229, 157, 0.1);
+}
+
+.direct-copy-status {
+  margin: 2px 0 0 0;
+  font-size: 11px;
+  color: #D2CCC6;
+  line-height: 1.4;
+}
+
+.direct-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.direct-channel-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: var(--bg-surface, #12100F);
+  border: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.1));
+  color: #D2CCC6;
+  font-size: 11px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+
+.direct-channel-pill:hover,
+.direct-channel-pill:focus-visible {
+  border-color: var(--border-accent, rgba(255, 82, 27, 0.45));
+  color: var(--text-primary, #F5F3F0);
+  background: rgba(255, 82, 27, 0.08);
+  outline: none;
+}
+
+.direct-channel-ai {
+  border-color: var(--border-accent, rgba(255, 82, 27, 0.35));
+  color: var(--text-primary, #F5F3F0);
+}
+
+.direct-channel-ai .ai-sparkle {
+  color: var(--accent, #FF521B);
 }
 
 /* ==========================================================================
@@ -438,6 +556,48 @@
   padding-top: 12px;
 }
 
+/* Optional 1-Click Inquiry Topic Pills */
+.form-intent-group {
+  gap: 8px;
+}
+
+.intent-optional {
+  color: var(--text-secondary, #A8A29E);
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.inquiry-intent-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.intent-pill {
+  padding: 6px 11px;
+  border-radius: 4px;
+  background: #111714;
+  border: 1px solid #202c25;
+  color: var(--text-secondary, #A8A29E);
+  font-size: 11px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.intent-pill:hover,
+.intent-pill:focus-visible {
+  border-color: var(--border-accent, rgba(255, 82, 27, 0.5));
+  color: var(--text-primary, #F5F3F0);
+  outline: none;
+}
+
+.intent-pill.is-active {
+  background: rgba(255, 82, 27, 0.14);
+  border-color: var(--accent, #FF521B);
+  color: var(--text-primary, #F5F3F0);
+  box-shadow: 0 0 12px rgba(255, 82, 27, 0.16);
+}
+
 /* Feedback message */
 .field-feedback {
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
@@ -445,6 +605,53 @@
   color: #ef4444;
   min-height: 16px;
   line-height: 1.3;
+}
+
+/* Live Form Status & Direct Mailto Fallback */
+.contact-form-status {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 11.5px;
+  line-height: 1.5;
+  min-height: 0;
+  color: var(--text-secondary, #A8A29E);
+  transition: color 0.2s ease;
+}
+
+.contact-form-status:empty {
+  display: none;
+}
+
+.contact-form-status:not(:empty) {
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.08));
+}
+
+.contact-form-status.is-success {
+  color: var(--accent-emerald, #2EE59D);
+  border-color: rgba(46, 229, 157, 0.35);
+  background: rgba(46, 229, 157, 0.07);
+}
+
+.contact-form-status.is-error,
+.contact-form-status.is-warning {
+  color: #F5F3F0;
+  border-color: rgba(255, 82, 27, 0.4);
+  background: rgba(255, 82, 27, 0.08);
+}
+
+.contact-mailto-fallback {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--accent, #FF521B);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-mailto-fallback:hover {
+  color: #ff7a52;
 }
 
 /* ==========================================================================
@@ -697,6 +904,14 @@ body.light-mode .contact-privacy-note svg {
     margin-bottom: 18px;
   }
 
+  .contact-title.contact-focus-heading {
+    font-size: clamp(1.85rem, 6.2vw, 2.5rem);
+  }
+
+  .direct-channels-strip {
+    max-width: 100%;
+  }
+
   .contact-desc {
     max-width: 100%;
     margin-bottom: 24px;
@@ -738,6 +953,10 @@ body.light-mode .contact-privacy-note svg {
 
   .contact-title {
     font-size: clamp(2.8rem, 12vw, 3.8rem);
+  }
+
+  .contact-title.contact-focus-heading {
+    font-size: clamp(1.65rem, 7vw, 2.2rem);
   }
 
   .contact-map-graphic {
@@ -846,9 +1065,9 @@ body.light-mode .contact-privacy-note svg {
 .status-dot-pulse {
   width: 7px;
   height: 7px;
-  background: #22c55e;
+  background: var(--accent-emerald, #2EE59D);
   border-radius: 50%;
-  box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+  box-shadow: 0 0 8px rgba(46, 229, 157, 0.75);
 }
 
 .status-divider {
@@ -875,6 +1094,30 @@ body.light-mode .contact-privacy-note svg {
   background: #0e1411;
   border: 1px solid #1c2720;
   border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+.inquiry-card-interactive {
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.inquiry-card-interactive:hover,
+.inquiry-card-interactive:focus-visible {
+  border-color: var(--border-accent, rgba(255, 82, 27, 0.55));
+  background: var(--bg-surface-elevated, #181412);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.inquiry-card-cta,
+.inquiry-card-cue {
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 11px;
+  color: var(--accent, #FF521B);
+  letter-spacing: 0.04em;
 }
 
 .inquiry-icon {
@@ -934,6 +1177,40 @@ body.light-mode .inquiry-guide-section {
 body.light-mode .inquiry-card {
   background: #ffffff;
   border-color: #dbe4de;
+}
+
+body.light-mode .inquiry-card-interactive:hover,
+body.light-mode .inquiry-card-interactive:focus-visible {
+  background: #f8faf9;
+  border-color: rgba(244, 81, 53, 0.55);
+}
+
+body.light-mode .direct-channels-strip {
+  border-top-color: #dbe4de;
+  border-bottom-color: #dbe4de;
+}
+
+body.light-mode .direct-email-value {
+  color: #121915;
+}
+
+body.light-mode .direct-copy-btn,
+body.light-mode .direct-channel-pill,
+body.light-mode .intent-pill {
+  background: #ffffff;
+  border-color: #d6dfd9;
+  color: #2a3c30;
+}
+
+body.light-mode .intent-pill.is-active {
+  background: rgba(244, 81, 53, 0.1);
+  border-color: var(--accent, #F45135);
+  color: #121915;
+}
+
+body.light-mode .contact-form-status.is-error,
+body.light-mode .contact-form-status.is-warning {
+  color: #121915;
 }
 
 body.light-mode .inquiry-title {

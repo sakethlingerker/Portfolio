@@ -2,7 +2,7 @@
   "enterprise_rag": {
     "id": "enterprise_rag",
     "title": "Enterprise-Ready RAG Agent",
-    "subtitle": "An enterprise-grade Retrieval-Augmented Generation (RAG) AI agent that enables users to upload PDFs and ask natural-language questions.",
+    "subtitle": "Turns dense multi-page PDFs and arXiv papers into verifiable, page-cited answers in under 5 seconds.",
     "category": "ai-ml",
     "isFeatured": true,
     "tags": [
@@ -182,7 +182,7 @@
   "mlops": {
     "id": "mlops",
     "title": "Vehicle Insurance MLOps Pipeline",
-    "subtitle": "Production-grade automated ML training, versioning, containerization, and AWS cloud deployment pipeline.",
+    "subtitle": "Automates model training, S3 benchmark gating, and zero-downtime AWS EC2 rollouts—cutting deployment time by 85%.",
     "category": "mlops",
     "isFeatured": true,
     "tags": [
@@ -353,42 +353,42 @@
   "smart_feedback": {
     "id": "smart_feedback",
     "title": "Smart Feedback Collection & Analysis System",
-    "subtitle": "Scalable full-stack application featuring real-time feedback ingestion, MongoDB analytics, and automated reporting.",
+    "subtitle": "Turns raw user feedback into sentiment, emotion, and topic analytics with RBAC and 8 live Chart.js charts.",
     "category": "fullstack",
     "isFeatured": true,
     "tags": [
       "Full Stack",
-      "Node.js",
-      "MongoDB",
-      "Express"
+      "Python",
+      "Flask",
+      "NLP"
     ],
     "heroImage": "assets/projects/smart_feedback_system.png",
     "matchmakerKey": "engineering_backend",
     "links": {
       "github": "https://github.com/sakethlingerker/Smart-Feedback-Collection-and-Analysis-System"
     },
-    "overview": "A full-stack web application that automates user feedback collection and sentiment analysis. The system ingests user-submitted feedback through a web interface, runs an NLP pipeline (tokenization → stop-word removal → polarity scoring) for automatic sentiment classification, and presents real-time analytics through admin dashboards with interactive charts.",
-    "problem": "Organizations lack centralized, structured feedback channels with real-time sentiment metrics and automated aggregation.",
-    "solution": "Built a high-throughput Flask/Express REST API backend with NLTK sentiment preprocessing and an interactive Chart.js analytics dashboard.",
+    "overview": "A full-stack Python and Flask web platform with SQLAlchemy/SQLite persistence, JWT + bcrypt RBAC (Guest, User, Admin), and a multi-engine NLP sentiment pipeline (NLTK VADER, TextBlob, and Custom Rules keyword fallback) with emotion detection and topic extraction. Analytics update on a 30-second auto-refresh Chart.js dashboard (8 chart types) with WordCloud visuals and CSV, PDF, and JSON exports.",
+    "problem": "Organizations lack centralized, structured feedback channels with automated multi-engine sentiment, emotion, and topic analytics.",
+    "solution": "Built a Python and Flask REST API backend backed by SQLAlchemy/SQLite, JWT + bcrypt RBAC, multi-engine NLP analysis (NLTK VADER, TextBlob, Custom Rules), and a 30-second auto-refresh Chart.js + WordCloud dashboard with CSV/PDF/JSON exports.",
     "architecture": [
-      "Client Web Feedback Form",
-      "Flask REST API Backend Gateway",
-      "JWT Security & Role-Based Authorization",
-      "NLTK Tokenization & Polarity Sentiment Engine",
-      "Chart.js Real-Time Sentiment Admin Dashboard"
+      "Client Feedback Web Interface (HTML5/CSS3/JS)",
+      "Flask REST API & SQLAlchemy/SQLite Layer",
+      "JWT & bcrypt RBAC (Guest / User / Admin)",
+      "Multi-Engine NLP (NLTK VADER, TextBlob, Custom Rules)",
+      "8-Chart Chart.js & WordCloud Auto-Refresh Dashboard"
     ],
     "engineeringDecisions": [
-      "Backend Architecture: Flask-based REST API architecture with clean endpoint design for feedback CRUD and analytics.",
-      "NLP Pipeline: Built with NLTK for text preprocessing (tokenization, stop-word removal) and polarity scoring into positive/negative/neutral.",
-      "Security: Implemented JWT-based authentication with role-based authorization (admin vs. regular users).",
-      "Visualization: Interactive admin dashboard with Chart.js for real-time sentiment distribution visualization."
+      "Backend & Persistence: Python/Flask REST architecture backed by SQLAlchemy and SQLite for structured feedback storage and 450 ms average API responses.",
+      "Multi-Engine NLP Pipeline: Combined NLTK VADER, TextBlob, and Custom Rules keyword fallback with 6-emotion detection (Joy, Trust, Fear, Surprise, Sadness, Anger) and topic extraction.",
+      "Security & RBAC: Implemented stateless JWT tokens with bcrypt password hashing enforcing Guest, User, and Admin roles.",
+      "Visualization & Exports: Built a 30-second auto-refresh Chart.js dashboard (8 chart types) and WordCloud visuals with CSV, PDF, and JSON report exports."
     ],
     "keyFeatures": [
-      "Dynamic feedback collection forms",
-      "RESTful API architecture",
-      "NLTK-powered sentiment classification pipeline",
-      "JWT authentication & role-based access control",
-      "Chart.js real-time sentiment analytics dashboard"
+      "JWT + bcrypt RBAC across Guest, User, and Admin roles",
+      "Multi-engine NLP (NLTK VADER, TextBlob, Custom Rules fallback)",
+      "6-emotion detection & automated topic extraction",
+      "8 interactive Chart.js charts with 30s auto-refresh & WordCloud",
+      "CSV, PDF, and JSON analytics report exports"
     ],
     "techStackDetailed": [
       {
@@ -400,34 +400,66 @@
         "badge": "https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white"
       },
       {
-        "name": "NLTK",
-        "badge": "https://img.shields.io/badge/NLTK-2563EB?style=flat-square&logo=python&logoColor=white"
+        "name": "SQLAlchemy",
+        "badge": "https://img.shields.io/badge/SQLAlchemy-D71F00?style=flat-square&logo=python&logoColor=white"
       },
       {
-        "name": "JavaScript",
-        "badge": "https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black"
+        "name": "SQLite",
+        "badge": "https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white"
+      },
+      {
+        "name": "JWT",
+        "badge": "https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white"
+      },
+      {
+        "name": "bcrypt",
+        "badge": "https://img.shields.io/badge/bcrypt-2F363D?style=flat-square&logo=letsencrypt&logoColor=white"
+      },
+      {
+        "name": "NLTK VADER",
+        "badge": "https://img.shields.io/badge/NLTK_VADER-2563EB?style=flat-square&logo=python&logoColor=white"
+      },
+      {
+        "name": "TextBlob",
+        "badge": "https://img.shields.io/badge/TextBlob-0EA5E9?style=flat-square&logo=python&logoColor=white"
       },
       {
         "name": "Chart.js",
         "badge": "https://img.shields.io/badge/Chart.js-FF6384?style=flat-square&logo=chartdotjs&logoColor=white"
+      },
+      {
+        "name": "WordCloud",
+        "badge": "https://img.shields.io/badge/WordCloud-6366F1?style=flat-square&logo=python&logoColor=white"
+      },
+      {
+        "name": "HTML5",
+        "badge": "https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white"
+      },
+      {
+        "name": "CSS3",
+        "badge": "https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white"
+      },
+      {
+        "name": "JavaScript",
+        "badge": "https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black"
       }
     ],
-    "challenges": "Optimizing MongoDB / database aggregation queries to prevent bottlenecks under heavy concurrent submission loads.",
+    "challenges": "Maintaining consistent sentiment accuracy across informal feedback while keeping SQLite queries and dashboard refreshes responsive for 75+ concurrent users.",
     "quantifiableImpact": [
       {
-        "value": "92%",
-        "label": "Sentiment classification accuracy"
+        "value": "92.3%",
+        "label": "Reported sentiment accuracy"
       },
       {
-        "value": "70%",
-        "label": "Reduction in manual feedback processing"
+        "value": "450 ms",
+        "label": "Average API response time"
       },
       {
-        "value": "3",
-        "label": "Classification categories (pos/neg/neutral)"
+        "value": "8 Charts",
+        "label": "30s auto-refresh & CSV/PDF/JSON exports"
       }
     ],
-    "lessonsLearned": "Gained deep experience in schema indexing strategies and REST API rate limiting best practices.",
+    "lessonsLearned": "Combining lexicon-based scoring (NLTK VADER) with TextBlob and deterministic keyword fallback balances accuracy and low-latency 1.8s analysis.",
     "relatedProjectIds": [
       "cloudcast",
       "ats_resume",
@@ -440,85 +472,91 @@
         "category": "INGESTION",
         "tech": [
           "HTML5",
-          "JavaScript",
-          "REST Client"
+          "CSS3",
+          "JavaScript"
         ],
         "inputs": "User feedback submissions, ratings, and submission timestamps",
-        "outputs": "Validated feedback payload",
-        "responsibility": "Captures user input through responsive web interface with form validation.",
-        "engineeringDecision": "Implemented client-side sanitization and asynchronous submission to prevent form resubmissions and handle burst feedback."
+        "outputs": "Validated JSON feedback payload",
+        "responsibility": "Captures user input through a responsive HTML5/CSS3/JS interface with client-side validation.",
+        "engineeringDecision": "Implemented client-side validation and asynchronous Fetch submission to prevent duplicate form posts."
       },
       {
         "stageNumber": 2,
-        "name": "API Gateway & Endpoint Routing",
+        "name": "Flask REST API & SQLAlchemy/SQLite Storage",
         "category": "BACKEND",
         "tech": [
-          "Flask RESTful",
-          "Python"
+          "Python",
+          "Flask",
+          "SQLAlchemy",
+          "SQLite"
         ],
-        "inputs": "Client HTTP POST requests",
-        "outputs": "Structured feedback transaction objects",
-        "responsibility": "Routes feedback transactions to processing pipeline and manages endpoint lifecycles.",
-        "engineeringDecision": "Structured REST endpoints with separation of concerns: collection (/api/feedback), analytics (/api/analytics), and user auth."
+        "inputs": "Client HTTP requests and authenticated admin queries",
+        "outputs": "Persisted SQLite records and JSON API responses (~450 ms avg)",
+        "responsibility": "Routes feedback collection, analytics queries, and export endpoints with ORM persistence.",
+        "engineeringDecision": "Used Flask with SQLAlchemy over SQLite to separate collection, analytics, and report export routes cleanly."
       },
       {
         "stageNumber": 3,
-        "name": "JWT Security & RBAC Layer",
+        "name": "JWT Security & bcrypt RBAC Layer",
         "category": "SECURITY",
         "tech": [
-          "PyJWT",
-          "Bcrypt"
+          "JWT",
+          "bcrypt",
+          "Python"
         ],
-        "inputs": "Authorization Bearer tokens and session headers",
-        "outputs": "Authenticated admin/user context",
-        "responsibility": "Enforces role-based access control distinguishing general users from administrators.",
-        "engineeringDecision": "Employed stateless JWT authentication with encrypted tokens to secure admin analytics endpoints without server-side session overhead."
+        "inputs": "User credentials and Authorization Bearer tokens",
+        "outputs": "Verified Guest, User, or Admin role context",
+        "responsibility": "Enforces three-tier role-based access control (Guest, User, Admin) across submission and analytics endpoints.",
+        "engineeringDecision": "Combined bcrypt password hashing with stateless JWT tokens to protect Admin analytics and export routes."
       },
       {
         "stageNumber": 4,
-        "name": "NLP Preprocessing & Normalization",
+        "name": "Multi-Engine Sentiment & Emotion Pipeline",
         "category": "NLP PIPELINE",
         "tech": [
-          "NLTK",
-          "Python"
+          "NLTK VADER",
+          "TextBlob",
+          "Custom Rules"
         ],
-        "inputs": "Raw multi-sentence feedback text",
-        "outputs": "Tokenized, lemmatized text streams without stop-words",
-        "responsibility": "Executes tokenization, stop-word elimination, and case folding.",
-        "engineeringDecision": "Used customized NLTK stop-word lists tailored to product reviews, ensuring domain keywords are retained."
+        "inputs": "Raw feedback text strings",
+        "outputs": "Sentiment polarity (positive/negative/neutral), 6 emotion scores, and extracted topics",
+        "responsibility": "Runs NLTK VADER, TextBlob, and Custom Rules keyword fallback alongside Joy/Trust/Fear/Surprise/Sadness/Anger emotion detection and topic extraction in ~1.8s.",
+        "engineeringDecision": "Layered NLTK VADER and TextBlob with a Custom Rules keyword fallback to reach 92.3% reported sentiment accuracy."
       },
       {
         "stageNumber": 5,
-        "name": "Polarity Scoring & Sentiment Classification",
-        "category": "CLASSIFICATION",
+        "name": "WordCloud & Aggregation Analytics Engine",
+        "category": "ANALYTICS",
         "tech": [
-          "NLTK VADER / Classifier",
-          "Python"
+          "WordCloud",
+          "Python",
+          "SQLAlchemy"
         ],
-        "inputs": "Cleaned feedback token streams",
-        "outputs": "Compound sentiment polarity scores (-1.0 to +1.0) & 3-class label (positive/negative/neutral)",
-        "responsibility": "Classifies feedback into sentiment categories with 92% accuracy.",
-        "engineeringDecision": "Implemented lexicon-based polarity scoring combined with rule-based heuristics to handle negations and sentiment modifiers efficiently."
+        "inputs": "Classified sentiment, emotion, and topic records",
+        "outputs": "Aggregated chart datasets, WordCloud visuals, and exportable tables",
+        "responsibility": "Aggregates sentiment distributions, emotion trends, and keyword frequencies across time windows.",
+        "engineeringDecision": "Generated server-side WordCloud visuals and pre-aggregated metrics to keep dashboard loads near 2.5s."
       },
       {
         "stageNumber": 6,
-        "name": "Real-Time Visual Analytics Dashboard",
+        "name": "30s Auto-Refresh Dashboard & Exports",
         "category": "VISUALIZATION",
         "tech": [
           "Chart.js",
-          "Flask REST API"
+          "JavaScript",
+          "CSV / PDF / JSON"
         ],
-        "inputs": "Aggregated sentiment records and temporal slices",
-        "outputs": "Interactive sentiment distribution and trend charts",
-        "responsibility": "Renders dynamic sentiment breakdown charts, reducing manual analysis by 70%.",
-        "engineeringDecision": "Utilized Chart.js for lightweight client-side chart re-renders, enabling managers to filter trends across custom time ranges."
+        "inputs": "Aggregated analytics payloads",
+        "outputs": "8 interactive Chart.js charts (30s auto-refresh) and CSV/PDF/JSON downloads",
+        "responsibility": "Renders 8 interactive chart views with 30-second auto-refresh and downloadable CSV, PDF, and JSON reports.",
+        "engineeringDecision": "Used Chart.js with scheduled 30-second polling and multi-format export endpoints so reviewers can inspect or export reports without manual refreshes."
       }
     ]
   },
   "ats_resume": {
     "id": "ats_resume",
     "title": "ATS Resume Expert Pro",
-    "subtitle": "AI-powered ATS scanner and resume optimizer leveraging Google Gemini 2.5 for job description alignment.",
+    "subtitle": "Scores PDF resumes against target job descriptions and surfaces missing skills—boosting shortlisting rates by 40%.",
     "category": "ai-ml",
     "isFeatured": true,
     "tags": [
@@ -594,16 +632,16 @@
     "architectureStages": [
       {
         "stageNumber": 1,
-        "name": "Multi-Format PDF Resume Extraction",
+        "name": "Digital PDF Resume Extraction",
         "category": "INGESTION",
         "tech": [
-          "PyMuPDF",
+          "PyMuPDF (fitz)",
           "Python"
         ],
-        "inputs": "Raw user-uploaded candidate resume PDFs",
-        "outputs": "Extracted plain text stream preserving structural hierarchy",
-        "responsibility": "Extracts resume text while preserving sections, headings, and bullet points.",
-        "engineeringDecision": "Chose PyMuPDF for fast, resilient extraction across single and multi-column resume layouts without text scrambling."
+        "inputs": "User-uploaded digital PDF resume file",
+        "outputs": "Extracted plain-text stream preserving structural hierarchy",
+        "responsibility": "Extracts clean plain text from digital PDF resumes using PyMuPDF (fitz); scanned-PDF OCR is not included.",
+        "engineeringDecision": "Chose PyMuPDF (fitz) for fast digital PDF extraction without OCR overhead or Stage 01 API caching."
       },
       {
         "stageNumber": 2,
@@ -675,7 +713,7 @@
   "crop_yield": {
     "id": "crop_yield",
     "title": "Crop Yield Prediction Model",
-    "subtitle": "Deep Learning agricultural yield prediction using Neural Networks, weather telemetry, and soil metrics.",
+    "subtitle": "Classifies 22 crop classes at 97% accuracy from 7 soil nutrient and climate inputs via a Flask /predict API.",
     "category": "ai-ml",
     "isFeatured": false,
     "tags": [
@@ -689,28 +727,27 @@
     "links": {
       "github": "https://github.com/sakethlingerker/Minor-Project"
     },
-    "overview": "A deep neural network (DNN) model that predicts crop yield with 97% accuracy using agricultural and environmental input features. The model is trained on a Feed-Forward Neural Network architecture and considers soil nutrients (NPK levels), environmental factors (temperature, humidity, rainfall, pH), enabling farmers to make data-driven farming and resource-management decisions.",
-    "problem": "Unpredictable climate conditions and unoptimized fertilizer usage cause significant crop yield variance for farmers.",
-    "solution": "Engineered a TensorFlow/Keras deep neural network that analyzes 7 agricultural features (NPK levels, temperature, humidity, rainfall, pH) to forecast harvest yields.",
+    "overview": "A TensorFlow/Keras neural network model (titled Crop Yield Prediction Model in the portfolio) that classifies 22 crop classes with 97% accuracy from 7 normalized soil and climate inputs (N, P, K, temperature, humidity, soil pH, rainfall), served through a Flask /predict REST endpoint.",
+    "problem": "Selecting suitable crops under varying soil nutrient profiles and regional weather conditions requires multi-variable classification rather than manual guesswork.",
+    "solution": "Engineered a TensorFlow/Keras neural network normalized with Scikit-Learn MinMaxScaler and exposed via a Flask /predict REST endpoint to classify 22 crop classes from 7 soil and climate inputs.",
     "architecture": [
-      "Multivariate Dataset Cleaning & Preprocessing",
-      "Feature Normalization & Min-Max Scaling",
-      "Feed-Forward Deep Neural Network (DNN)",
-      "Flask REST API Inference Backend",
-      "Client Yield Prediction Interface"
+      "Agricultural Dataset Cleaning & Preprocessing",
+      "MinMaxScaler Feature Normalization (7 Inputs)",
+      "TensorFlow / Keras 22-Class Neural Network",
+      "Flask /predict REST API Endpoint",
+      "Crop Recommendation Web Interface"
     ],
     "engineeringDecisions": [
-      "Model: Feed-Forward Neural Network built with TensorFlow/Keras handling multi-feature inputs (NPK, temperature, humidity, rainfall, pH).",
-      "Data Engineering: Feature engineering and preprocessing pipeline for diverse input types; handled missing values and normalization.",
-      "Deployment: Flask-based REST API for real-time inference and web interaction.",
-      "Scalability: Model architecture designed for extensibility supporting GPS-based field predictions."
+      "Model: TensorFlow/Keras neural network performing 22-class crop classification/recommendation from 7 soil and climate features (N, P, K, temperature, humidity, soil pH, rainfall).",
+      "Preprocessing: Normalized disparate input scales (soil pH vs. rainfall) using Scikit-Learn MinMaxScaler fit on training folds.",
+      "Deployment: Exposed a Flask REST /predict endpoint with HTML5/CSS3/JavaScript client interface for real-time crop classification."
     ],
     "keyFeatures": [
-      "Multivariate Deep Neural Network model",
-      "7 input features (NPK, temp, humidity, rain, pH)",
-      "97% crop yield prediction accuracy",
-      "Flask REST API real-time inference endpoint",
-      "Precision agriculture decision support"
+      "22-class TensorFlow/Keras crop classification model",
+      "7 soil & climate inputs (N, P, K, temp, humidity, pH, rainfall)",
+      "97% reported classification accuracy",
+      "Scikit-Learn MinMaxScaler feature normalization",
+      "Flask /predict REST endpoint & web UI"
     ],
     "techStackDetailed": [
       {
@@ -726,6 +763,10 @@
         "badge": "https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white"
       },
       {
+        "name": "Scikit-Learn",
+        "badge": "https://img.shields.io/badge/Scikit_Learn-F7931E?style=flat-square&logo=scikit-learn&logoColor=white"
+      },
+      {
         "name": "Flask",
         "badge": "https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white"
       },
@@ -734,22 +775,22 @@
         "badge": "https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white"
       }
     ],
-    "challenges": "Handling noisy historical weather records and scaling disparate environmental units effectively.",
+    "challenges": "Scaling heterogeneous soil nutrient and climate units (such as pH vs. rainfall) consistently across training and Flask inference.",
     "quantifiableImpact": [
       {
         "value": "97%",
-        "label": "Prediction accuracy"
+        "label": "Classification accuracy"
       },
       {
-        "value": "~25%",
-        "label": "Potential improvement in resource planning"
+        "value": "22",
+        "label": "Crop classes predicted"
       },
       {
         "value": "7",
-        "label": "Input features (NPK, temp, humidity, rain, pH)"
+        "label": "Soil & climate inputs (NPK, temp, humidity, pH, rain)"
       }
     ],
-    "lessonsLearned": "Mastered regularization hyperparameter tuning in deep neural networks.",
+    "lessonsLearned": "Serializing MinMaxScaler alongside Keras model weights prevents training-serving skew during live /predict inference.",
     "relatedProjectIds": [
       "flight_fare",
       "mlops",
@@ -764,10 +805,10 @@
           "Pandas",
           "Python"
         ],
-        "inputs": "Historical multi-region agricultural yield and weather records",
-        "outputs": "Consolidated tabular data frames",
-        "responsibility": "Ingests raw records containing soil chemistry, rainfall, temperature, and crop yields.",
-        "engineeringDecision": "Built automated data loaders with schema checks to merge environmental sensor logs with historical crop harvest statistics."
+        "inputs": "Labeled soil nutrient and climate records across 22 crop classes",
+        "outputs": "Consolidated tabular dataframe",
+        "responsibility": "Loads soil chemistry (N, P, K, pH) and weather readings (temperature, humidity, rainfall) with crop labels.",
+        "engineeringDecision": "Structured schema checks with Pandas before splitting features and 22-class crop labels."
       },
       {
         "stageNumber": 2,
@@ -777,10 +818,10 @@
           "Pandas",
           "NumPy"
         ],
-        "inputs": "Raw tabular dataset with potential missing entries",
-        "outputs": "Cleaned dataset with imputed values and outlier boundaries",
-        "responsibility": "Handles missing sensor values, eliminates invalid agricultural anomalies, and formats categorical crop codes.",
-        "engineeringDecision": "Applied median imputation for sparse sensor data and removed extreme climate outliers to avoid biasing gradient updates."
+        "inputs": "Raw tabular dataset with soil and climate measurements",
+        "outputs": "Validated 7-feature numeric matrix and encoded crop labels",
+        "responsibility": "Cleans missing entries and prepares balanced training/evaluation splits across 22 crop classes.",
+        "engineeringDecision": "Verified numeric bounds across all 7 input features before normalization."
       },
       {
         "stageNumber": 3,
@@ -790,57 +831,57 @@
           "Scikit-Learn",
           "MinMaxScaler"
         ],
-        "inputs": "Cleaned numerical agricultural features (NPK levels, temperature, humidity, rainfall, pH)",
+        "inputs": "Cleaned 7 agricultural features (N, P, K, temperature, humidity, soil pH, rainfall)",
         "outputs": "Normalized 7-dimensional feature vectors ready for neural network ingestion",
-        "responsibility": "Scales diverse feature units (soil pH vs. annual rainfall) onto uniform [0, 1] interval.",
-        "engineeringDecision": "Fit MinMaxScaler strictly on training folds and serialized the transformation object to prevent data leakage during real-time inference."
+        "responsibility": "Scales diverse feature units (soil pH vs. rainfall) onto a uniform [0, 1] interval.",
+        "engineeringDecision": "Fit MinMaxScaler strictly on training folds and serialized the scaler alongside the model to prevent data leakage."
       },
       {
         "stageNumber": 4,
-        "name": "Deep Neural Network Architecture",
+        "name": "22-Class Neural Network Training",
         "category": "MODEL ARCHITECTURE",
         "tech": [
           "TensorFlow",
           "Keras"
         ],
         "inputs": "Normalized 7-feature training vectors",
-        "outputs": "Feed-Forward Deep Neural Network (DNN) with trained synaptic weights",
-        "responsibility": "Models non-linear interactions between soil nutrients, climate variables, and crop yield.",
-        "engineeringDecision": "Architected a multi-layer feed-forward network with Dropout regularization to capture non-linear relationships without overfitting, reaching 97% accuracy."
+        "outputs": "Trained TensorFlow/Keras multi-class classifier (97% accuracy)",
+        "responsibility": "Learns non-linear boundaries between soil nutrients, climate variables, and 22 crop classes.",
+        "engineeringDecision": "Trained a multi-layer TensorFlow/Keras classifier rather than yield tonnage regression to recommend optimal crops at 97% accuracy."
       },
       {
         "stageNumber": 5,
-        "name": "REST API Microservice Deployment",
+        "name": "Flask /predict REST API Endpoint",
         "category": "BACKEND",
         "tech": [
-          "Flask RESTful",
+          "Flask",
           "Python"
         ],
-        "inputs": "JSON payload containing 7 live soil and climate readings",
-        "outputs": "Real-time predicted crop yield metric (tonnes/hectare)",
-        "responsibility": "Serves low-latency inference endpoint for farming applications and advisory systems.",
-        "engineeringDecision": "Wrapped Keras model prediction in Flask microservice with lightweight payload validation for instant sub-100ms response."
+        "inputs": "7 live soil and climate readings",
+        "outputs": "Predicted crop class recommendation",
+        "responsibility": "Serves real-time 22-class crop classification via the Flask /predict endpoint.",
+        "engineeringDecision": "Exposed a dedicated /predict Flask route applying the serialized MinMaxScaler prior to Keras inference."
       },
       {
         "stageNumber": 6,
-        "name": "Farmer Decision Advisory Interface",
+        "name": "Crop Advisory Web Interface",
         "category": "UI & ADVISORY",
         "tech": [
           "HTML5",
           "CSS3",
           "JavaScript"
         ],
-        "inputs": "Predicted yield metric and crop baseline targets",
-        "outputs": "Visual yield projections, resource allocation insights, and planting guidance",
-        "responsibility": "Translates raw numeric predictions into practical precision-farming insights enabling ~25% resource planning improvement.",
-        "engineeringDecision": "Designed intuitive visual dashboard with clear color-coded yield ranges so non-technical users can make prompt planting choices."
+        "inputs": "Predicted crop class from /predict",
+        "outputs": "Recommended crop display for soil and climate inputs",
+        "responsibility": "Presents the predicted crop recommendation in a clean web form interface.",
+        "engineeringDecision": "Built a lightweight HTML5/CSS3/JS form communicating directly with the Flask /predict endpoint."
       }
     ]
   },
   "clearview": {
     "id": "clearview",
-    "title": "ClearView – Air Quality Insights",
-    "subtitle": "Interactive environmental intelligence platform transforming air quality metrics into actionable visual insights.",
+    "title": "ClearView – Interactive Air Quality Insights",
+    "subtitle": "Tracks 10+ pollutants across 100+ Indian cities with Python ETL, Power BI dashboards, and Streamlit + Plotly.",
     "category": "datascience",
     "isFeatured": false,
     "tags": [
@@ -852,30 +893,31 @@
     "heroImage": "assets/projects/clearview_air_quality.png",
     "matchmakerKey": "ml_data_environmental",
     "links": {
-      "github": "https://github.com/sakethlingerker/Minor-Project",
+      "github": "https://github.com/sakethlingerker/ClearView-Interactive-Air-Quality-Insights",
       "demo": "https://air-quality-insight.streamlit.app/"
     },
-    "overview": "A real-time air quality monitoring dashboard that integrates live API data, processes 10+ pollutant metrics, and presents interactive visualizations using Power BI and Streamlit. Enables stakeholders to track pollution trends across multiple geographic regions with 95% data accuracy.",
-    "problem": "Raw environmental sensor data is dense and unreadable for non-technical stakeholders, delaying regional pollution interventions.",
-    "solution": "Constructed an automated data pipeline and Streamlit dashboard backed by Power BI charts to visualize PM2.5, PM10, NO2, SO2, CO, and O3 concentrations.",
+    "overview": "An environmental intelligence platform combining Python ETL and Geopandas normalization with Power BI dashboards and a live Streamlit + Plotly explorer tracking 10+ pollutants (PM2.5, PM10, NO2, SO2, CO, O3) across 100+ Indian cities with 95% reported data accuracy.",
+    "problem": "Raw environmental monitoring data across Indian cities is fragmented and hard to interpret for policy and public exploration.",
+    "solution": "Built a Python ETL and Geopandas processing pipeline powering Power BI stakeholder dashboards and an interactive Streamlit + Plotly + Matplotlib explorer.",
     "architecture": [
-      "Live Air Quality Monitoring API Ingestion",
-      "Python Data Processing & Cleansing Pipeline",
-      "Multi-Pollutant Aggregation & Analytics Engine",
-      "Power BI Enterprise Stakeholder Dashboards",
-      "Streamlit Public Interactive Exploration UI"
+      "Environmental Monitoring Telemetry Ingestion",
+      "Python ETL & Unit Normalization Pipeline",
+      "Multi-Pollutant Analytics Engine (10+ Metrics)",
+      "Geopandas Geographic Aggregation (100+ Cities)",
+      "Power BI Stakeholder Dashboards",
+      "Streamlit & Plotly Interactive Public Explorer"
     ],
     "engineeringDecisions": [
-      "Data Pipeline: API-based data ingestion from air quality monitoring services with Python data processing.",
-      "Visualization: Power BI dashboards for enterprise stakeholders paired with Streamlit app for interactive exploration.",
-      "Analytics: Multi-pollutant tracking (PM2.5, PM10, NO2, SO2, CO, O3) and regional trend analysis."
+      "Data Pipeline: Python, Pandas, NumPy, and Geopandas ETL pipeline normalizing pollutant concentrations across 100+ Indian cities.",
+      "Visualization: Power BI dashboards for stakeholder reporting paired with a Streamlit + Plotly + Matplotlib interactive explorer.",
+      "Analytics: Multi-pollutant tracking across 10+ metrics (PM2.5, PM10, NO2, SO2, CO, O3) with 95% reported data accuracy."
     ],
     "keyFeatures": [
-      "Real-time air quality API data ingestion",
-      "Multi-pollutant tracking (10+ metrics including PM2.5, PM10, NO2, CO)",
-      "Power BI & Streamlit interactive visualizations",
-      "Geographical & historical trend analysis",
-      "95% data accuracy for environmental decision-making"
+      "Multi-pollutant tracking across 10+ metrics (PM2.5, PM10, NO2, SO2, CO, O3)",
+      "Coverage across 100+ Indian cities",
+      "Power BI & Streamlit + Plotly interactive visualizations",
+      "Geopandas geographic & historical trend aggregation",
+      "95% reported data accuracy"
     ],
     "techStackDetailed": [
       {
@@ -883,30 +925,42 @@
         "badge": "https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white"
       },
       {
-        "name": "Streamlit",
-        "badge": "https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white"
+        "name": "Pandas",
+        "badge": "https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white"
+      },
+      {
+        "name": "Geopandas",
+        "badge": "https://img.shields.io/badge/Geopandas-139C5A?style=flat-square&logo=python&logoColor=white"
       },
       {
         "name": "Power BI",
         "badge": "https://img.shields.io/badge/Power_BI-F2C811?style=flat-square&logo=powerbi&logoColor=black"
       },
       {
+        "name": "Streamlit",
+        "badge": "https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white"
+      },
+      {
         "name": "Plotly",
         "badge": "https://img.shields.io/badge/Plotly-3F4F75?style=flat-square&logo=plotly&logoColor=white"
       }
     ],
-    "challenges": "Synchronizing disparate sensor API formats into a unified time-series dataset.",
+    "challenges": "Normalizing heterogeneous pollutant station feeds across 100+ Indian cities into consistent time-series datasets.",
     "quantifiableImpact": [
       {
         "value": "95%",
-        "label": "Data accuracy"
+        "label": "Reported data accuracy"
       },
       {
         "value": "10+",
-        "label": "Pollutants visualized"
+        "label": "Pollutants tracked"
+      },
+      {
+        "value": "100+",
+        "label": "Indian cities covered"
       }
     ],
-    "lessonsLearned": "Gained expertise in spatial-temporal data visualization and interactive dashboard design.",
+    "lessonsLearned": "Gained expertise in spatial-temporal data normalization with Geopandas and dual Power BI / Streamlit analytics delivery.",
     "relatedProjectIds": [
       "flight_fare",
       "crop_yield",
@@ -915,16 +969,16 @@
     "architectureStages": [
       {
         "stageNumber": 1,
-        "name": "Multi-Source Environmental API Ingestion",
+        "name": "Environmental Telemetry Ingestion",
         "category": "DATA INGESTION",
         "tech": [
-          "Python Requests",
-          "REST APIs"
+          "Python",
+          "Pandas"
         ],
-        "inputs": "Live air quality sensor feeds and environmental station telemetry",
-        "outputs": "Raw pollutant JSON streams from distributed monitoring stations",
-        "responsibility": "Pulls periodic telemetry across global/regional monitoring stations.",
-        "engineeringDecision": "Implemented robust HTTP retry mechanisms and exponential backoff to handle third-party air quality API rate limits."
+        "inputs": "Air quality station records across 100+ Indian cities",
+        "outputs": "Raw multi-city pollutant datasets",
+        "responsibility": "Ingests multi-station environmental telemetry for downstream Python ETL processing.",
+        "engineeringDecision": "Consolidated multi-station feeds into structured Python ingestion scripts before unit normalization."
       },
       {
         "stageNumber": 2,
@@ -932,12 +986,12 @@
         "category": "DATA PROCESSING",
         "tech": [
           "Pandas",
-          "Python"
+          "NumPy"
         ],
-        "inputs": "Raw API JSON streams with varying pollutant units",
-        "outputs": "Cleaned, uniformly unit-converted timeseries with 95% data accuracy",
-        "responsibility": "Normalizes units (ppb to µg/m³) and aligns timestamps across disparate stations.",
-        "engineeringDecision": "Standardized all pollutant concentrations into WHO air quality guideline units to ensure accurate comparative analytics."
+        "inputs": "Raw station records with varying pollutant scales",
+        "outputs": "Cleaned, unit-normalized timeseries with 95% reported data accuracy",
+        "responsibility": "Cleans missing readings and aligns pollutant units and timestamps across stations.",
+        "engineeringDecision": "Standardized pollutant measurements into consistent units to support cross-city comparisons."
       },
       {
         "stageNumber": 3,
@@ -948,9 +1002,9 @@
           "NumPy"
         ],
         "inputs": "Validated pollutant timeseries",
-        "outputs": "Calculated indices for 10+ pollutants (PM2.5, PM10, NO2, SO2, CO, O3)",
-        "responsibility": "Calculates AQI categories, moving averages, and pollutant severity scores.",
-        "engineeringDecision": "Computed rolling 24-hour moving averages to smooth sensor jitter and reveal genuine atmospheric pollution trends."
+        "outputs": "Computed metrics for 10+ pollutants (PM2.5, PM10, NO2, SO2, CO, O3)",
+        "responsibility": "Computes multi-pollutant aggregates, rolling trends, and AQI severity indicators.",
+        "engineeringDecision": "Computed rolling averages to smooth station noise and highlight regional pollution trends."
       },
       {
         "stageNumber": 4,
@@ -960,10 +1014,10 @@
           "Python",
           "Geopandas"
         ],
-        "inputs": "Multi-station pollutant time series and geographic metadata",
-        "outputs": "Regional air quality clusters and historical anomaly logs",
-        "responsibility": "Aggregates station-level metrics into regional and city-wide environmental profiles.",
-        "engineeringDecision": "Created spatial aggregation buckets allowing users to analyze micro-climate variations across urban sectors."
+        "inputs": "Multi-station pollutant series and city coordinates",
+        "outputs": "City-level and regional air quality profiles across 100+ Indian cities",
+        "responsibility": "Aggregates station-level metrics into regional and city-wide spatial profiles.",
+        "engineeringDecision": "Used Geopandas spatial joins to map station readings accurately onto city and regional boundaries."
       },
       {
         "stageNumber": 5,
@@ -974,9 +1028,9 @@
           "Data Modeling"
         ],
         "inputs": "Aggregated historical environmental datasets",
-        "outputs": "Executive dashboards, pollutant heatmaps, and regulatory compliance reports",
-        "responsibility": "Provides comprehensive visual reporting for municipal and corporate stakeholders.",
-        "engineeringDecision": "Built high-density Power BI data models with interactive drill-downs for environmental policy analysts."
+        "outputs": "Power BI dashboards, pollutant heatmaps, and city comparisons",
+        "responsibility": "Provides structured visual reporting for analytical and stakeholder review.",
+        "engineeringDecision": "Built interactive Power BI data models supporting drill-downs across pollutants, cities, and time periods."
       },
       {
         "stageNumber": 6,
@@ -984,19 +1038,20 @@
         "category": "PUBLIC UI",
         "tech": [
           "Streamlit",
-          "Plotly"
+          "Plotly",
+          "Matplotlib"
         ],
-        "inputs": "Live air quality metrics and localized search queries",
-        "outputs": "Real-time pollution gauges, interactive regional maps, and health advisories",
-        "responsibility": "Delivers public-facing interactive tool for citizens to track local air quality in real time.",
-        "engineeringDecision": "Deployed Streamlit application with interactive Plotly maps for accessible, friction-free citizen exploration."
+        "inputs": "Normalized multi-city pollutant datasets and user filter selections",
+        "outputs": "Interactive regional maps, pollutant charts, and trend views on Streamlit",
+        "responsibility": "Provides the public Streamlit + Plotly + Matplotlib explorer tracking 10+ pollutants across 100+ Indian cities.",
+        "engineeringDecision": "Deployed the Streamlit explorer on Streamlit Sharing with interactive Plotly charts for accessible browser exploration."
       }
     ]
   },
   "interior_design": {
     "id": "interior_design",
     "title": "AI Virtual Interior Designer",
-    "subtitle": "Generative Computer Vision platform leveraging Stable Diffusion and PyTorch to redesign interior living spaces.",
+    "subtitle": "Generates styled photorealistic room concepts with itemized material cost estimates in 15–30 seconds.",
     "category": "ai-ml",
     "isFeatured": false,
     "tags": [
@@ -1157,7 +1212,7 @@
   "flight_fare": {
     "id": "flight_fare",
     "title": "Real-Time Flight Fare Prediction",
-    "subtitle": "Machine Learning regression system achieving 96% accuracy using Random Forest and XGBoost ensembles.",
+    "subtitle": "Predicts airline ticket prices in real time with 96.95% R² accuracy—helping travelers save ~20% on bookings.",
     "category": "datascience",
     "isFeatured": false,
     "tags": [
@@ -1313,7 +1368,7 @@
   "polyglot": {
     "id": "polyglot",
     "title": "Polyglot AI – Language Detection System",
-    "subtitle": "High-precision Natural Language Processing classification model detecting 20+ world languages.",
+    "subtitle": "Identifies 17+ languages in under a millisecond at 99%+ accuracy for instant multilingual text routing.",
     "category": "ai-ml",
     "isFeatured": false,
     "tags": [
@@ -1464,7 +1519,7 @@
   "cloudcast": {
     "id": "cloudcast",
     "title": "Cloudcast Weather App",
-    "subtitle": "Polished web application delivering real-time weather telemetry with a sleek dynamic UI.",
+    "subtitle": "Delivers live city forecasts inside a zero-framework web UI that dynamically adapts its theme to local weather.",
     "category": "fullstack",
     "isFeatured": false,
     "tags": [

@@ -51,6 +51,7 @@ export function initHero3D() {
       "[data-hero-elem='accent-bar']",
       "[data-hero-elem='desc']",
       "[data-hero-elem='cta']",
+      "[data-hero-elem='proof-strip']",
       "[data-hero-elem='3d-col']",
       "[data-hero-elem='expertise']",
       hero3dContainer,
@@ -76,11 +77,13 @@ export function initHero3D() {
   const desc = hero.querySelector("[data-hero-elem='desc']");
   const ctaGroup = hero.querySelector("[data-hero-elem='cta']");
   const ctaButtons = ctaGroup ? ctaGroup.querySelectorAll("a") : [];
+  const proofStrip = hero.querySelector("[data-hero-elem='proof-strip']");
   const expertiseStrip = hero.querySelector("[data-hero-elem='expertise']");
   const expertiseItems = expertiseStrip ? expertiseStrip.querySelectorAll(".expertise-item") : [];
 
   // Initial hidden state for entrance
   gsap.set([eyebrow, desc, accentBar], { opacity: 0, y: 15 });
+  if (proofStrip) gsap.set(proofStrip, { opacity: 0, y: 12 });
   gsap.set(headingLines, { opacity: 0, y: 22 });
   gsap.set(ctaButtons, { opacity: 0, y: 14 });
   gsap.set(expertiseItems, { opacity: 0, y: 12 });
@@ -90,7 +93,7 @@ export function initHero3D() {
     paused: true,
     defaults: { ease: "power3.out" },
     onComplete: () => {
-      gsap.set([eyebrow, desc, headingLines, ctaButtons, expertiseItems, hero3dContainer], {
+      gsap.set([eyebrow, desc, headingLines, ctaButtons, proofStrip, expertiseItems, hero3dContainer].filter(Boolean), {
         clearProps: "willChange,transform,opacity"
       });
       gsap.set(cubeWrapper, {
@@ -109,6 +112,10 @@ export function initHero3D() {
     .to(ctaButtons, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08 }, 0.58)
     .to(hero3dContainer, { opacity: 1, duration: 0.9, ease: "power2.out" }, 0.4)
     .to(expertiseItems, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08 }, 0.75);
+
+  if (proofStrip) {
+    entranceTl.to(proofStrip, { opacity: 1, y: 0, duration: 0.45 }, 0.72);
+  }
 
   const startEntrance = () => entranceTl.play();
 

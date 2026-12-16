@@ -27,7 +27,8 @@
 @import './components/modal-enhancements.css';
 @import './components/loading.css';
 @import './components/workbench.css';
-@import './components/quiz.css';
+@import './components/chat-markdown.css';
+@import './components/ai-assistant.css';
 @import './components/cursor.css';
 @import './components/toast.css';
 @import './components/gradient-headings.css';

@@ -4456,3 +4456,62 @@ export const PORTRAIT_PARTICLES = [
     "r": 1.35
   }
 ];
+
+/**
+ * Checks whether the user prefers reduced motion for the portrait particle system.
+ */
+export function prefersReducedPortraitMotion() {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
+/**
+ * Gates portrait canvas requestAnimationFrame execution using IntersectionObserver
+ * and page visibility so offscreen rendering consumes zero CPU/GPU cycles.
+ * @param {HTMLElement} target
+ * @param {(isVisible: boolean) => void} onVisibilityChange
+ * @returns {() => void} cleanup function
+ */
+export function observePortraitVisibility(target, onVisibilityChange) {
+  if (!target || typeof onVisibilityChange !== 'function') {
+    return () => {};
+  }
+
+  let isIntersecting = true;
+
+  const notify = () => {
+    const isTabVisible = typeof document === 'undefined' || !document.hidden;
+    onVisibilityChange(isIntersecting && isTabVisible);
+  };
+
+  let observer = null;
+  if (typeof window !== 'undefined' && 'IntersectionObserver' in window) {
+    observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          isIntersecting = entry.isIntersecting;
+          notify();
+        });
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(target);
+  } else {
+    notify();
+  }
+
+  const handleVisibility = () => notify();
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', handleVisibility);
+  }
+
+  return () => {
+    if (observer) observer.disconnect();
+    if (typeof document !== 'undefined') {
+      document.removeEventListener('visibilitychange', handleVisibility);
+    }
+  };
+}

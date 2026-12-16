@@ -16,6 +16,97 @@ let activeCategory = 'all';
 let searchQuery = '';
 let selectedCertId = null;
 
+function resolveCertUrl(relativePath) {
+  if (!relativePath) return '';
+  if (/^https?:\/\//i.test(relativePath)) return relativePath;
+  const base = import.meta.env.BASE_URL || '/';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  const clean = relativePath.replace(/^(\.\.\/)+/, '').replace(/^\.\//, '');
+  return encodeURI(`${normalizedBase}${clean}`);
+}
+
+/**
+ * Renders the hairline Credentials & Evidence list + Authority Tier filter tabs on the About page
+ */
+export function initAboutCredentials() {
+  const listRoot = document.getElementById('about-credentials-list');
+  const filterButtons = document.querySelectorAll('.credentials-tabs-rail .cert-filter-btn');
+  if (!listRoot || !filterButtons.length) return;
+
+  const allCerts = getCertifications();
+  const researchCount = allCerts.filter((c) => c.authorityTier === 'research-assessment').length;
+  const coursesCount = allCerts.filter((c) => c.authorityTier === 'courses-training').length;
+
+  const countMap = {
+    all: allCerts.length,
+    'research-assessment': researchCount,
+    'courses-training': coursesCount,
+  };
+
+  filterButtons.forEach((btn) => {
+    const filter = btn.dataset.filter || 'all';
+    const labelBase = btn.dataset.label || btn.textContent.replace(/\s*\(\d+\)\s*$/, '').trim();
+    btn.dataset.label = labelBase;
+    if (filter in countMap) {
+      btn.textContent = `${labelBase} (${countMap[filter]})`;
+    }
+  });
+
+  const renderRows = (activeTier = 'all') => {
+    const filtered =
+      activeTier === 'all'
+        ? allCerts
+        : allCerts.filter((c) => c.authorityTier === activeTier);
+
+    listRoot.innerHTML = filtered
+      .map((c) => {
+        const href = resolveCertUrl(c.pdfUrl || c.image);
+
+        return `
+          <a href="${href}" target="_blank" rel="noopener noreferrer"
+            class="credential-row" data-authority-tier="${c.authorityTier}">
+            <span class="credential-category mono">${c.authorityLabel}</span>
+            <div class="credential-main">
+              <span class="credential-title">${c.title}</span>
+              <span class="credential-details mono">${c.shortDetails || c.description}</span>
+            </div>
+            <div class="credential-meta">
+              <span class="credential-issuer mono">${c.issuer}</span>
+              <span class="credential-date mono">${c.shortDate || c.date}</span>
+            </div>
+            <span class="credential-action" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </span>
+          </a>
+        `;
+      })
+      .join('');
+  };
+
+  renderRows('all');
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter || 'all';
+      filterButtons.forEach((b) => {
+        const isCurrent = b === btn;
+        b.classList.toggle('active', isCurrent);
+        b.setAttribute('aria-pressed', String(isCurrent));
+      });
+      renderRows(filter);
+      if (
+        window.scrollAnimationController &&
+        typeof window.scrollAnimationController.refresh === 'function'
+      ) {
+        window.scrollAnimationController.refresh();
+      }
+    });
+  });
+}
+
 export function initCertifications() {
   const container = document.querySelector('#achievements') || document.querySelector('.certifications-section');
   if (!container) return;
@@ -78,11 +169,8 @@ function renderFeaturedCredentials() {
   featuredRoot.innerHTML = featuredList
     .map(
       (c) => `
-    <div class="featured-cred-card" data-id="${c.id}">
+      <div class="featured-cred-card" data-id="${c.id}">
       <div>
-        <div class="featured-logo-wrapper">
-          <img src="${c.issuerLogo}" alt="${c.issuer}" class="featured-logo-img" />
-        </div>
         <h4 class="featured-cred-title">${c.title}</h4>
         ${c.score ? `<span class="featured-score-badge">${c.score}</span>` : ''}
       </div>
@@ -234,7 +322,7 @@ function renderStudioLayout() {
         </div>
 
         <div class="inspector-preview-frame" id="inspector-preview-trigger">
-          <img src="${selectedCert.image}" alt="${selectedCert.title}" class="inspector-preview-img" onerror="this.src='src/assets/enterprise_rag_agent.png'" />
+          <img src="${resolveCertUrl(selectedCert.image)}" alt="${selectedCert.title}" class="inspector-preview-img" loading="lazy" />
         </div>
 
         <div class="inspector-details">
@@ -370,7 +458,7 @@ function openFullCertificateModal(cert) {
       <button class="finder-lightbox-close" id="cert-lightbox-close" aria-label="Close modal">
         <i class="fas fa-times"></i> <span>Close</span>
       </button>
-      <img src="${cert.image}" alt="${cert.title}" class="finder-lightbox-img" onerror="this.src='src/assets/enterprise_rag_agent.png'" />
+      <img src="${resolveCertUrl(cert.image)}" alt="${cert.title}" class="finder-lightbox-img" />
       <div class="finder-lightbox-caption">${cert.title} — ${cert.issuer} (${cert.date})</div>
     </div>
   `;

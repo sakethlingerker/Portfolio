@@ -51,7 +51,7 @@ body.light .cert-stat-card {
     width: 44px;
     height: 44px;
     border-radius: 10px;
-    background: rgba(139, 92, 246, 0.12);
+    background: rgba(255, 82, 27, 0.12);
     color: var(--accent);
     display: flex;
     align-items: center;
@@ -163,7 +163,7 @@ body.light .cert-item-card:hover {
 }
 
 .cert-item-card.active {
-    background: linear-gradient(90deg, rgba(139, 92, 246, 0.16) 0%, rgba(22, 27, 34, 0.8) 100%);
+    background: linear-gradient(90deg, rgba(255, 82, 27, 0.16) 0%, rgba(22, 27, 34, 0.8) 100%);
     border-left-color: var(--accent);
     border-color: var(--accent);
 }
@@ -217,7 +217,7 @@ body.light .cert-card-issuer {
     font-size: 0.75rem;
     font-weight: 800;
     color: var(--accent);
-    background: rgba(139, 92, 246, 0.15);
+    background: rgba(255, 82, 27, 0.15);
     padding: 3px 8px;
     border-radius: 4px;
     white-space: nowrap;
@@ -260,7 +260,7 @@ body.light .cert-card-date {
     font-size: 0.68rem;
     font-weight: 600;
     color: var(--accent);
-    background: rgba(139, 92, 246, 0.1);
+    background: rgba(255, 82, 27, 0.1);
     padding: 2px 8px;
     border-radius: 50px;
 }
@@ -276,7 +276,7 @@ body.light .cert-card-cat {
    ========================================= */
 .cert-inspector-panel {
     background: #0d1117;
-    border: 1px solid rgba(139, 92, 246, 0.3);
+    border: 1px solid rgba(255, 82, 27, 0.3);
     border-radius: 16px;
     padding: 24px;
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
@@ -490,7 +490,7 @@ body.light .inspector-skill-item {
 
 .btn-inspector-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(139, 92, 246, 0.4);
+    box-shadow: 0 6px 18px rgba(255, 82, 27, 0.4);
 }
 
 .btn-inspector-secondary {
@@ -610,7 +610,7 @@ body.light .milestone-item:hover {
     width: 36px;
     height: 36px;
     border-radius: 10px;
-    background: rgba(139, 92, 246, 0.12);
+    background: rgba(255, 82, 27, 0.12);
     color: var(--accent);
     display: flex;
     align-items: center;
@@ -656,7 +656,7 @@ body.light .milestone-title {
     font-size: 0.7rem;
     font-weight: 700;
     color: var(--accent);
-    background: rgba(139, 92, 246, 0.14);
+    background: rgba(255, 82, 27, 0.14);
     padding: 2px 8px;
     border-radius: 50px;
     white-space: nowrap;

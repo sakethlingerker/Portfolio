@@ -42,7 +42,7 @@
 }
 
 .gradient-text {
-    background: linear-gradient(90deg, #2563eb 10%, #8b5cf6 90%);
+    background: linear-gradient(90deg, #FF521B 10%, #FF725E 90%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -67,7 +67,7 @@
     height: 6px;
     margin: 0.5rem auto 0 auto;
     border-radius: 6px;
-    background: linear-gradient(90deg, #2563eb 10%, #8b5cf6 90%);
+    background: linear-gradient(90deg, #FF521B 10%, #FF725E 90%);
     box-shadow: 0 0 16px 2px #2563eb55;
     opacity: 0.85;
     animation: underline-glow 2s infinite alternate;
@@ -79,7 +79,7 @@
     }
 
     100% {
-        box-shadow: 0 0 32px 6px #8b5cf655;
+        box-shadow: 0 0 32px 6px rgba(255, 82, 27, 0.35);
     }
 }
 

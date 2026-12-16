@@ -8,17 +8,21 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:markdown": "node tests/verify-chat-markdown.mjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "jsdom": "^29.1.1",
     "typescript": "^7.0.2",
     "vite": "^8.3.5"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
-    "gsap": "^3.15.0"
+    "dompurify": "^3.5.1",
+    "gsap": "^3.15.0",
+    "marked": "^18.4.2"
   }
 }

@@ -133,9 +133,167 @@ export function initSkillsToolkit(
  * Coordinates domain selection, topology node highlights, and cross-domain jumps.
  * @param {string} containerSelector - CSS selector for .systems-atlas container
  */
+function renderTechGroups(technologies) {
+  const core = technologies.filter((t) => t.tier === "core");
+  const foundational = technologies.filter((t) => t.tier !== "core");
+
+  const chipHtml = (tech, isCore) =>
+    `<span class="atlas-chip ${isCore ? "is-core" : "is-foundational"}">
+      <i class="${tech.icon}" aria-hidden="true"></i>
+      <span>${tech.name}</span>
+    </span>`;
+
+  return `
+    <div class="atlas-tier-stack">
+      ${
+        core.length
+          ? `<div class="atlas-tier-group">
+               <span class="atlas-block-label mono">CORE STRENGTHS <span class="tier-dot-core" aria-hidden="true">&bull;</span></span>
+               <div class="atlas-chips-grid">${core.map((t) => chipHtml(t, true)).join("")}</div>
+             </div>`
+          : ""
+      }
+      ${
+        foundational.length
+          ? `<div class="atlas-tier-group">
+               <span class="atlas-block-label mono">WORKING FAMILIARITY</span>
+               <div class="atlas-chips-grid">${foundational.map((t) => chipHtml(t, false)).join("")}</div>
+             </div>`
+          : ""
+      }
+    </div>
+  `;
+}
+
+function renderProofLinks(proofs, normalizedBase) {
+  if (!proofs || !proofs.length) return "";
+  return `
+    <div class="atlas-proofs-block">
+      <span class="atlas-block-label mono">SYSTEM PROOFS // STUDIO CASE STUDIES</span>
+      <div class="atlas-proofs-list">
+        ${proofs
+          .map(
+            (p) => `
+          <a href="${normalizedBase}projects/?id=${encodeURIComponent(p.id)}" class="atlas-proof-link">
+            <span class="atlas-proof-main">
+              <span class="atlas-proof-title">${p.title}</span>
+              <span class="atlas-proof-role mono">${p.role}</span>
+            </span>
+            <span class="atlas-proof-arrow mono" aria-hidden="true">INSPECT &nearr;</span>
+          </a>
+        `
+          )
+          .join("")}
+      </div>
+    </div>
+  `;
+}
+
+function renderSystemsAtlasMarkup() {
+  const base = import.meta.env.BASE_URL || "/";
+  const normalizedBase = base.endsWith("/") ? base : `${base}/`;
+
+  const tabsHtml = skillsData
+    .map((domain, idx) => {
+      const isFirst = idx === 0;
+      return `
+        <button type="button" class="atlas-tab-btn ${isFirst ? "active" : ""}" role="tab"
+          id="tab-${domain.id}" aria-selected="${isFirst ? "true" : "false"}"
+          aria-controls="panel-${domain.id}" data-domain-id="${domain.id}"
+          tabindex="${isFirst ? "0" : "-1"}">
+          <span class="atlas-tab-index mono">${domain.index}</span>
+          <span class="atlas-tab-title">${domain.name}</span>
+        </button>
+      `;
+    })
+    .join("");
+
+  const desktopPanelsHtml = skillsData
+    .map((domain, idx) => {
+      const isFirst = idx === 0;
+      const connectionsHtml = domain.connections
+        .map(
+          (conn) => `
+          <div class="topology-connection-item">
+            <div class="topology-target-row">
+              <span class="topology-target-name"><span class="target-index mono">${conn.targetIndex}</span> ${conn.targetName}</span>
+              <button type="button" class="atlas-jump-btn" data-target-domain="${conn.targetId}"
+                aria-label="Jump to ${conn.targetName} domain">VIEW</button>
+            </div>
+            <p class="topology-relationship-desc">${conn.relationship}</p>
+          </div>
+        `
+        )
+        .join("");
+
+      return `
+        <div class="atlas-domain-panel ${isFirst ? "active" : ""}" id="panel-${domain.id}" role="tabpanel"
+          aria-labelledby="tab-${domain.id}" data-domain-id="${domain.id}" ${isFirst ? "" : "hidden"}>
+          <div class="atlas-domain-overview">
+            <div class="atlas-domain-meta">
+              <span class="atlas-domain-coordinate mono">${domain.coordinate}</span>
+              <span class="atlas-tech-count mono">${domain.count} TECHNOLOGIES</span>
+            </div>
+            <h3 class="atlas-domain-title">${domain.name}</h3>
+            <p class="atlas-domain-desc">${domain.description}</p>
+            ${renderTechGroups(domain.technologies)}
+            ${renderProofLinks(domain.proofs, normalizedBase)}
+          </div>
+          <aside class="atlas-topology-card" aria-label="System Connections for ${domain.name}">
+            <div class="topology-header">
+              <span class="topology-title mono"><i class="fas fa-project-diagram" aria-hidden="true"></i> SYSTEM TOPOLOGY</span>
+              <span class="topology-status mono">CONNECTED BUS</span>
+            </div>
+            <div class="topology-connections-list">${connectionsHtml}</div>
+          </aside>
+        </div>
+      `;
+    })
+    .join("");
+
+  const mobileAccordionHtml = skillsData
+    .map((domain, idx) => {
+      const isFirst = idx === 0;
+      return `
+        <div class="atlas-mobile-item">
+          <button type="button" class="atlas-mobile-accordion-btn" aria-expanded="${isFirst ? "true" : "false"}"
+            aria-controls="atlas-mobile-panel-${domain.id}" data-domain-id="${domain.id}">
+            <span class="mobile-domain-header">
+              <span class="mobile-domain-index mono">${domain.index}</span>
+              <span class="mobile-domain-title">${domain.name}</span>
+            </span>
+            <span class="mobile-accordion-icon mono" aria-hidden="true">+</span>
+          </button>
+          <div id="atlas-mobile-panel-${domain.id}" class="atlas-mobile-panel" ${isFirst ? "" : "hidden"}>
+            <p class="atlas-domain-desc">${domain.description}</p>
+            ${renderTechGroups(domain.technologies)}
+            ${renderProofLinks(domain.proofs, normalizedBase)}
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  return `
+    <nav class="atlas-selector-rail" role="tablist" aria-label="Systems Atlas Engineering Domains">
+      ${tabsHtml}
+    </nav>
+    <div class="atlas-display-stage">${desktopPanelsHtml}</div>
+    <div class="atlas-mobile-accordion">${mobileAccordionHtml}</div>
+  `;
+}
+
+/**
+ * Initializes the interactive Systems Atlas component on the About page
+ * Renders domains, Core/Foundational tiers, verified Studio proof links,
+ * and binds full ARIA keyboard navigation + mobile accordion toggles.
+ * @param {string} containerSelector - CSS selector for .systems-atlas container
+ */
 export function initSystemsAtlas(containerSelector = ".systems-atlas") {
   const atlas = document.querySelector(containerSelector);
   if (!atlas) return;
+
+  atlas.innerHTML = renderSystemsAtlasMarkup();
 
   const tabs = atlas.querySelectorAll(".atlas-tab-btn");
   const panels = atlas.querySelectorAll(".atlas-domain-panel");
@@ -166,7 +324,7 @@ export function initSystemsAtlas(containerSelector = ".systems-atlas") {
       const targetPanel = atlas.querySelector(`#atlas-mobile-panel-${btn.dataset.domainId}`);
       if (targetPanel) {
         targetPanel.hidden = !isMatch;
-        targetPanel.style.display = isMatch ? "block" : "none";
+        targetPanel.style.display = isMatch ? "flex" : "none";
       }
     });
 

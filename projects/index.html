@@ -121,7 +121,8 @@
           <a class="rail-talk-btn" href="../contact/" data-page="contact" aria-label="Contact - Let's talk">
             <span class="talk-btn-text">LET'S TALK</span>
             <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
               <line x1="7" y1="17" x2="17" y2="7"></line>
               <polyline points="7 7 17 7 17 17"></polyline>
             </svg>
@@ -182,19 +183,33 @@
         <!-- The Finder Window (Split-View Studio) -->
         <div class="finder-window" data-reveal="fade-up" style="margin-bottom: 60px;">
           <div class="finder-header">
-            <div class="finder-controls">
-              <span class="finder-dot red" title="Studio Active"></span>
-              <span class="finder-dot yellow" title="Interactive"></span>
-              <span class="finder-dot green" title="10 Systems Loaded"></span>
+            <div class="finder-header-left">
+              <div class="finder-controls">
+                <span class="finder-dot red" title="Studio Active"></span>
+                <span class="finder-dot yellow" title="Interactive"></span>
+                <span class="finder-dot green" title="10 Systems Loaded"></span>
+              </div>
+              <span class="finder-header-divider" aria-hidden="true"></span>
+              <div class="finder-mode-toggle" role="group" aria-label="Studio Detail Mode">
+                <button type="button" class="finder-mode-btn active" data-studio-mode="deep-dive" aria-pressed="true">DEEP-DIVE</button>
+                <button type="button" class="finder-mode-btn" data-studio-mode="brief" aria-pressed="false">BRIEF</button>
+              </div>
+              <button type="button" id="finder-ask-ai-btn" class="finder-header-ask-ai-btn"
+                aria-label="Ask NEXUS about Enterprise-Ready RAG Agent">
+                <span class="ask-ai-sparkle" aria-hidden="true">&#10022;</span>
+                <span>ASK NEXUS</span>
+              </button>
             </div>
-            <div class="finder-title">
-              <i class="fas fa-folder-open"></i>
-              <span id="finder-breadcrumb"><span class="finder-bc-prefix">Projects / </span><span
-                  class="finder-bc-name">Enterprise-Ready RAG Agent</span></span>
+            <div class="finder-header-right">
+              <div class="finder-title">
+                <i class="fas fa-folder-open"></i>
+                <span id="finder-breadcrumb"><span class="finder-bc-prefix">Projects / </span><span
+                    class="finder-bc-name">Enterprise-Ready RAG Agent</span></span>
+              </div>
+              <button id="finder-mobile-toggle" class="finder-mobile-toggle" aria-label="Toggle Project Sidebar">
+                <i class="fas fa-list"></i> <span>Projects</span>
+              </button>
             </div>
-            <button id="finder-mobile-toggle" class="finder-mobile-toggle" aria-label="Toggle Project Sidebar">
-              <i class="fas fa-list"></i> <span>Projects</span>
-            </button>
           </div>
 
           <div class="finder-body">
@@ -217,34 +232,59 @@
                   aria-label="Search projects by tech, domain, or problem" autocomplete="off" />
               </div>
 
-              <!-- Category Filters -->
+              <!-- Category Filter Dropdown -->
               <div class="finder-categories">
-                <span class="finder-section-title">CATEGORIES</span>
-                <div class="finder-category-list">
-                  <button class="finder-cat-btn active" data-category="all">
-                    <span><i class="fas fa-layer-group"></i> All Projects</span>
-                    <span class="finder-count" id="count-all">10</span>
+                <span class="finder-section-title" id="finder-categories-label">CATEGORIES</span>
+                <div class="finder-cat-dropdown" id="finder-cat-dropdown">
+                  <button type="button" class="finder-cat-trigger" id="finder-cat-trigger" aria-haspopup="listbox"
+                    aria-expanded="false" aria-labelledby="finder-categories-label finder-cat-trigger-label">
+                    <span class="finder-cat-trigger-main">
+                      <i class="fas fa-layer-group" id="finder-cat-trigger-icon" aria-hidden="true"></i>
+                      <span id="finder-cat-trigger-label">All Systems</span>
+                    </span>
+                    <span class="finder-cat-trigger-right">
+                      <span class="finder-count" id="finder-cat-trigger-count">10</span>
+                      <i class="fas fa-chevron-down finder-cat-chevron" aria-hidden="true"></i>
+                    </span>
                   </button>
-                  <button class="finder-cat-btn" data-category="featured">
-                    <span><i class="fas fa-star"></i> Featured</span>
-                    <span class="finder-count" id="count-featured">4</span>
-                  </button>
-                  <button class="finder-cat-btn" data-category="ai-ml">
-                    <span><i class="fas fa-brain"></i> AI &amp; ML</span>
-                    <span class="finder-count" id="count-ai-ml">5</span>
-                  </button>
-                  <button class="finder-cat-btn" data-category="fullstack">
-                    <span><i class="fas fa-code"></i> Full Stack</span>
-                    <span class="finder-count" id="count-fullstack">2</span>
-                  </button>
-                  <button class="finder-cat-btn" data-category="mlops">
-                    <span><i class="fas fa-server"></i> MLOps</span>
-                    <span class="finder-count" id="count-mlops">1</span>
-                  </button>
-                  <button class="finder-cat-btn" data-category="datascience">
-                    <span><i class="fas fa-chart-bar"></i> Data Science</span>
-                    <span class="finder-count" id="count-datascience">2</span>
-                  </button>
+                  <div class="finder-category-list finder-cat-menu" id="finder-cat-menu" role="listbox"
+                    aria-labelledby="finder-categories-label">
+                    <button type="button" class="finder-cat-btn active" data-category="all" role="option"
+                      aria-selected="true">
+                      <span><i class="fas fa-layer-group"></i> All Systems</span>
+                      <span class="finder-count" id="count-all">10</span>
+                    </button>
+                    <button type="button" class="finder-cat-btn" data-category="featured" role="option"
+                      aria-selected="false">
+                      <span><i class="fas fa-star"></i> Flagship</span>
+                      <span class="finder-count" id="count-featured">4</span>
+                    </button>
+                    <button type="button" class="finder-cat-btn" data-category="live-demos" role="option"
+                      aria-selected="false">
+                      <span><i class="fas fa-globe"></i> Live Deployments</span>
+                      <span class="finder-count" id="count-live-demos">4</span>
+                    </button>
+                    <button type="button" class="finder-cat-btn" data-category="ai-ml" role="option"
+                      aria-selected="false">
+                      <span><i class="fas fa-brain"></i> GenAI &amp; LLMs</span>
+                      <span class="finder-count" id="count-ai-ml">5</span>
+                    </button>
+                    <button type="button" class="finder-cat-btn" data-category="fullstack" role="option"
+                      aria-selected="false">
+                      <span><i class="fas fa-code"></i> Full-Stack Systems</span>
+                      <span class="finder-count" id="count-fullstack">2</span>
+                    </button>
+                    <button type="button" class="finder-cat-btn" data-category="mlops" role="option"
+                      aria-selected="false">
+                      <span><i class="fas fa-server"></i> MLOps &amp; Cloud</span>
+                      <span class="finder-count" id="count-mlops">1</span>
+                    </button>
+                    <button type="button" class="finder-cat-btn" data-category="datascience" role="option"
+                      aria-selected="false">
+                      <span><i class="fas fa-chart-bar"></i> Predictive ML</span>
+                      <span class="finder-count" id="count-datascience">2</span>
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -267,70 +307,25 @@
         </div>
 
         <!-- ======================================================================
-             2. PROJECT MATCHMAKER QUIZ (INTERACTIVE RECOMMENDATION ENGINE)
+             2. CHAMFERED CLOSING WALKTHROUGH & CONTACT STRIP
              ====================================================================== -->
-        <section class="proof-section" style="padding: 60px 0; border-top: 1px solid var(--line);"
-          aria-label="Project Matchmaker">
-          <div class="work-intro" style="margin-bottom: 32px;">
-            <span class="mono" data-reveal="fade-up">RECOMMENDATION ENGINE</span>
-            <h2 data-reveal="heading">Project Matchmaker<br /><span style="color: #8fa093;">Find what matches your
-                domain.</span></h2>
-            <p data-reveal="fade-up" style="max-width: 600px;">
-              Answer two quick questions to find the project architecture most relevant to your technical requirements
-              or evaluation criteria.
-            </p>
-          </div>
-
-          <div class="quiz-container" id="project-matchmaker-container" data-reveal="fade-up"
-            style="background: var(--bg-surface, #101513); border: 1px solid var(--line, #222b26); border-radius: 8px; padding: 36px; max-width: 760px;">
-            <!-- Step Progress -->
-            <div class="quiz-progress-bar"
-              style="height: 3px; background: rgba(255,255,255,0.06); border-radius: 2px; margin-bottom: 24px; overflow: hidden;">
-              <div id="quiz-progress-fill"
-                style="height: 100%; width: 0%; background: #F45135; transition: width 0.3s ease;"></div>
+        <section class="projects-closing-strip" aria-label="Quick Walkthrough and Technical Discussion">
+          <div class="projects-closing-strip-inner">
+            <div class="projects-closing-copy">
+              <span class="projects-closing-tag mono">// NEED A QUICK WALKTHROUGH?</span>
+              <p class="projects-closing-desc">
+                Ask NEXUS (Portfolio Intelligence) about any architecture decision, or reach out directly for a technical discussion.
+              </p>
             </div>
-
-            <!-- Step 1: Broad Category -->
-            <div id="quiz-step-1" class="quiz-step active">
-              <span class="mono" style="color: #F45135; font-size: 11px;">QUESTION 01 // 02</span>
-              <h3 style="font-family: var(--font-display); font-size: 20px; color: #e8ece6; margin: 8px 0 20px 0;">Which
-                domain are you evaluating today?</h3>
-              <div class="quiz-options-grid"
-                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px;">
-                <button class="quiz-option-btn" onclick="handleQuizAnswer(1, 'genai')">
-                  <i class="fas fa-brain" style="color: #F45135; font-size: 20px;"></i>
-                  <span>Generative AI &amp; RAG Systems</span>
-                </button>
-                <button class="quiz-option-btn" onclick="handleQuizAnswer(1, 'ml_data')">
-                  <i class="fas fa-chart-line" style="color: var(--cyan, #00e5a3); font-size: 20px;"></i>
-                  <span>Machine Learning &amp; Analytics</span>
-                </button>
-                <button class="quiz-option-btn" onclick="handleQuizAnswer(1, 'software')">
-                  <i class="fas fa-layer-group" style="color: var(--lime, #d2f898); font-size: 20px;"></i>
-                  <span>Full-Stack &amp; Cloud Infrastructure</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Step 2: Specific Sub-problem -->
-            <div id="quiz-step-2" class="quiz-step">
-              <span class="mono" style="color: #F45135; font-size: 11px;">QUESTION 02 // 02</span>
-              <h3 id="quiz-q2-text"
-                style="font-family: var(--font-display); font-size: 20px; color: #e8ece6; margin: 8px 0 20px 0;">What
-                capability interests you most?</h3>
-              <div id="quiz-q2-options" class="quiz-options-grid"
-                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px;">
-                <!-- Populated dynamically via handleQuizAnswer(1, answer) -->
-              </div>
-            </div>
-
-            <!-- Result Step -->
-            <div id="quiz-result-step" class="quiz-step">
-              <div id="quiz-recommendation-display"></div>
-              <button class="btn-outline-angled" onclick="resetQuiz()" style="margin-top: 24px;">
-                <i class="fas fa-redo-alt" aria-hidden="true"></i>
-                <span>START QUIZ OVER</span>
+            <div class="projects-closing-actions">
+              <button type="button" id="projects-closing-ask-ai" class="btn-outline-angled projects-closing-btn">
+                <span class="closing-btn-sparkle" aria-hidden="true">&#10022;</span>
+                <span>ASK NEXUS</span>
               </button>
+              <a href="../contact/" data-nav-link="contact" class="btn-filled-angled projects-closing-btn">
+                <span>LET'S TALK</span>
+                <span class="closing-btn-arrow" aria-hidden="true">&#8599;</span>
+              </a>
             </div>
           </div>
         </section>
@@ -370,8 +365,10 @@
           <span class="footer-col-title mono">// NAVIGATION</span>
           <ul class="footer-nav-links">
             <li><a href="../" data-footer-link="home">Home</a></li>
+            <li><a href="./" data-footer-link="projects" aria-current="page">Projects</a></li>
             <li><a href="../about/" data-footer-link="about">About</a></li>
             <li><a href="../research/" data-footer-link="research">Research</a></li>
+            <li><a href="#workbench" id="footer-workbench-trigger" data-footer-link="workbench">Workbench</a></li>
             <li><a href="../contact/" data-footer-link="contact">Contact</a></li>
           </ul>
         </div>
@@ -517,9 +514,8 @@
           <div id="workbench-pane-ask" class="workbench-view-pane">
             <div class="workbench-ask-container">
               <div class="workbench-section-header">
-                <span class="workbench-section-title">// GROUNDED PORTFOLIO DIGITAL TWIN</span>
-                <span class="workbench-section-meta"><i class="fas fa-shield-alt" style="color: #F45135;"></i> Verified
-                  Data Only</span>
+                <span class="workbench-section-title">// NEXUS // PORTFOLIO INTELLIGENCE</span>
+                <span class="workbench-section-meta" id="workbench-ask-status" data-state="connecting">Connecting</span>
               </div>
               <div id="workbench-chat-messages" class="workbench-chat-messages" role="log" aria-live="polite"></div>
               <div class="workbench-suggested-area" style="margin-top: 6px; padding-top: 8px;">
@@ -539,8 +535,8 @@
                 style="display: flex; gap: 8px; margin-top: 10px; align-items: center;">
                 <textarea id="workbench-ask-input" class="workbench-search-input workbench-chat-textarea"
                   style="padding: 9px 14px; font-size: 13px; min-height: 38px; max-height: 112px; resize: vertical;"
-                  placeholder="Ask me about a project, technology, or engineering decision..."
-                  aria-label="Ask about my work" autocomplete="off" spellcheck="false" rows="1"></textarea>
+                  placeholder="Ask NEXUS about a project, technology, or engineering decision..."
+                  aria-label="Ask NEXUS about my work" autocomplete="off" spellcheck="false" maxlength="500" rows="1"></textarea>
                 <button type="button" id="workbench-ask-submit-btn" class="workbench-tag accent-tag"
                   aria-label="Send message"
                   style="height: 38px; padding: 0 16px; border: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 12px;">

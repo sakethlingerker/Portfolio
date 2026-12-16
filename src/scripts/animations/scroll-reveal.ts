@@ -31,7 +31,7 @@ const DEFAULT_CONFIG: Required<RevealOptions> = {
   wordStagger: 0.04,
   elementStagger: 0.1,
   ease: "power2.out",
-  triggerHook: "top 85%",
+  triggerHook: "top 94%",
   once: true,
 };
 
@@ -96,7 +96,14 @@ export function initScrollReveals(options: RevealOptions = {}): AnimationControl
     });
 
     setupResizeObserver();
+    setupRevealSafetySweep();
     isSystemInitialized = true;
+
+    // Immediately reveal any elements already visible or near-bottom on first paint
+    requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+      revealVisibleOrPassedElements();
+    });
   } catch (error) {
     console.warn("[ScrollReveal] Initialization failed; reverting to fail-open fallback:", error);
     revealAllContentInstantly();
@@ -875,11 +882,84 @@ export function initHeroSequence(config = DEFAULT_CONFIG): gsap.core.Timeline | 
  * (e.g., project filtering, accordion toggling, modal show/hide)
  */
 export function refreshScrollAnimations(): void {
-  if (prefersReducedMotion()) return;
+  if (prefersReducedMotion()) {
+    revealAllContentInstantly();
+    return;
+  }
   try {
     ScrollTrigger.refresh();
+    revealVisibleOrPassedElements();
   } catch (e) {
     console.warn("[ScrollReveal] ScrollTrigger refresh error:", e);
+    revealAllContentInstantly();
+  }
+}
+
+let safetyListenersBound = false;
+
+function isElementInOrAboveViewport(el: HTMLElement): boolean {
+  const rect = el.getBoundingClientRect();
+  return rect.width > 0 && rect.height > 0 && rect.top <= window.innerHeight * 0.98;
+}
+
+function revealVisibleOrPassedElements(): void {
+  if (typeof window === "undefined") return;
+  const nearPageBottom =
+    window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 48;
+
+  const selectors = [
+    '[data-reveal]',
+    '[data-reveal-group] > *',
+    '.reveal-word',
+    '.reveal-line-inner',
+    '.journey-timeline .timeline-entry',
+    '.journey-timeline .timeline-marker',
+    '.journey-timeline .timeline-body',
+  ].join(", ");
+
+  document.querySelectorAll<HTMLElement>(selectors).forEach((el) => {
+    if (el.closest(".studio-collapsed, .modal-hidden, [hidden]")) return;
+    const computedOpacity = parseFloat(window.getComputedStyle(el).opacity || "1");
+    if (computedOpacity > 0.95) return;
+
+    if (nearPageBottom || isElementInOrAboveViewport(el)) {
+      gsap.to(el, {
+        y: 0,
+        scale: 1,
+        opacity: 1,
+        duration: 0.45,
+        ease: "power2.out",
+        overwrite: "auto",
+        clearProps: "willChange,transform",
+      });
+    }
+  });
+}
+
+function setupRevealSafetySweep(): void {
+  if (typeof window === "undefined" || safetyListenersBound) return;
+  safetyListenersBound = true;
+
+  let sweepTimer: ReturnType<typeof setTimeout> | null = null;
+  const scheduleSweep = () => {
+    if (prefersReducedMotion()) {
+      revealAllContentInstantly();
+      return;
+    }
+    if (sweepTimer) clearTimeout(sweepTimer);
+    sweepTimer = setTimeout(revealVisibleOrPassedElements, 180);
+  };
+
+  window.addEventListener("scroll", scheduleSweep, { passive: true });
+  window.addEventListener("load", () => {
+    refreshScrollAnimations();
+    scheduleSweep();
+  }, { once: true });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      refreshScrollAnimations();
+    }).catch(() => {});
   }
 }
 

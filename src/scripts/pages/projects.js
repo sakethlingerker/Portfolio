@@ -1,14 +1,13 @@
 /**
  * Projects Page Entry Script
  * Initializes the full Project Explorer, macOS Finder / System Studio split-view,
- * interactive dynamic SVG architecture diagrams with stage inspector,
- * Engineering Workbench (all 4 modes), Project Matchmaker, and lightbox preview.
+ * interactive architecture diagrams with stage inspector,
+ * Engineering Workbench (all 4 modes), closing AI/Contact strip, and lightbox preview.
  */
 
 import { initGlobalNav } from "../modules/nav.js";
 import { initProjects, openProjectInStudio } from "../modules/projects.js";
 import { initWorkbench } from "../modules/workbench.js";
-import { initMatchmaker } from "../modules/matchmaker.js";
 import { initScrollReveals } from "../animations/scroll-reveal.ts";
 import { setupGlobalErrorHandling } from "../modules/utils.js";
 
@@ -38,12 +37,8 @@ async function initProjectsPage() {
     console.error("Failed to initialize Workbench:", err);
   }
 
-  // Initialize Project Matchmaker Quiz
-  try {
-    await initMatchmaker();
-  } catch (err) {
-    console.warn("Failed to initialize Matchmaker:", err);
-  }
+  // Bind closing walkthrough strip ASK NEXUS button
+  setupClosingAskAiTrigger();
 
   // Check URL parameters or hash for direct project targeting (e.g. ?id=enterprise_rag or #enterprise_rag)
   handleInitialTargetProject();
@@ -56,10 +51,27 @@ async function initProjectsPage() {
   registerServiceWorker();
 }
 
+function setupClosingAskAiTrigger() {
+  const closingAskBtn = document.getElementById("projects-closing-ask-ai");
+  if (!closingAskBtn) return;
+
+  closingAskBtn.addEventListener("click", () => {
+    if (typeof window.openSakethAIWithPrompt === "function") {
+      window.openSakethAIWithPrompt("", { page: "projects" });
+      return;
+    }
+    const drawerToggle = document.getElementById("ai-assistant-toggle");
+    if (drawerToggle) drawerToggle.click();
+  });
+}
+
 function handleInitialTargetProject() {
   try {
     const params = new URLSearchParams(window.location.search);
-    const targetId = params.get("id") || window.location.hash.replace("#", "");
+    const rawHash = window.location.hash.replace(/^#/, "");
+    const hashTargetId =
+      rawHash && !rawHash.includes("?") && rawHash !== "projects" ? rawHash : "";
+    const targetId = params.get("id") || hashTargetId;
     if (targetId && typeof openProjectInStudio === "function") {
       setTimeout(() => {
         openProjectInStudio(targetId);

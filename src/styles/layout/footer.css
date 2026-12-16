@@ -114,8 +114,14 @@
 }
 
 .footer-nav-links li a:hover {
-  color: #F45135;
+  color: var(--accent, #FF521B);
   transform: translateX(2px);
+}
+
+.footer-nav-links li a.active,
+.footer-nav-links li a[aria-current="page"] {
+  color: var(--accent, #FF521B);
+  font-weight: 500;
 }
 
 /* Balanced horizontal layout for Connect links on desktop */

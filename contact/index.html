@@ -208,21 +208,56 @@
               <!-- Eyebrow -->
               <div class="contact-eyebrow" data-reveal="fade-up">
                 <span class="eyebrow-dot" aria-hidden="true"></span>
-                <span class="eyebrow-text mono">CONTACT // 01</span>
+                <span class="eyebrow-text mono">DIRECT CHANNELS // 01</span>
                 <span class="eyebrow-line" aria-hidden="true"></span>
               </div>
 
-              <!-- Main Heading -->
-              <h2 class="contact-title" data-reveal="heading">
-                <span class="title-white">Let's</span>
-                <span class="title-coral">talk.</span>
+              <!-- Concrete Focus Heading -->
+              <h2 class="contact-title contact-focus-heading" data-reveal="heading">
+                <span class="title-white">Open to Systems</span>
+                <span class="title-coral">&amp; Applied AI Roles.</span>
               </h2>
 
               <!-- Description -->
               <p class="contact-desc" data-reveal="fade-up">
-                Open to technical discussions, software architecture inquiries, and engineering collaboration. Feel free
-                to reach out directly via the form or through email.
+                Open to full-time Systems Engineer &amp; AI Developer roles, software architecture inquiries, and
+                engineering collaboration. Use the form or direct channels below.
               </p>
+
+              <!-- Hairline Direct Channels Strip -->
+              <div class="direct-channels-strip" data-reveal="fade-up" aria-label="Direct communication channels">
+                <div class="direct-email-row">
+                  <span class="direct-email-label mono">EMAIL</span>
+                  <a href="mailto:saketh1805@gmail.com" id="direct-email-link" class="direct-email-value mono">saketh1805@gmail.com</a>
+                  <button type="button" id="copy-email-btn" class="direct-copy-btn mono"
+                    aria-label="Copy email address saketh1805@gmail.com">
+                    COPY
+                  </button>
+                </div>
+                <p id="copy-email-status" class="direct-copy-status mono" aria-live="polite" hidden></p>
+                <div class="direct-links-row">
+                  <a href="https://github.com/sakethlingerker" target="_blank" rel="noopener noreferrer"
+                    class="direct-channel-pill mono">
+                    <i class="fab fa-github" aria-hidden="true"></i>
+                    <span>GitHub &#8599;</span>
+                  </a>
+                  <a href="https://www.linkedin.com/in/sakethlingerker/" target="_blank" rel="noopener noreferrer"
+                    class="direct-channel-pill mono">
+                    <i class="fab fa-linkedin" aria-hidden="true"></i>
+                    <span>LinkedIn &#8599;</span>
+                  </a>
+                  <a href="../assets/Saketh_Lingerker_8688791352.pdf" data-resume-link target="_blank"
+                    rel="noopener noreferrer" class="direct-channel-pill mono">
+                    <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                    <span>Resume PDF &#8599;</span>
+                  </a>
+                  <button type="button" id="contact-ask-ai-btn" class="direct-channel-pill direct-channel-ai mono"
+                    aria-label="Quick Pre-Screen via NEXUS — Portfolio Intelligence">
+                    <span class="ai-sparkle" aria-hidden="true">&#10022;</span>
+                    <span>Quick Pre-Screen via NEXUS</span>
+                  </button>
+                </div>
+              </div>
 
               <!-- Dotted Technical World Map Graphic -->
               <div class="contact-map-graphic" data-reveal="fade-up" aria-hidden="true">
@@ -324,6 +359,21 @@
                   <!-- Honeypot -->
                   <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
                   <input type="hidden" id="email-time" name="email_time" />
+                  <input type="hidden" id="contact-intent" name="intent" value="" />
+
+                  <!-- 00: OPTIONAL INQUIRY TOPIC -->
+                  <div class="form-group form-intent-group">
+                    <div class="form-label-row">
+                      <span class="field-label" id="intent-group-label">INQUIRY TOPIC <span class="intent-optional">(OPTIONAL)</span></span>
+                      <span class="field-index">00</span>
+                    </div>
+                    <div class="inquiry-intent-pills" role="group" aria-labelledby="intent-group-label">
+                      <button type="button" class="intent-pill mono" data-intent="Full-Time Role" aria-pressed="false">Full-Time Role</button>
+                      <button type="button" class="intent-pill mono" data-intent="AI / RAG Build" aria-pressed="false">AI / RAG Build</button>
+                      <button type="button" class="intent-pill mono" data-intent="MLOps & Backend" aria-pressed="false">MLOps &amp; Backend</button>
+                      <button type="button" class="intent-pill mono" data-intent="Technical Discussion" aria-pressed="false">Technical Discussion</button>
+                    </div>
+                  </div>
 
                   <!-- 01: FULL NAME -->
                   <div class="form-group">
@@ -402,6 +452,9 @@
                     </span>
                   </button>
 
+                  <!-- Live Status & Mailto Fallback Region -->
+                  <div id="contact-form-status" class="contact-form-status" role="status" aria-live="polite"></div>
+
                   <!-- Privacy Note -->
                   <div class="contact-privacy-note">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -433,31 +486,40 @@
         </p>
 
         <div class="inquiry-grid">
-          <div class="inquiry-card" data-reveal="card">
-            <div class="inquiry-icon"><i class="fas fa-cubes"></i></div>
+          <div class="inquiry-card inquiry-card-interactive" data-reveal="card" role="button" tabindex="0"
+            data-intent-target="Technical Discussion"
+            data-starter="Hi Saketh, I'd like to discuss a full-stack application engineering build or system architecture.">
+            <div class="inquiry-icon"><i class="fas fa-cubes" aria-hidden="true"></i></div>
             <h3 class="inquiry-title">Full-Stack Application Engineering</h3>
             <p class="inquiry-text">
               Modern frontend interfaces paired with resilient backend APIs, relational &amp; NoSQL datastores,
               authentication pipelines, and production containerization.
             </p>
+            <span class="inquiry-card-cue mono">Prefill form with topic &rarr;</span>
           </div>
 
-          <div class="inquiry-card" data-reveal="card">
-            <div class="inquiry-icon"><i class="fas fa-brain"></i></div>
+          <div class="inquiry-card inquiry-card-interactive" data-reveal="card" role="button" tabindex="0"
+            data-intent-target="AI / RAG Build"
+            data-starter="Hi Saketh, I'd like to discuss an applied AI / RAG agent or LLM retrieval pipeline.">
+            <div class="inquiry-icon"><i class="fas fa-brain" aria-hidden="true"></i></div>
             <h3 class="inquiry-title">Applied AI &amp; LLM Systems</h3>
             <p class="inquiry-text">
               Domain-specific Retrieval-Augmented Generation (RAG) agents, semantic vector search, prompt routing,
               and acoustic signal processing models.
             </p>
+            <span class="inquiry-card-cue mono">Prefill form with topic &rarr;</span>
           </div>
 
-          <div class="inquiry-card" data-reveal="card">
-            <div class="inquiry-icon"><i class="fas fa-server"></i></div>
+          <div class="inquiry-card inquiry-card-interactive" data-reveal="card" role="button" tabindex="0"
+            data-intent-target="MLOps & Backend"
+            data-starter="Hi Saketh, I'd like to discuss MLOps automation, Docker/CI-CD, or AWS backend infrastructure.">
+            <div class="inquiry-icon"><i class="fas fa-server" aria-hidden="true"></i></div>
             <h3 class="inquiry-title">MLOps &amp; Cloud Automation</h3>
             <p class="inquiry-text">
               Automated model retraining pipelines, Docker workflows, continuous integration, artifact versioning,
-              and scalable cloud deployment on AWS / GCP.
+              and scalable cloud deployment on AWS (EC2/ECR/S3), Docker, and GitHub Actions.
             </p>
+            <span class="inquiry-card-cue mono">Prefill form with topic &rarr;</span>
           </div>
         </div>
       </section>
@@ -485,6 +547,8 @@
             <li><a href="../projects/" data-footer-link="projects">Projects</a></li>
             <li><a href="../about/" data-footer-link="about">About</a></li>
             <li><a href="../research/" data-footer-link="research">Research</a></li>
+            <li><a href="#workbench" id="footer-workbench-trigger" data-footer-link="workbench">Workbench</a></li>
+            <li><a href="./" data-footer-link="contact" aria-current="page">Contact</a></li>
           </ul>
         </div>
         <div class="footer-nav-col">
@@ -495,13 +559,13 @@
             <li><a href="https://www.linkedin.com/in/sakethlingerker/" target="_blank" rel="noopener noreferrer"><i
                   class="fab fa-linkedin"></i> LinkedIn ↗</a></li>
             <li><a href="mailto:saketh1805@gmail.com"><i class="fas fa-envelope"></i> Email ↗</a></li>
-            <li><a href="../assets/Saketh_Lingerker_8688791352.pdf" target="_blank" rel="noopener noreferrer"><i
+            <li><a href="../assets/Saketh_Lingerker_8688791352.pdf" data-resume-link target="_blank" rel="noopener noreferrer"><i
                   class="fas fa-file-pdf"></i> Resume ↗</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom-bar">
-        <span class="footer-copy mono">&copy; 2024 Saketh Lingerker. Built with engineering rigor.</span>
+        <span class="footer-copy mono">&copy; 2026 Saketh Lingerker. Built with engineering rigor.</span>
       </div>
     </div>
   </footer>
@@ -629,9 +693,8 @@
           <div id="workbench-pane-ask" class="workbench-view-pane">
             <div class="workbench-ask-container">
               <div class="workbench-section-header">
-                <span class="workbench-section-title">// GROUNDED PORTFOLIO DIGITAL TWIN</span>
-                <span class="workbench-section-meta"><i class="fas fa-shield-alt" style="color: #F45135;"></i> Verified
-                  Data Only</span>
+                <span class="workbench-section-title">// NEXUS // PORTFOLIO INTELLIGENCE</span>
+                <span class="workbench-section-meta" id="workbench-ask-status" data-state="connecting">Connecting</span>
               </div>
               <div id="workbench-chat-messages" class="workbench-chat-messages" role="log" aria-live="polite"></div>
               <div class="workbench-suggested-area" style="margin-top: 6px; padding-top: 8px;">
@@ -651,8 +714,8 @@
                 style="display: flex; gap: 8px; margin-top: 10px; align-items: center;">
                 <textarea id="workbench-ask-input" class="workbench-search-input workbench-chat-textarea"
                   style="padding: 9px 14px; font-size: 13px; min-height: 38px; max-height: 112px; resize: vertical;"
-                  placeholder="Ask me about a project, technology, or engineering decision..."
-                  aria-label="Ask about my work" autocomplete="off" spellcheck="false" rows="1"></textarea>
+                  placeholder="Ask NEXUS about a project, technology, or engineering decision..."
+                  aria-label="Ask NEXUS about my work" autocomplete="off" spellcheck="false" maxlength="500" rows="1"></textarea>
                 <button type="button" id="workbench-ask-submit-btn" class="workbench-tag accent-tag"
                   aria-label="Send message"
                   style="height: 38px; padding: 0 16px; border: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 12px;">

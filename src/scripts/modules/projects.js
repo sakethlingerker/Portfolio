@@ -10,6 +10,169 @@ let projectsMap = {};
 let activeProjectId = 'enterprise_rag';
 let activeCategory = 'all';
 let searchQuery = '';
+let studioMode = 'deep-dive';
+let traceTimer = null;
+let currentStageIdx = 0;
+const TRACE_INTERVAL_MS = 2200;
+
+const CATEGORY_PARAM_MAP = {
+  ai: 'ai-ml',
+  'ai-ml': 'ai-ml',
+  cloud: 'mlops',
+  mlops: 'mlops',
+  fullstack: 'fullstack',
+  'full-stack': 'fullstack',
+  datascience: 'datascience',
+  'data-science': 'datascience',
+  featured: 'featured',
+  live: 'live-demos',
+  'live-demos': 'live-demos',
+  demos: 'live-demos',
+  all: 'all'
+};
+
+const TECH_ICON_MAP = {
+  python: 'devicon-python-plain',
+  langchain: 'fas fa-link',
+  faiss: 'fas fa-bolt',
+  'google gemini': 'fas fa-wand-magic-sparkles',
+  streamlit: 'devicon-streamlit-plain',
+  pymupdf: 'fas fa-file-pdf',
+  chromadb: 'fas fa-cubes',
+  'groq api': 'fas fa-microchip',
+  docker: 'devicon-docker-plain',
+  'aws ec2': 'fab fa-aws',
+  'aws ecr': 'fab fa-aws',
+  'github actions': 'devicon-githubactions-plain',
+  mongodb: 'devicon-mongodb-plain',
+  flask: 'devicon-flask-original',
+  nltk: 'fas fa-language',
+  javascript: 'devicon-javascript-plain',
+  'chart.js': 'fas fa-chart-pie',
+  tensorflow: 'devicon-tensorflow-original',
+  keras: 'devicon-keras-plain',
+  pandas: 'devicon-pandas-plain',
+  'power bi': 'fas fa-chart-bar',
+  plotly: 'devicon-plotly-plain',
+  pytorch: 'devicon-pytorch-original',
+  'stable diffusion': 'fas fa-palette',
+  'scikit-learn': 'devicon-scikitlearn-plain',
+  css3: 'devicon-css3-plain',
+  html5: 'devicon-html5-plain',
+  'openweather api': 'fas fa-cloud-sun'
+};
+
+function getTechIconClass(techName) {
+  const key = String(techName || '').trim().toLowerCase();
+  return TECH_ICON_MAP[key] || 'fas fa-terminal';
+}
+
+function clearTraceFlow() {
+  if (traceTimer !== null) {
+    clearInterval(traceTimer);
+    traceTimer = null;
+  }
+  const traceBtn = document.getElementById('arch-trace-btn');
+  if (traceBtn) {
+    traceBtn.classList.remove('is-playing');
+    traceBtn.setAttribute('aria-pressed', 'false');
+    traceBtn.innerHTML = '&#9654; TRACE FLOW';
+  }
+  document.querySelectorAll('.arch-stage-card.is-tracing').forEach((el) => el.classList.remove('is-tracing'));
+  document.querySelectorAll('.arch-stage-connector.is-pulsing').forEach((el) => el.classList.remove('is-pulsing'));
+}
+
+function setStudioMode(mode) {
+  studioMode = mode === 'brief' ? 'brief' : 'deep-dive';
+  const finderWindow = document.querySelector('.finder-window');
+  if (finderWindow) {
+    finderWindow.classList.toggle('studio-mode-brief', studioMode === 'brief');
+  }
+  document.querySelectorAll('.finder-mode-btn').forEach((btn) => {
+    const isActive = btn.getAttribute('data-studio-mode') === studioMode;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', String(isActive));
+  });
+  if (studioMode === 'brief') {
+    clearTraceFlow();
+  }
+}
+
+function setupStudioModeToggle() {
+  const modeButtons = document.querySelectorAll('.finder-mode-btn');
+  if (!modeButtons.length) return;
+  modeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextMode = btn.getAttribute('data-studio-mode') || 'deep-dive';
+      setStudioMode(nextMode);
+    });
+  });
+  setStudioMode(studioMode);
+}
+
+function parseCategoryFromUrl() {
+  try {
+    const searchParams = new URLSearchParams(window.location.search);
+    let rawCategory = searchParams.get('category');
+
+    if (!rawCategory && window.location.hash) {
+      const hashStr = window.location.hash.replace(/^#/, '');
+      const queryIndex = hashStr.indexOf('?');
+      if (queryIndex !== -1) {
+        const hashParams = new URLSearchParams(hashStr.slice(queryIndex + 1));
+        rawCategory = hashParams.get('category');
+      }
+    }
+
+    if (!rawCategory) return null;
+    return CATEGORY_PARAM_MAP[rawCategory.trim().toLowerCase()] || null;
+  } catch {
+    return null;
+  }
+}
+
+function syncCategoryDropdownTrigger(catKey) {
+  const activeBtn =
+    document.querySelector(`.finder-cat-btn[data-category="${catKey}"]`) ||
+    document.querySelector('.finder-cat-btn[data-category="all"]');
+  if (!activeBtn) return;
+
+  const triggerIcon = document.getElementById('finder-cat-trigger-icon');
+  const triggerLabel = document.getElementById('finder-cat-trigger-label');
+  const triggerCount = document.getElementById('finder-cat-trigger-count');
+
+  const btnIcon = activeBtn.querySelector('i');
+  const btnSpan = activeBtn.querySelector('span');
+  const btnCount = activeBtn.querySelector('.finder-count');
+
+  if (triggerIcon && btnIcon) {
+    triggerIcon.className = btnIcon.className;
+  }
+  if (triggerLabel && btnSpan) {
+    triggerLabel.textContent = btnSpan.textContent.trim();
+  }
+  if (triggerCount && btnCount) {
+    triggerCount.textContent = btnCount.textContent.trim();
+  }
+}
+
+function applyCategorySelection(catKey, { selectFirstMatching = true } = {}) {
+  if (!catKey) return;
+  activeCategory = catKey;
+  document.querySelectorAll('.finder-cat-btn').forEach((btn) => {
+    const isMatch = btn.getAttribute('data-category') === catKey;
+    btn.classList.toggle('active', isMatch);
+    btn.setAttribute('aria-selected', String(isMatch));
+  });
+  syncCategoryDropdownTrigger(catKey);
+
+  if (selectFirstMatching) {
+    const filtered = getFilteredProjects();
+    if (filtered.length > 0 && !filtered.some((p) => p.id === activeProjectId)) {
+      activeProjectId = filtered[0].id;
+    }
+  }
+}
 
 export function getAssetUrl(path) {
   if (!path) return '';
@@ -18,6 +181,26 @@ export function getAssetUrl(path) {
   const cleanPath = path.startsWith('./') ? path.slice(2) : (path.startsWith('/') ? path.slice(1) : path);
   const normalizedBase = base.endsWith('/') ? base : `${base}/`;
   return `${normalizedBase}${cleanPath}`;
+}
+
+function setupHeaderAskAiButton() {
+  const askAiBtn = document.getElementById('finder-ask-ai-btn');
+  if (!askAiBtn) return;
+
+  askAiBtn.addEventListener('click', () => {
+    const activeProject = projectsMap[activeProjectId] || getProjectsList()[0];
+    if (!activeProject) return;
+    if (typeof window.openSakethAIWithPrompt === 'function') {
+      window.openSakethAIWithPrompt(
+        `Explain the architecture, key engineering tradeoffs, and impact of ${activeProject.title}`,
+        {
+          page: 'projects',
+          project_id: activeProject.id,
+          project_title: activeProject.title,
+        }
+      );
+    }
+  });
 }
 
 export async function initProjects() {
@@ -41,6 +224,23 @@ export async function initProjects() {
   setupMobileToggle();
   setupImageLightbox();
   setupStudioToggle();
+  setupStudioModeToggle();
+  setupHeaderAskAiButton();
+
+  // Apply URL ?category=ai | cloud | fullstack deep-link if present
+  const urlCategory = parseCategoryFromUrl();
+  if (urlCategory) {
+    applyCategorySelection(urlCategory, { selectFirstMatching: true });
+  }
+
+  window.addEventListener('hashchange', () => {
+    const nextCat = parseCategoryFromUrl();
+    if (nextCat) {
+      applyCategorySelection(nextCat, { selectFirstMatching: true });
+      renderSidebarList();
+      renderProjectDetail(activeProjectId);
+    }
+  });
 
   // Initial Render
   renderSidebarList();
@@ -51,6 +251,7 @@ function updateCategoryCounts() {
   const list = Object.values(projectsMap);
   const countAll = document.querySelector('#count-all');
   const countFeatured = document.querySelector('#count-featured');
+  const countLiveDemos = document.querySelector('#count-live-demos');
   const countAiMl = document.querySelector('#count-ai-ml');
   const countFullstack = document.querySelector('#count-fullstack');
   const countMlops = document.querySelector('#count-mlops');
@@ -58,23 +259,62 @@ function updateCategoryCounts() {
 
   if (countAll) countAll.textContent = list.length;
   if (countFeatured) countFeatured.textContent = list.filter((p) => p.isFeatured === true).length;
+  if (countLiveDemos) countLiveDemos.textContent = list.filter((p) => Boolean(p.links?.demo || p.liveUrl)).length;
   if (countAiMl) countAiMl.textContent = list.filter((p) => p.category === 'ai-ml').length;
   if (countFullstack) countFullstack.textContent = list.filter((p) => p.category === 'fullstack').length;
   if (countMlops) countMlops.textContent = list.filter((p) => p.category === 'mlops').length;
   if (countDataScience) countDataScience.textContent = list.filter((p) => p.category === 'datascience').length;
+  syncCategoryDropdownTrigger(activeCategory);
 }
 
 function setupCategoryFilters() {
+  const dropdown = document.getElementById('finder-cat-dropdown');
+  const trigger = document.getElementById('finder-cat-trigger');
   const catButtons = document.querySelectorAll('.finder-cat-btn');
+
+  const setDropdownOpen = (isOpen) => {
+    if (!dropdown || !trigger) return;
+    dropdown.classList.toggle('is-open', isOpen);
+    trigger.setAttribute('aria-expanded', String(isOpen));
+  };
+
+  if (trigger && dropdown) {
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setDropdownOpen(!dropdown.classList.contains('is-open'));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (dropdown.classList.contains('is-open') && e.target instanceof Node && !dropdown.contains(e.target)) {
+        setDropdownOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && dropdown.classList.contains('is-open')) {
+        setDropdownOpen(false);
+        trigger.focus();
+      }
+    });
+  }
+
   catButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      catButtons.forEach((b) => b.classList.remove('active'));
+      catButtons.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
       activeCategory = btn.getAttribute('data-category');
+      syncCategoryDropdownTrigger(activeCategory);
+      setDropdownOpen(false);
       renderSidebarList();
       if (window.scrollAnimationController) window.scrollAnimationController.refresh();
     });
   });
+
+  syncCategoryDropdownTrigger(activeCategory);
 }
 
 function setupSearchInput() {
@@ -221,8 +461,11 @@ export function openProjectInStudio(projectId) {
   const searchInput = document.querySelector('#finder-project-search');
   if (searchInput) searchInput.value = '';
   document.querySelectorAll('.finder-cat-btn').forEach((btn) => {
-    btn.classList.toggle('active', btn.getAttribute('data-category') === 'all');
+    const isMatch = btn.getAttribute('data-category') === 'all';
+    btn.classList.toggle('active', isMatch);
+    btn.setAttribute('aria-selected', String(isMatch));
   });
+  syncCategoryDropdownTrigger('all');
   renderSidebarList();
 
   // 3. Select project and render details
@@ -259,6 +502,8 @@ function getFilteredProjects() {
     let matchCat = true;
     if (activeCategory === 'featured') {
       matchCat = p.isFeatured === true;
+    } else if (activeCategory === 'live-demos') {
+      matchCat = Boolean(p.links?.demo || p.liveUrl);
     } else if (activeCategory !== 'all') {
       matchCat = p.category === activeCategory;
     }
@@ -294,15 +539,18 @@ function renderSidebarList() {
     .map((p, idx) => {
       const isActive = p.id === activeProjectId ? 'active' : '';
       const indexLabel = String(idx + 1).padStart(2, '0');
+      const hasLiveDemo = Boolean(p.links?.demo || p.liveUrl);
 
       return `
         <div class="finder-nav-item ${isActive}" data-id="${p.id}" tabindex="0" role="button" aria-label="Select ${p.title}">
           <span class="finder-item-index" aria-hidden="true">${indexLabel}</span>
           <div class="finder-item-info">
-            <div class="finder-item-title">${p.title}</div>
+            <div class="finder-item-title-row">
+              <span class="finder-item-title">${p.title}</span>
+              ${hasLiveDemo ? '<span class="finder-live-tag" title="Live Demo Hosted">LIVE</span>' : ''}
+            </div>
             <div class="finder-item-subtitle">${p.subtitle || p.category}</div>
           </div>
-          <div class="finder-active-indicator"></div>
         </div>
       `;
     })
@@ -339,7 +587,18 @@ function renderSidebarList() {
 
 function selectProject(id) {
   if (!projectsMap[id]) return;
+  clearTraceFlow();
   activeProjectId = id;
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(
+      new CustomEvent('nexus:project-changed', {
+        detail: {
+          project_id: id,
+          project_title: projectsMap[id].title,
+        },
+      })
+    );
+  }
 
   // Immediate update for sidebar active state
   document.querySelectorAll('.finder-nav-item').forEach((item) => {
@@ -482,64 +741,36 @@ function renderSystemFlowSection(steps, projectCategory = 'ai-ml', project = nul
   if (normalizedStages.length === 0) return '';
 
   const totalStages = normalizedStages.length;
-  const nodeW = 146;
-  const nodeH = 94;
-  const gap = 34;
-  const padLeft = 16;
-  const padTop = 18;
-  const totalSvgWidth = padLeft * 2 + totalStages * nodeW + (totalStages - 1) * gap;
-  const totalSvgHeight = 132;
 
-  let svgPathsHtml = '';
-  let svgNodesHtml = '';
+  const flowStripHtml = normalizedStages
+    .map((stage, idx) => {
+      const stageNum = String(stage.stageNumber || idx + 1).padStart(2, '0');
+      const category = (stage.category || 'PROCESSING').toUpperCase();
+      const rawName = stage.name || `Stage ${stageNum}`;
+      const connectorHtml =
+        idx < totalStages - 1
+          ? `
+        <div class="arch-stage-connector" data-connector-idx="${idx}" aria-hidden="true">
+          <span class="arch-connector-line"></span>
+          <span class="arch-connector-pulse"></span>
+          <span class="arch-connector-arrow">&#8250;</span>
+        </div>
+      `
+          : '';
 
-  normalizedStages.forEach((stage, idx) => {
-    const x = padLeft + idx * (nodeW + gap);
-    const y = padTop;
-    const stageNum = String(stage.stageNumber || idx + 1).padStart(2, '0');
-    const category = (stage.category || 'PROCESSING').toUpperCase();
-    const rawName = stage.name || ('Stage ' + stageNum);
-
-    let line1 = rawName;
-    let line2 = '';
-    if (rawName.length > 16 && rawName.includes(' ')) {
-      const words = rawName.split(' ');
-      const mid = Math.ceil(words.length / 2);
-      line1 = words.slice(0, mid).join(' ');
-      line2 = words.slice(mid).join(' ');
-    }
-
-    if (idx < totalStages - 1) {
-      const x1 = x + nodeW;
-      const y1 = y + Math.round(nodeH / 2);
-      const x2 = x + nodeW + gap - 8;
-      const y2 = y1;
-      const pathId = 'arch-path-' + p.id + '-' + idx;
-
-      svgPathsHtml += `
-        <g class="arch-path-group" aria-hidden="true">
-          <path id="${pathId}" class="arch-svg-path" d="M ${x1} ${y1} L ${x2} ${y2}" marker-end="url(#arch-arrow-${p.id})" />
-          <circle class="arch-flow-dot" r="3" fill="#F45135">
-            <animateMotion dur="${(2.0 + idx * 0.25).toFixed(2)}s" repeatCount="indefinite" path="M ${x1} ${y1} L ${x2} ${y2}" />
-          </circle>
-        </g>
+      return `
+        <button type="button" class="arch-stage-card ${idx === 0 ? 'active' : ''}" data-stage-idx="${idx}" aria-pressed="${idx === 0 ? 'true' : 'false'}" aria-label="Inspect Stage ${stageNum}: ${rawName}">
+          <div class="arch-stage-card-top">
+            <span class="arch-stage-num">[${stageNum}]</span>
+            <span class="arch-stage-cat" title="${category}">${category}</span>
+            <span class="arch-stage-dot" aria-hidden="true"></span>
+          </div>
+          <div class="arch-stage-name">${rawName}</div>
+        </button>
+        ${connectorHtml}
       `;
-    }
-
-    svgNodesHtml += `
-      <g class="arch-svg-node ${idx === 0 ? 'active' : ''}" data-stage-idx="${idx}" tabindex="0" role="button" aria-label="Inspect Stage ${stageNum}: ${rawName}">
-        <rect class="arch-node-bg" x="${x}" y="${y}" width="${nodeW}" height="${nodeH}" rx="8" ry="8" />
-        <rect class="arch-node-accent-line" x="${x + 10}" y="${y + 2}" width="26" height="2.5" rx="1" fill="#F45135" />
-        <text class="arch-node-num" x="${x + 12}" y="${y + 22}">[${stageNum}]</text>
-        <text class="arch-node-cat" x="${x + 50}" y="${y + 22}">${category}</text>
-        <text class="arch-node-title" x="${x + 12}" y="${y + 46}">
-          <tspan x="${x + 12}" dy="0">${line1}</tspan>
-          ${line2 ? `<tspan x="${x + 12}" dy="16">${line2}</tspan>` : ''}
-        </text>
-        <circle class="arch-node-indicator" cx="${x + nodeW - 14}" cy="${y + 18}" r="3.5" />
-      </g>
-    `;
-  });
+    })
+    .join('');
 
   const initialStage = normalizedStages[0];
   const initialTechPills = (initialStage.tech || [])
@@ -547,33 +778,35 @@ function renderSystemFlowSection(steps, projectCategory = 'ai-ml', project = nul
     .join(' ');
 
   return `
-    <div class="finder-card span-full finder-system-architecture-card">
-      <div class="finder-system-flow-header">
+    <div class="finder-card span-full finder-system-architecture-card" data-studio-section="deep-dive">
+      <div class="finder-system-flow-header arch-header-with-controls">
         <div>
           <span class="finder-sys-eyebrow">SYSTEM ARCHITECTURE</span>
           <h3 class="finder-card-header"><i class="fas fa-sitemap"></i> Interactive Architecture Diagram</h3>
         </div>
+        <div class="arch-playback-controls" role="group" aria-label="Architecture flow playback controls">
+          <button type="button" id="arch-prev-btn" class="arch-ctrl-btn" aria-label="Previous architecture stage" title="Previous stage">&#9664;</button>
+          <button type="button" id="arch-next-btn" class="arch-ctrl-btn" aria-label="Next architecture stage" title="Next stage">&#9654;</button>
+          <button type="button" id="arch-trace-btn" class="arch-ctrl-btn arch-trace-btn" aria-pressed="false" aria-label="Trace architecture flow automatically">&#9654; TRACE FLOW</button>
+        </div>
       </div>
 
-      <!-- Animated Responsive SVG Diagram Canvas -->
-      <div class="arch-svg-container" tabindex="0" aria-label="Interactive SVG Architecture Diagram">
-        <svg class="arch-svg-canvas" viewBox="0 0 ${totalSvgWidth} ${totalSvgHeight}" width="${totalSvgWidth}" height="${totalSvgHeight}" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <marker id="arch-arrow-${p.id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#F45135" />
-            </marker>
-          </defs>
-          ${svgPathsHtml}
-          ${svgNodesHtml}
-        </svg>
+      <!-- Responsive 6-Column Architecture Node Strip (Scrolls horizontally on small screens) -->
+      <div class="arch-flow-container" aria-label="Interactive Architecture Pipeline Stages">
+        <div class="arch-flow-track" style="--arch-stage-count: ${totalStages};">
+          ${flowStripHtml}
+        </div>
       </div>
 
       <!-- Live Stage Inspector Deep-Dive -->
       <div id="finder-stage-deepdive" class="finder-stage-deepdive" role="region" aria-live="polite" aria-label="Selected Pipeline Stage Details">
         <div class="stage-deepdive-header">
-          <div class="stage-deepdive-meta">
-            <span class="stage-num">[0${initialStage.stageNumber || 1}]</span>
-            <span class="stage-cat">${initialStage.category || 'PROCESSING'}</span>
+          <div class="stage-deepdive-top-row">
+            <div class="stage-deepdive-meta">
+              <span class="stage-num">[0${initialStage.stageNumber || 1}]</span>
+              <span class="stage-cat">${initialStage.category || 'PROCESSING'}</span>
+            </div>
+            <button type="button" class="stage-ask-ai-link" data-ask-stage="true">Ask NEXUS about this stage &#8599;</button>
           </div>
           <h4 class="stage-title">${initialStage.name}</h4>
           ${initialTechPills ? `<div class="stage-tech-row">${initialTechPills}</div>` : ''}
@@ -607,6 +840,9 @@ function renderSystemFlowSection(steps, projectCategory = 'ai-ml', project = nul
 }
 
 function renderProjectDetail(id) {
+  clearTraceFlow();
+  currentStageIdx = 0;
+
   const p = projectsMap[id] || getProjectsList()[0];
   if (!p) return;
 
@@ -616,23 +852,32 @@ function renderProjectDetail(id) {
     breadcrumb.innerHTML = `<span class="finder-bc-prefix">Projects / </span><span class="finder-bc-name">${p.title}</span>`;
   }
 
+  // Update Header ASK AI accessible label for active project
+  const headerAskAiBtn = document.getElementById('finder-ask-ai-btn');
+  if (headerAskAiBtn) {
+    headerAskAiBtn.setAttribute('aria-label', `Ask NEXUS about ${p.title}`);
+  }
+
   const workspaceContainer = document.querySelector('#finder-detail-container');
   if (!workspaceContainer) return;
 
   const heroImg = getAssetUrl(p.heroImage || 'assets/projects/enterprise_rag_agent.png');
 
-  // Tech stack shield badges
-  const techBadgesHtml = p.techStackDetailed
-    ? p.techStackDetailed
-      .map(
-        (t) => `
-      <span class="finder-tech-badge" title="${t.name}">
-        <img src="${t.badge}" alt="${t.name}" loading="lazy" />
-      </span>
-    `
-      )
-      .join('')
-    : (p.tags || []).map((t) => `<span class="finder-tag-pill">${t}</span>`).join('');
+  // Dark obsidian-orange monochrome-icon Tech Stack pills (preserves techStackDetailed data)
+  const techItems = p.techStackDetailed && p.techStackDetailed.length
+    ? p.techStackDetailed.map((t) => t.name)
+    : (p.tags || []);
+  const techBadgesHtml = techItems
+    .map((name) => {
+      const iconCls = getTechIconClass(name);
+      return `
+        <span class="finder-tech-pill-badge" title="${name}">
+          <i class="${iconCls} finder-tech-pill-icon" aria-hidden="true"></i>
+          <span>${name}</span>
+        </span>
+      `;
+    })
+    .join('');
 
   // Key features
   const featuresHtml = p.keyFeatures
@@ -659,25 +904,6 @@ function renderProjectDetail(id) {
       </div>
     `
       )
-      .join('')
-    : '';
-
-  // Related projects cards
-  const relatedHtml = p.relatedProjectIds
-    ? p.relatedProjectIds
-      .map((relId) => {
-        const rel = projectsMap[relId];
-        if (!rel) return '';
-        return `
-        <div class="finder-related-card" data-rel-id="${rel.id}" tabindex="0" role="button" aria-label="View related project ${rel.title}">
-          <img src="${getAssetUrl(rel.heroImage || 'assets/projects/enterprise_rag_agent.png')}" alt="${rel.title}" class="finder-related-thumb" />
-          <div class="finder-related-info">
-            <div class="finder-related-title">${rel.title}</div>
-            <span class="finder-related-cat">${rel.category}</span>
-          </div>
-        </div>
-      `;
-      })
       .join('')
     : '';
 
@@ -740,18 +966,18 @@ function renderProjectDetail(id) {
     <div id="finder-details-grid-wrapper" class="finder-details-grid-wrapper mobile-collapsed">
       <div class="finder-details-grid">
         <!-- 1. OVERVIEW -->
-        <div class="finder-card span-full">
+        <div class="finder-card span-full" data-studio-section="deep-dive">
           <h3 class="finder-card-header"><i class="fas fa-align-left"></i> Overview</h3>
           <p class="finder-card-text">${p.overview}</p>
         </div>
 
         <!-- 2. PROBLEM & SOLUTION -->
-        <div class="finder-card span-half">
+        <div class="finder-card span-half" data-studio-section="deep-dive">
           <h3 class="finder-card-header"><i class="fas fa-exclamation-triangle"></i> Problem Statement</h3>
           <p class="finder-card-text">${p.problem}</p>
         </div>
 
-        <div class="finder-card span-half">
+        <div class="finder-card span-half" data-studio-section="deep-dive">
           <h3 class="finder-card-header"><i class="fas fa-lightbulb"></i> Engineering Solution</h3>
           <p class="finder-card-text">${p.solution}</p>
         </div>
@@ -762,7 +988,7 @@ function renderProjectDetail(id) {
         <!-- 3b. TECHNICAL RIGOR & ENGINEERING CHALLENGES -->
         ${p.challenges
       ? `
-          <div class="finder-card span-full finder-challenges-card">
+          <div class="finder-card span-full finder-challenges-card" data-studio-section="deep-dive">
             <div class="finder-challenges-header">
               <span class="finder-sys-eyebrow">TECHNICAL RIGOR</span>
               <h3 class="finder-card-header"><i class="fas fa-shield-alt"></i> Engineering Challenge &amp; Resolution</h3>
@@ -811,7 +1037,7 @@ function renderProjectDetail(id) {
         <!-- 5. KEY FEATURES & ENGINEERING DECISIONS -->
         ${featuresHtml
       ? `
-          <div class="finder-card span-half">
+          <div class="finder-card span-half finder-features-card">
             <h3 class="finder-card-header"><i class="fas fa-list-check"></i> Key Features</h3>
             <ul class="finder-features-list">
               ${featuresHtml}
@@ -823,7 +1049,7 @@ function renderProjectDetail(id) {
 
         ${p.engineeringDecisions
       ? `
-          <div class="finder-card span-half">
+          <div class="finder-card span-half" data-studio-section="deep-dive">
             <h3 class="finder-card-header"><i class="fas fa-cogs"></i> Engineering Decisions</h3>
             <ul class="finder-features-list">
               ${p.engineeringDecisions.map((d) => `<li><i class="fas fa-sliders-h"></i> <span>${d}</span></li>`).join('')}
@@ -833,18 +1059,12 @@ function renderProjectDetail(id) {
       : ''
     }
 
-        <!-- 6. RELATED PROJECTS -->
-        ${relatedHtml
-      ? `
-          <div class="finder-card span-full">
-            <h3 class="finder-card-header"><i class="fas fa-network-wired"></i> Related Projects</h3>
-            <div class="finder-related-grid">
-              ${relatedHtml}
-            </div>
-          </div>
-        `
-      : ''
-    }
+        <!-- BRIEF MODE FOOTER CTA -->
+        <div class="finder-brief-footer span-full">
+          <button type="button" id="finder-switch-deepdive-btn" class="finder-switch-deepdive-btn">
+            Switch to Systems Deep-Dive &#8594;
+          </button>
+        </div>
       </div>
     </div>
   `;
@@ -884,42 +1104,61 @@ function renderProjectDetail(id) {
     });
   }
 
-  // Bind click & keyboard handlers to related project cards
-  workspaceContainer.querySelectorAll('.finder-related-card').forEach((card) => {
-    const handleRelClick = () => {
-      const relId = card.getAttribute('data-rel-id');
-      if (relId) selectProject(relId);
-    };
-
-    card.addEventListener('click', handleRelClick);
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        handleRelClick();
+  // Bind BRIEF mode footer "Switch to Systems Deep-Dive" button
+  const switchDeepDiveBtn = workspaceContainer.querySelector('#finder-switch-deepdive-btn');
+  if (switchDeepDiveBtn) {
+    switchDeepDiveBtn.addEventListener('click', () => {
+      setStudioMode('deep-dive');
+      const workspaceScrollParent = document.querySelector('#finder-workspace');
+      if (workspaceScrollParent) {
+        workspaceScrollParent.scrollTo({ top: 0, behavior: 'smooth' });
       }
     });
-  });
+  }
 
-  // Bind interactive SVG stage node events
-  const stageNodes = workspaceContainer.querySelectorAll('.arch-svg-node');
+  // Bind interactive Architecture Stage Strip, Playback Controls & Stage Ask-AI Bridge
+  const stageNodes = workspaceContainer.querySelectorAll('.arch-stage-card');
+  const connectors = workspaceContainer.querySelectorAll('.arch-stage-connector');
   const deepDiveCard = workspaceContainer.querySelector('#finder-stage-deepdive');
+  const prevBtn = workspaceContainer.querySelector('#arch-prev-btn');
+  const nextBtn = workspaceContainer.querySelector('#arch-next-btn');
+  const traceBtn = workspaceContainer.querySelector('#arch-trace-btn');
+
   if (stageNodes.length && deepDiveCard && p.architectureStages && p.architectureStages.length) {
-    const updateStageSelection = (idx) => {
-      const stage = p.architectureStages[idx];
+    const totalStages = p.architectureStages.length;
+
+    const updateStageSelection = (idx, { isTracingStep = false } = {}) => {
+      const safeIdx = ((idx % totalStages) + totalStages) % totalStages;
+      const stage = p.architectureStages[safeIdx];
       if (!stage) return;
+      currentStageIdx = safeIdx;
 
       stageNodes.forEach((node) => {
-        const isSelected = parseInt(node.getAttribute('data-stage-idx'), 10) === idx;
+        const nodeIdx = parseInt(node.getAttribute('data-stage-idx'), 10);
+        const isSelected = nodeIdx === safeIdx;
         node.classList.toggle('active', isSelected);
+        node.classList.toggle('is-tracing', isSelected && isTracingStep);
+        node.setAttribute('aria-pressed', String(isSelected));
       });
 
+      connectors.forEach((conn) => {
+        const connIdx = parseInt(conn.getAttribute('data-connector-idx'), 10);
+        // Pulse the connector feeding into the active stage (or first connector when wrapping to 0)
+        const shouldPulse = isTracingStep && (connIdx === safeIdx - 1 || (safeIdx === 0 && connIdx === 0));
+        conn.classList.toggle('is-pulsing', shouldPulse);
+      });
+
+      const stageNum = String(stage.stageNumber || safeIdx + 1).padStart(2, '0');
       const techPills = (stage.tech || []).map((t) => `<span class="finder-tech-pill">${t}</span>`).join(' ');
 
       deepDiveCard.innerHTML = `
         <div class="stage-deepdive-header">
-          <div class="stage-deepdive-meta">
-            <span class="stage-num">[0${stage.stageNumber || idx + 1}]</span>
-            <span class="stage-cat">${stage.category || 'PROCESSING'}</span>
+          <div class="stage-deepdive-top-row">
+            <div class="stage-deepdive-meta">
+              <span class="stage-num">[${stageNum}]</span>
+              <span class="stage-cat">${stage.category || 'PROCESSING'}</span>
+            </div>
+            <button type="button" class="stage-ask-ai-link" data-ask-stage="true">Ask NEXUS about this stage &#8599;</button>
           </div>
           <h4 class="stage-title">${stage.name}</h4>
           ${techPills ? `<div class="stage-tech-row">${techPills}</div>` : ''}
@@ -950,16 +1189,77 @@ function renderProjectDetail(id) {
       `;
     };
 
+    // Delegate "Ask AI about this stage ↗" clicks inside #finder-stage-deepdive
+    deepDiveCard.addEventListener('click', (e) => {
+      const target = e.target instanceof Element ? e.target.closest('[data-ask-stage]') : null;
+      if (!target) return;
+      const activeStage = p.architectureStages[currentStageIdx] || p.architectureStages[0];
+      if (activeStage && typeof window.openSakethAIWithPrompt === 'function') {
+        const sNum = String(activeStage.stageNumber || currentStageIdx + 1).padStart(2, '0');
+        window.openSakethAIWithPrompt(
+          `In ${p.title}, explain Stage ${sNum} (${activeStage.name}): what are its inputs, outputs, and key engineering decisions?`,
+          {
+            page: 'projects',
+            project_id: p.id,
+            project_title: p.title,
+            stage_index: currentStageIdx,
+            stage_title: activeStage.name,
+            stage_summary: activeStage.responsibility || activeStage.engineeringDecision || '',
+          }
+        );
+      }
+    });
+
     stageNodes.forEach((node) => {
       const idx = parseInt(node.getAttribute('data-stage-idx'), 10) || 0;
-      node.addEventListener('click', () => updateStageSelection(idx));
+      node.addEventListener('click', () => {
+        clearTraceFlow();
+        updateStageSelection(idx);
+      });
       node.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
+          clearTraceFlow();
           updateStageSelection(idx);
         }
       });
     });
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        clearTraceFlow();
+        updateStageSelection(currentStageIdx - 1);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        clearTraceFlow();
+        updateStageSelection(currentStageIdx + 1);
+      });
+    }
+
+    if (traceBtn) {
+      traceBtn.addEventListener('click', () => {
+        if (traceTimer !== null) {
+          clearTraceFlow();
+          return;
+        }
+
+        traceBtn.classList.add('is-playing');
+        traceBtn.setAttribute('aria-pressed', 'true');
+        traceBtn.innerHTML = '&#9632; STOP';
+
+        // If already on the final stage, start fresh from [01]; otherwise highlight current and step forward
+        const startIdx = currentStageIdx >= totalStages - 1 ? 0 : currentStageIdx;
+        updateStageSelection(startIdx, { isTracingStep: true });
+
+        traceTimer = window.setInterval(() => {
+          const nextIdx = (currentStageIdx + 1) % totalStages;
+          updateStageSelection(nextIdx, { isTracingStep: true });
+        }, TRACE_INTERVAL_MS);
+      });
+    }
   }
 }
 

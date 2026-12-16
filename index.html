@@ -222,7 +222,7 @@
 
             <!-- 3. Supporting Description -->
             <p class="hero-lead-desc" data-hero-elem="desc">
-              Right now? I'm turning ideas into working systems — one line of code at a time.
+              I build grounded RAG agents, speech AI pipelines, and automated AWS MLOps systems—turning research prototypes into reliable production software.
             </p>
 
             <!-- 4. CTA Buttons -->
@@ -267,6 +267,17 @@
                   <polyline points="7 7 17 7 17 17"></polyline>
                 </svg>
               </a>
+            </div>
+
+            <!-- 5. Compact Monospace Proof Strip -->
+            <div class="hero-proof-strip mono" data-hero-elem="proof-strip" aria-label="Engineering Credentials">
+              <span class="proof-strip-item">IIIT-H SPEECH LAB INTERN</span>
+              <span class="proof-strip-sep" aria-hidden="true"></span>
+              <span class="proof-strip-item">10 SHIPPED SYSTEMS</span>
+              <span class="proof-strip-sep" aria-hidden="true"></span>
+              <span class="proof-strip-item">4 LIVE DEMOS</span>
+              <span class="proof-strip-sep" aria-hidden="true"></span>
+              <span class="proof-strip-item">TCS DIGITAL OFFER HOLDER</span>
             </div>
           </div>
 
@@ -355,19 +366,21 @@
         </div>
 
         <!-- Single Full-Width Bottom Expertise Strip -->
-        <div class="hero-expertise-strip" data-hero-elem="expertise">
-          <div class="expertise-item">
+        <nav class="hero-expertise-strip" data-hero-elem="expertise" aria-label="Core Engineering Capabilities">
+          <a href="projects/#projects?category=fullstack" class="expertise-item expertise-link" data-category="fullstack"
+            data-projects-target="#projects?category=fullstack" aria-label="Explore Full-Stack Development projects">
             <svg class="expertise-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F45135"
               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="16 18 22 12 16 6"></polyline>
               <polyline points="8 6 2 12 8 18"></polyline>
             </svg>
             <span class="expertise-label">Full-Stack Development</span>
-          </div>
+          </a>
 
           <span class="expertise-separator" aria-hidden="true"></span>
 
-          <div class="expertise-item">
+          <a href="projects/#projects?category=ai" class="expertise-item expertise-link" data-category="ai"
+            data-projects-target="#projects?category=ai" aria-label="Explore Applied AI &amp; Machine Learning projects">
             <svg class="expertise-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F45135"
               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
@@ -375,18 +388,19 @@
               <polyline points="2 12 12 17 22 12"></polyline>
             </svg>
             <span class="expertise-label">Applied AI &amp; Machine Learning</span>
-          </div>
+          </a>
 
           <span class="expertise-separator" aria-hidden="true"></span>
 
-          <div class="expertise-item">
+          <a href="projects/#projects?category=cloud" class="expertise-item expertise-link" data-category="cloud"
+            data-projects-target="#projects?category=cloud" aria-label="Explore Cloud &amp; Deployment projects">
             <svg class="expertise-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F45135"
               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
             </svg>
             <span class="expertise-label">Cloud &amp; Deployment</span>
-          </div>
-        </div>
+          </a>
+        </nav>
       </div>
     </section>
 
@@ -500,17 +514,17 @@
               </span>
             </a>
 
-            <!-- 3. AWS Cloud Practitioner Essentials -->
+            <!-- 3. AWS Skill Builder (Course Completions) -->
             <a href="assets/certificates/AWS%20Cloud%20Practitioner%20Essentials.pdf" target="_blank"
               rel="noopener noreferrer" class="credential-row">
-              <span class="credential-category mono">Cloud Infrastructure</span>
+              <span class="credential-category mono">Cloud Learning</span>
               <div class="credential-main">
-                <span class="credential-title">AWS Cloud Practitioner Essentials</span>
-                <span class="credential-details mono">Cloud Architecture, IAM Security, Global Infrastructure &amp; S3 /
-                  EC2</span>
+                <span class="credential-title">AWS Skill Builder &middot; Cloud &amp; GenAI</span>
+                <span class="credential-details mono">Course Completion &middot; Cloud Practitioner Essentials &amp;
+                  AIF-C01 Exam Prep</span>
               </div>
               <div class="credential-meta">
-                <span class="credential-issuer mono">Amazon Web Services</span>
+                <span class="credential-issuer mono">AWS Skill Builder</span>
                 <span class="credential-date mono">Apr 2025</span>
               </div>
               <span class="credential-action" aria-label="Open Certificate">
@@ -899,9 +913,11 @@
         <div class="footer-nav-col">
           <span class="footer-col-title mono">// NAVIGATION</span>
           <ul class="footer-nav-links">
+            <li><a href="./" data-footer-link="home" aria-current="page">Home</a></li>
             <li><a href="projects/" data-footer-link="projects">Projects</a></li>
             <li><a href="about/" data-footer-link="about">About</a></li>
             <li><a href="research/" data-footer-link="research">Research</a></li>
+            <li><a href="#workbench" id="footer-workbench-trigger" data-footer-link="workbench">Workbench</a></li>
             <li><a href="contact/" data-footer-link="contact">Contact</a></li>
           </ul>
         </div>
@@ -1047,9 +1063,8 @@
           <div id="workbench-pane-ask" class="workbench-view-pane">
             <div class="workbench-ask-container">
               <div class="workbench-section-header">
-                <span class="workbench-section-title">// GROUNDED PORTFOLIO DIGITAL TWIN</span>
-                <span class="workbench-section-meta"><i class="fas fa-shield-alt" style="color: #F45135;"></i> Verified
-                  Data Only</span>
+                <span class="workbench-section-title">// NEXUS // PORTFOLIO INTELLIGENCE</span>
+                <span class="workbench-section-meta" id="workbench-ask-status" data-state="connecting">Connecting</span>
               </div>
               <div id="workbench-chat-messages" class="workbench-chat-messages" role="log" aria-live="polite"></div>
               <div class="workbench-suggested-area" style="margin-top: 6px; padding-top: 8px;">
@@ -1069,8 +1084,8 @@
                 style="display: flex; gap: 8px; margin-top: 10px; align-items: center;">
                 <textarea id="workbench-ask-input" class="workbench-search-input workbench-chat-textarea"
                   style="padding: 9px 14px; font-size: 13px; min-height: 38px; max-height: 112px; resize: vertical;"
-                  placeholder="Ask me about a project, technology, or engineering decision..."
-                  aria-label="Ask about my work" autocomplete="off" spellcheck="false" rows="1"></textarea>
+                  placeholder="Ask NEXUS about a project, technology, or engineering decision..."
+                  aria-label="Ask NEXUS about my work" autocomplete="off" spellcheck="false" maxlength="500" rows="1"></textarea>
                 <button type="button" id="workbench-ask-submit-btn" class="workbench-tag accent-tag"
                   aria-label="Send message"
                   style="height: 38px; padding: 0 16px; border: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 12px;">

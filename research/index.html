@@ -178,39 +178,43 @@
       <div class="credential-bar" data-reveal="fade-up">
         <div class="credential-info">
           <h2>International Institute of Information Technology (IIIT) Hyderabad</h2>
-          <p>Speech Processing Lab · Language Technologies Research Center (LTRC)</p>
+          <p class="credential-lab">Speech Processing Lab &middot; LTRC</p>
+          <p class="credential-advisor">Advisor: Prof. Chiranjeevi Yarra</p>
         </div>
         <div class="credential-badges">
-          <span class="pill pill-emerald"><span class="badge-dot">•</span> 01 Dec 2024 - 31 May 2025</span>
-          <a href="#chronology" class="pill pill-orange">View Academic Chronology ↗</a>
+          <span class="pill pill-emerald"><span class="badge-dot">&bull;</span> 01 Dec 2024 &ndash; 31 May 2025</span>
+          <a href="#chronology" class="pill pill-orange">View Academic Chronology &#8599;</a>
+          <button type="button" id="research-ask-ai-btn" class="pill pill-ask-ai"
+            aria-label="Ask NEXUS — Portfolio Intelligence about IIIT Hyderabad speech research">
+            <span class="ask-ai-sparkle" aria-hidden="true">&#10022;</span>
+            <span>Ask NEXUS</span>
+          </button>
         </div>
       </div>
 
-      <div class="kpi-grid">
-        <div class="kpi-card" data-reveal="card">
+      <div class="kpi-grid telemetry-strip" role="region" aria-label="Key Research Metrics">
+        <div class="kpi-card telemetry-cell" data-reveal="card">
           <div class="kpi-value">
             <span class="stat-number">91.54%</span>
           </div>
           <span class="kpi-label">Baseline rVAD Accuracy</span>
           <p class="kpi-desc">Initial 10 ms frame-level classification evaluated against SRT reference timings.</p>
         </div>
-        <div class="kpi-card highlight" data-reveal="card">
+        <div class="kpi-card telemetry-cell highlight" data-reveal="card">
           <div class="kpi-value">
             <span class="stat-number">96.02%</span>
           </div>
           <span class="kpi-label">Optimized Accuracy</span>
-          <p class="kpi-desc"><strong>+4.48% gain</strong> I achieved by designing a boundary-constrained short-gap
-            recovery filter.</p>
+          <p class="kpi-desc"><strong>+4.48% gain</strong> achieved via boundary-constrained short-gap recovery filtering.</p>
         </div>
-        <div class="kpi-card highlight" data-reveal="card">
+        <div class="kpi-card telemetry-cell highlight" data-reveal="card">
           <div class="kpi-value">
             <span class="stat-number">0.9791</span>
           </div>
           <span class="kpi-label">Peak F1 Score (-70.4% FN)</span>
-          <p class="kpi-desc">I reduced missed speech frames from 1,116 to 330 while achieving an optimal <strong>0.9943
-              recall</strong>.</p>
+          <p class="kpi-desc">Reduced missed speech frames from 1,116 to 330 while achieving <strong>0.9943 recall</strong>.</p>
         </div>
-        <div class="kpi-card" data-reveal="card">
+        <div class="kpi-card telemetry-cell" data-reveal="card">
           <div class="kpi-value">
             <span class="stat-number">0.978</span>
           </div>
@@ -220,6 +224,10 @@
           </p>
         </div>
       </div>
+
+      <p class="research-scope-note" data-reveal="fade-up">
+        // NOTE: Documented IIIT-H lab research records (unpublished). SRT timings reflect captioning cadence rather than true acoustic silence&mdash;see <a href="#benchmarks-section" class="scope-note-link" data-jump-exp="exp3">[EXP 03]</a>.
+      </p>
     </section>
 
     <section class="section-block">
@@ -268,7 +276,8 @@
           <span>FRAME SHIFT: 10 ms (16 kHz)</span>
         </div>
         <div class="pipeline-steps">
-          <div class="step-node">
+          <div class="step-node step-node-interactive" data-target-exp="exp3" role="button" tabindex="0"
+            aria-label="Inspect Experiment 03: Subtitle-Gap Silence Analysis">
             <span class="step-num">[01] INGESTION</span>
             <span class="step-title">Lecture Audio</span>
             <span class="step-sub">Udemy stream &amp; SRT extraction</span>
@@ -278,17 +287,20 @@
             <span class="step-title">10 ms Frame Shift</span>
             <span class="step-sub">Acoustic feature segmentation</span>
           </div>
-          <div class="step-node">
+          <div class="step-node step-node-interactive" data-target-exp="exp1" role="button" tabindex="0"
+            aria-label="Inspect Experiment 01: Short-Gap Recovery for rVAD 2.0 Core">
             <span class="step-num">[03] CLASSIFIER</span>
             <span class="step-title">rVAD 2.0 Core</span>
             <span class="step-sub">Binary 0/1 sequence (91.54% base)</span>
           </div>
-          <div class="step-node active-step">
+          <div class="step-node step-node-interactive active-step" data-target-exp="exp1" role="button" tabindex="0"
+            aria-label="Inspect Experiment 01: Short-Gap Fill Algorithm">
             <span class="step-num">[04] POST-PROCESS</span>
             <span class="step-title">Short-Gap Fill</span>
             <span class="step-sub">50 / 80 / 100 frame recovery</span>
           </div>
-          <div class="step-node">
+          <div class="step-node step-node-interactive" data-target-exp="exp2" role="button" tabindex="0"
+            aria-label="Inspect Experiment 02: WhisperX Word-Level Alignment">
             <span class="step-num">[05] DOWNSTREAM</span>
             <span class="step-title">WhisperX &amp; QA</span>
             <span class="step-sub">Word alignment &amp; video stitching</span>
@@ -297,26 +309,29 @@
       </div>
     </section>
 
-    <section class="section-block">
+    <section id="benchmarks-section" class="section-block">
       <div class="eyebrow" data-reveal="fade-up">// 02 · EMPIRICAL CASE STUDIES (CLICK TO INSPECT)</div>
       <h2 class="section-title" data-reveal="heading">My Controlled Lecture Audio Benchmarks</h2>
       <p class="section-subtitle" data-reveal="fade-up">Interactive breakdown of the three evaluation experiments I conducted on educational
         lecture audio.</p>
 
-      <div class="tabs-header" role="tablist" data-reveal="fade-up">
-        <button class="tab-btn active" onclick="switchTab(event, 'exp1')">
+      <div class="tabs-header" role="tablist" aria-label="Research Benchmarks" data-reveal="fade-up">
+        <button type="button" id="tab-exp1" class="tab-btn active" role="tab" aria-selected="true" aria-controls="exp1"
+          onclick="switchTab(event, 'exp1')">
           [EXP 01] Short-Gap Recovery (rVAD 2.0)
         </button>
-        <button class="tab-btn" onclick="switchTab(event, 'exp2')">
+        <button type="button" id="tab-exp2" class="tab-btn" role="tab" aria-selected="false" aria-controls="exp2"
+          onclick="switchTab(event, 'exp2')">
           [EXP 02] WhisperX Word-Level Alignment
         </button>
-        <button class="tab-btn" onclick="switchTab(event, 'exp3')">
+        <button type="button" id="tab-exp3" class="tab-btn" role="tab" aria-selected="false" aria-controls="exp3"
+          onclick="switchTab(event, 'exp3')">
           [EXP 03] Subtitle-Gap Silence Analysis
         </button>
       </div>
 
       <!-- TAB 1: Post-Processing Gap Recovery -->
-      <div id="exp1" class="tab-panel active">
+      <div id="exp1" class="tab-panel active" role="tabpanel" aria-labelledby="tab-exp1">
         <span class="card-tag">Experiment 01 · Frame-Level Post-Processing</span>
         <h3>Recovering Short Acoustic Dropouts Between Continuous Speech</h3>
         <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:0.4rem;">
@@ -327,105 +342,135 @@
           both sides.
         </p>
 
-        <div class="signal-demo">
-          <span><strong>Raw rVAD Sequence:</strong>
-            <code>[1, 1, 1, <span class="bit-Zero">0, 0, 0</span>, 1, 1, 1]</code> (Run &le; N flanked by 1s)</span>
-          <span>&rarr;</span>
-          <span><strong>Post-Processed:</strong> <code>[1, 1, 1, <span class="bit-One">1, 1, 1</span>, 1, 1, 1]</code>
-            (Bridged Speech Segment)</span>
+        <div class="gap-visualizer" id="gap-visualizer" aria-label="Interactive Short-Gap Frame Threshold Visualizer">
+          <div class="gap-vis-header">
+            <div class="gap-vis-title-group">
+              <span class="gap-vis-label">10 MS SEQUENCE SIMULATOR</span>
+              <span class="gap-vis-sub">Click a threshold or table row to inspect gap bridging</span>
+            </div>
+            <div class="gap-vis-controls" role="group" aria-label="Max Gap Threshold N">
+              <button type="button" class="gap-pill-btn" data-gap-n="0">0</button>
+              <button type="button" class="gap-pill-btn" data-gap-n="50">50</button>
+              <button type="button" class="gap-pill-btn" data-gap-n="80">80</button>
+              <button type="button" class="gap-pill-btn active" data-gap-n="100">100 frames</button>
+            </div>
+          </div>
+
+          <div class="gap-vis-track" id="gap-vis-track" role="img"
+            aria-label="1D binary speech frame sequence showing short dropout, medium pause, and genuine silence">
+          </div>
+
+          <div class="gap-vis-footer">
+            <div class="gap-vis-legend">
+              <span class="legend-item"><i class="legend-swatch swatch-speech"></i> Speech (1)</span>
+              <span class="legend-item"><i class="legend-swatch swatch-bridged"></i> Bridged (1)</span>
+              <span class="legend-item"><i class="legend-swatch swatch-dropout"></i> Unbridged Gap (0)</span>
+              <span class="legend-item"><i class="legend-swatch swatch-silence"></i> True Silence (0)</span>
+            </div>
+            <div class="gap-vis-readout" id="gap-vis-readout" aria-live="polite">
+              N = 100 (1.0 s) &middot; Accuracy: <strong>96.02%</strong> &middot; F1: <strong>0.9791</strong> &middot; Recall: <strong>0.9943</strong> &middot; FN: <strong>1,116 &rarr; 330</strong>
+            </div>
+          </div>
         </div>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Max Gap (N)</th>
-                <th>Duration</th>
-                <th>Accuracy</th>
-                <th>F1 Score</th>
-                <th>Precision</th>
-                <th>Recall</th>
-                <th>Total Mismatches</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Baseline (0)</td>
-                <td>0.0 s</td>
-                <td>0.9154 (91.54%)</td>
-                <td>—</td>
-                <td>—</td>
-                <td>—</td>
-                <td>—</td>
-              </tr>
-              <tr>
-                <td>50 frames</td>
-                <td>0.5 s</td>
-                <td>0.9567 (95.67%)</td>
-                <td>0.9770</td>
-                <td>0.9733</td>
-                <td>0.9807</td>
-                <td>2,670</td>
-              </tr>
-              <tr>
-                <td>80 frames</td>
-                <td>0.8 s</td>
-                <td>0.9601 (96.01%)</td>
-                <td>0.9790</td>
-                <td>0.9670</td>
-                <td>0.9912</td>
-                <td>2,459</td>
-              </tr>
-              <tr class="optimal-row">
-                <td>100 frames <span class="badge-optimal">OPTIMAL</span></td>
-                <td>1.0 s</td>
-                <td>0.9602 (96.02%)</td>
-                <td>0.9791</td>
-                <td>0.9643</td>
-                <td>0.9943</td>
-                <td>2,453</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="table-swipe-hint" aria-hidden="true">&larr; SWIPE FOR FULL METRICS &rarr;</div>
+        <div class="table-scroll-shell">
+          <div class="table-wrap">
+            <table id="exp1-benchmark-table">
+              <thead>
+                <tr>
+                  <th>Max Gap (N)</th>
+                  <th>Duration</th>
+                  <th>Accuracy</th>
+                  <th>F1 Score</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>Total Mismatches</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-gap-n="0" tabindex="0" role="button" aria-label="Select Baseline 0 frames row">
+                  <td>Baseline (0)</td>
+                  <td>0.0 s</td>
+                  <td>0.9154 (91.54%)</td>
+                  <td>&mdash;</td>
+                  <td>&mdash;</td>
+                  <td>&mdash;</td>
+                  <td>&mdash;</td>
+                </tr>
+                <tr data-gap-n="50" tabindex="0" role="button" aria-label="Select 50 frames row">
+                  <td>50 frames</td>
+                  <td>0.5 s</td>
+                  <td>0.9567 (95.67%)</td>
+                  <td>0.9770</td>
+                  <td>0.9733</td>
+                  <td>0.9807</td>
+                  <td>2,670</td>
+                </tr>
+                <tr data-gap-n="80" tabindex="0" role="button" aria-label="Select 80 frames row">
+                  <td>80 frames</td>
+                  <td>0.8 s</td>
+                  <td>0.9601 (96.01%)</td>
+                  <td>0.9790</td>
+                  <td>0.9670</td>
+                  <td>0.9912</td>
+                  <td>2,459</td>
+                </tr>
+                <tr class="optimal-row is-selected" data-gap-n="100" tabindex="0" role="button"
+                  aria-label="Select Optimal 100 frames row">
+                  <td>100 frames <span class="badge-optimal">OPTIMAL</span></td>
+                  <td>1.0 s</td>
+                  <td>0.9602 (96.02%)</td>
+                  <td>0.9791</td>
+                  <td>0.9643</td>
+                  <td>0.9943</td>
+                  <td>2,453</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <details class="matrix-drawer">
           <summary>+ View Complete Confusion Matrix Counts (TP, FP, FN, TN)</summary>
-          <div class="table-wrap" style="margin-top:0.75rem;">
-            <table>
-              <thead>
-                <tr>
-                  <th>Setting</th>
-                  <th>True Positives (TP)</th>
-                  <th>False Positives (FP)</th>
-                  <th>False Negatives (FN)</th>
-                  <th>True Negatives (TN)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>50 frames (0.5 s)</td>
-                  <td>56,635</td>
-                  <td>1,554</td>
-                  <td>1,116</td>
-                  <td>2,372</td>
-                </tr>
-                <tr>
-                  <td>80 frames (0.8 s)</td>
-                  <td>57,244</td>
-                  <td>1,952</td>
-                  <td>507</td>
-                  <td>1,974</td>
-                </tr>
-                <tr class="optimal-row">
-                  <td>100 frames (1.0 s)</td>
-                  <td>57,421</td>
-                  <td>2,123</td>
-                  <td>330 (-70.4%)</td>
-                  <td>1,803</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="table-swipe-hint" style="margin-top:0.6rem;" aria-hidden="true">&larr; SWIPE FOR FULL METRICS &rarr;</div>
+          <div class="table-scroll-shell" style="margin-top:0.45rem;">
+            <div class="table-wrap" style="margin:0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Setting</th>
+                    <th>True Positives (TP)</th>
+                    <th>False Positives (FP)</th>
+                    <th>False Negatives (FN)</th>
+                    <th>True Negatives (TN)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>50 frames (0.5 s)</td>
+                    <td>56,635</td>
+                    <td>1,554</td>
+                    <td>1,116</td>
+                    <td>2,372</td>
+                  </tr>
+                  <tr>
+                    <td>80 frames (0.8 s)</td>
+                    <td>57,244</td>
+                    <td>1,952</td>
+                    <td>507</td>
+                    <td>1,974</td>
+                  </tr>
+                  <tr class="optimal-row">
+                    <td>100 frames (1.0 s)</td>
+                    <td>57,421</td>
+                    <td>2,123</td>
+                    <td>330 (-70.4%)</td>
+                    <td>1,803</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </details>
 
@@ -438,7 +483,7 @@
       </div>
 
       <!-- TAB 2: WhisperX Word-Level Alignment -->
-      <div id="exp2" class="tab-panel">
+      <div id="exp2" class="tab-panel" role="tabpanel" aria-labelledby="tab-exp2">
         <span class="card-tag">Experiment 02 · Phonetic Word Alignment</span>
         <h3>Word-Level VAD Cross-Validation Using WhisperX</h3>
         <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:0.4rem;">
@@ -447,34 +492,37 @@
           which I then mapped to my 10 ms rVAD frames.
         </p>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>WhisperX Model</th>
-                <th>Word-Level VAD Score</th>
-                <th>Non-Word VAD Score</th>
-                <th>Extracted Word Count</th>
-                <th>SRT Reference Alignment Notes</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="optimal-row">
-                <td>base</td>
-                <td>0.978 (97.8%)</td>
-                <td>0.718 (71.8%)</td>
-                <td>1,877</td>
-                <td>Matches SRT reference word count exactly (1,877 words)</td>
-              </tr>
-              <tr>
-                <td>large-v3</td>
-                <td>0.978 (97.8%)</td>
-                <td>0.719 (71.9%)</td>
-                <td>1,884</td>
-                <td>Differs in coverage; I identified 76 missing words relative to my SRT comparison</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="table-swipe-hint" aria-hidden="true">&larr; SWIPE FOR FULL METRICS &rarr;</div>
+        <div class="table-scroll-shell">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>WhisperX Model</th>
+                  <th>Word-Level VAD Score</th>
+                  <th>Non-Word VAD Score</th>
+                  <th>Extracted Word Count</th>
+                  <th>SRT Reference Alignment Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="optimal-row">
+                  <td>base</td>
+                  <td>0.978 (97.8%)</td>
+                  <td>0.718 (71.8%)</td>
+                  <td>1,877</td>
+                  <td>Matches SRT reference word count exactly (1,877 words)</td>
+                </tr>
+                <tr>
+                  <td>large-v3</td>
+                  <td>0.978 (97.8%)</td>
+                  <td>0.719 (71.9%)</td>
+                  <td>1,884</td>
+                  <td>Differs in coverage; I identified 76 missing words relative to my SRT comparison</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <div class="callout callout-emerald">
@@ -485,7 +533,7 @@
       </div>
 
       <!-- TAB 3: Subtitle-Gap Silence Analysis -->
-      <div id="exp3" class="tab-panel">
+      <div id="exp3" class="tab-panel" role="tabpanel" aria-labelledby="tab-exp3">
         <span class="card-tag">Experiment 03 · Candidate Non-Speech Heuristic</span>
         <h3>Evaluating Non-Speech Detection via Subtitle Gaps &amp; Boundary Timing</h3>
         <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:0.4rem;">
@@ -551,7 +599,7 @@
               <span>FOUNDATIONAL TRAINING</span>
               <span>May 2024 – Oct 2024 (6 Mos)</span>
             </div>
-            <h3>Internship Trainee — AI/ML Training (iHub-Data)</h3>
+            <h3>AI/ML Training Program (iHub-Data)</h3>
             <p style="font-size:0.86rem; color:var(--text-secondary); margin:0.5rem 0 0.85rem;">
               Before my research role, I completed an intensive six-month AI/ML training program at IIIT Hyderabad,
               cementing my foundation in machine learning, deep learning, NLP, and computer vision.
@@ -592,6 +640,8 @@
             <li><a href="../" data-footer-link="home">Home</a></li>
             <li><a href="../projects/" data-footer-link="projects">Projects</a></li>
             <li><a href="../about/" data-footer-link="about">About</a></li>
+            <li><a href="./" data-footer-link="research" aria-current="page">Research</a></li>
+            <li><a href="#workbench" id="footer-workbench-trigger" data-footer-link="workbench">Workbench</a></li>
             <li><a href="../contact/" data-footer-link="contact">Contact</a></li>
           </ul>
         </div>
@@ -609,7 +659,7 @@
         </div>
       </div>
       <div class="footer-bottom-bar">
-        <span class="footer-copy mono">&copy; 2024 Saketh Lingerker. Built with engineering rigor.</span>
+        <span class="footer-copy mono">&copy; 2026 Saketh Lingerker. Built with engineering rigor.</span>
       </div>
     </div>
   </footer>
@@ -737,9 +787,8 @@
           <div id="workbench-pane-ask" class="workbench-view-pane">
             <div class="workbench-ask-container">
               <div class="workbench-section-header">
-                <span class="workbench-section-title">// GROUNDED PORTFOLIO DIGITAL TWIN</span>
-                <span class="workbench-section-meta"><i class="fas fa-shield-alt" style="color: #F45135;"></i> Verified
-                  Data Only</span>
+                <span class="workbench-section-title">// NEXUS // PORTFOLIO INTELLIGENCE</span>
+                <span class="workbench-section-meta" id="workbench-ask-status" data-state="connecting">Connecting</span>
               </div>
               <div id="workbench-chat-messages" class="workbench-chat-messages" role="log" aria-live="polite"></div>
               <div class="workbench-suggested-area" style="margin-top: 6px; padding-top: 8px;">
@@ -759,8 +808,8 @@
                 style="display: flex; gap: 8px; margin-top: 10px; align-items: center;">
                 <textarea id="workbench-ask-input" class="workbench-search-input workbench-chat-textarea"
                   style="padding: 9px 14px; font-size: 13px; min-height: 38px; max-height: 112px; resize: vertical;"
-                  placeholder="Ask me about a project, technology, or engineering decision..."
-                  aria-label="Ask about my work" autocomplete="off" spellcheck="false" rows="1"></textarea>
+                  placeholder="Ask NEXUS about a project, technology, or engineering decision..."
+                  aria-label="Ask NEXUS about my work" autocomplete="off" spellcheck="false" maxlength="500" rows="1"></textarea>
                 <button type="button" id="workbench-ask-submit-btn" class="workbench-tag accent-tag"
                   aria-label="Send message"
                   style="height: 38px; padding: 0 16px; border: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 12px;">

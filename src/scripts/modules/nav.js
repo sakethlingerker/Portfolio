@@ -6,6 +6,7 @@
 
 import { initTheme } from "./theme.js";
 import { openWorkbench } from "./workbench.js";
+import { initPortfolioAI } from "./ai-assistant.js";
 
 export function initGlobalNav(currentPage = "home") {
   initTheme();
@@ -18,35 +19,49 @@ export function initGlobalNav(currentPage = "home") {
   setupBaseLinks();
   setupFloatingBackToTop();
   setupSegmentedRail3D();
+  initPortfolioAI();
 }
 
 /**
- * Automatically ensures the current page is excluded from footer navigation
- * and preserves correct GitHub Pages base path (/Portfolio/).
+ * Standardizes the 6 global footer navigation links across all routes:
+ * - Preserves all 6 links (Home, Projects, About, Research, Workbench, Contact)
+ * - Normalizes base path (/Portfolio/) on route links
+ * - Marks the active route consistently with .active + aria-current="page"
+ * - Wires the footer Workbench trigger globally
  */
 function setupFooterNav(currentPage) {
   const base = import.meta.env?.BASE_URL || "/";
   const normalizedBase = base.endsWith("/") ? base : `${base}/`;
 
-  // Find all footer navigation links marked with data-footer-link
   const footerLinks = document.querySelectorAll('.footer-nav-col a[data-footer-link]');
 
   footerLinks.forEach((link) => {
     const page = link.getAttribute('data-footer-link');
     if (!page) return;
 
-    // Automatically exclude current page
-    if (page === currentPage) {
-      link.closest('li')?.remove();
+    if (page === 'workbench') {
+      link.classList.remove('active');
+      link.removeAttribute('aria-current');
+      if (link.dataset.wbBound !== 'true') {
+        link.dataset.wbBound = 'true';
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          openWorkbench();
+        });
+      }
       return;
     }
 
-    // Ensure link navigates with correct base path
-    let targetHref = normalizedBase;
-    if (page !== 'home') {
-      targetHref = `${normalizedBase}${page}/`;
-    }
+    const targetHref = page === 'home' ? normalizedBase : `${normalizedBase}${page}/`;
     link.setAttribute('href', targetHref);
+
+    const isActive = page === currentPage;
+    link.classList.toggle('active', isActive);
+    if (isActive) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
   });
 }
 
