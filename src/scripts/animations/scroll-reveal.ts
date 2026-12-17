@@ -26,12 +26,12 @@ let lastWindowWidth = typeof window !== "undefined" ? window.innerWidth : 0;
 let currentConfig: Required<RevealOptions>;
 
 const DEFAULT_CONFIG: Required<RevealOptions> = {
-  duration: 0.65,
-  yOffset: 20,
+  duration: 0.6,
+  yOffset: 24,
   wordStagger: 0.04,
-  elementStagger: 0.1,
+  elementStagger: 0.08,
   ease: "power2.out",
-  triggerHook: "top 94%",
+  triggerHook: "top 92%",
   once: true,
 };
 
@@ -404,7 +404,7 @@ export function initTimelineReveals(config = DEFAULT_CONFIG): void {
     });
 
     if (marker) {
-      gsap.set(marker, { scale: 0.85, opacity: 0 });
+      gsap.set(marker, { y: 10, opacity: 0 });
     }
 
     const tl = gsap.timeline({
@@ -427,11 +427,11 @@ export function initTimelineReveals(config = DEFAULT_CONFIG): void {
       tl.to(
         marker,
         {
-          scale: 1,
+          y: 0,
           opacity: 1,
           duration: 0.45,
         },
-        0.1
+        0.08
       );
     }
 
@@ -471,7 +471,9 @@ export function initCardBatchReveals(config = DEFAULT_CONFIG): void {
 
   const cards = document.querySelectorAll<HTMLElement>(selector);
   const validCards = Array.from(cards).filter((card) => {
-    return !card.closest(".hero, .work-acts-list, .studio-collapsed, .modal-hidden, [hidden]");
+    return !card.closest(
+      ".hero, .work-acts-list, [data-reveal-group], .studio-collapsed, .modal-hidden, [hidden]"
+    );
   });
 
   if (!validCards.length) return;
@@ -653,13 +655,8 @@ function initStandaloneReveals(config = DEFAULT_CONFIG): void {
       return;
     }
 
-    const isScale = el.dataset.reveal === "scale-in";
-    const yOffset = isScale ? 0 : config.yOffset;
-    const initialScale = isScale ? 0.96 : 1;
-
     gsap.set(el, {
-      y: yOffset,
-      scale: initialScale,
+      y: config.yOffset,
       opacity: 0,
       willChange: "transform, opacity",
     });
@@ -669,7 +666,6 @@ function initStandaloneReveals(config = DEFAULT_CONFIG): void {
 
     gsap.to(el, {
       y: 0,
-      scale: 1,
       opacity: 1,
       duration: config.duration,
       ease: config.ease,
@@ -865,9 +861,9 @@ export function initHeroSequence(config = DEFAULT_CONFIG): gsap.core.Timeline | 
     !document.querySelector(".boot:not(.boot-hidden)");
 
   if (isPreloaderDone) {
-    setTimeout(startHeroSequence, 100);
+    startHeroSequence();
   } else {
-    window.addEventListener("hero:ready", () => setTimeout(startHeroSequence, 100), {
+    window.addEventListener("hero:ready", startHeroSequence, {
       once: true,
     });
     // Fallback if hero:ready event is missed

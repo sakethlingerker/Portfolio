@@ -17,9 +17,9 @@
       "github": "https://github.com/sakethlingerker/Enterprise-Ready-RAG-Agent",
       "demo": "https://enterprise-ready-rag-agent.streamlit.app/"
     },
-    "overview": "An enterprise-grade Retrieval-Augmented Generation (RAG) AI agent that enables users to upload PDFs and ask natural-language questions. The system retrieves relevant document chunks via vector search (FAISS/ChromaDB) and generates grounded, citation-backed answers using LLMs (Llama 3.1/3.3 70B via Groq API), significantly reducing hallucinations compared to vanilla LLM chat. Includes an Arxiv Research Agent that detects research intent, searches arXiv, proposes papers, and auto-downloads them.",
-    "problem": "Enterprise documents are difficult to search efficiently, and standalone LLMs cannot reliably answer questions without relevant contextual knowledge, causing hallucinated or unverified responses.",
-    "solution": "Engineered a hybrid retrieval system pairing FAISS & ChromaDB vector embeddings with Google Gemini & Groq Llama 3.3 LLMs. Integrated recursive text chunking, metadata traceability, and page-level citation generation to ground answers strictly in source data.",
+    "overview": "I built a RAG document assistant that lets users upload PDFs or pull arXiv papers and ask questions in plain English. It splits documents with table-to-Markdown restoration, indexes chunks in FAISS and ChromaDB, and answers via Groq Llama 3.3 70B or Gemini with page-level source citations.",
+    "problem": "Long PDFs are hard to search by keyword alone, and standalone LLMs invent details when they lack grounded document context.",
+    "solution": "I paired FAISS and ChromaDB vector search with Groq Llama 3.3 70B and Google Gemini, using recursive chunking and page metadata so every answer links back to the exact source pages.",
     "architecture": [
       "PDF Upload & PyMuPDF Ingestion",
       "Table-to-Markdown & Recursive Semantic Chunking",
@@ -196,9 +196,9 @@
     "links": {
       "github": "https://github.com/sakethlingerker/MLOPS-Project"
     },
-    "overview": "A production-grade, end-to-end MLOps pipeline for vehicle insurance risk prediction — from data ingestion through model deployment on AWS with fully automated CI/CD. Demonstrates the complete ML lifecycle: data management with MongoDB Atlas, model training/validation, containerized deployment via Docker, and automated continuous delivery using GitHub Actions to AWS EC2/ECR.",
-    "problem": "Manual ML model training and deployment suffer from code drift, environment discrepancies, lack of reproducibility, and zero automated health monitoring.",
-    "solution": "Designed a 6-stage modular pipeline using Python, Docker, GitHub Actions, and AWS ECR/EC2. Implemented automated data validation, model versioning, continuous integration, and seamless deployment triggers.",
+    "overview": "I built a six-stage MLOps pipeline for vehicle insurance risk prediction that automates everything from MongoDB Atlas data ingestion to AWS EC2 deployment. Each push runs schema validation, model training, S3 benchmark comparison, Docker image builds to ECR, and automated rollout via GitHub Actions.",
+    "problem": "Manual model training and deployment break easily due to schema drift, environment mismatches between local machines and servers, and unverified model updates.",
+    "solution": "I split the workflow into six modular Python stages backed by YAML schema checks, S3 benchmark gating, Docker containers on AWS ECR, and a GitHub Actions runner on EC2.",
     "architecture": [
       "MongoDB Atlas Cloud Data Ingestion",
       "Config-Driven Schema Data Validation",
@@ -367,9 +367,9 @@
     "links": {
       "github": "https://github.com/sakethlingerker/Smart-Feedback-Collection-and-Analysis-System"
     },
-    "overview": "A full-stack Python and Flask web platform with SQLAlchemy/SQLite persistence, JWT + bcrypt RBAC (Guest, User, Admin), and a multi-engine NLP sentiment pipeline (NLTK VADER, TextBlob, and Custom Rules keyword fallback) with emotion detection and topic extraction. Analytics update on a 30-second auto-refresh Chart.js dashboard (8 chart types) with WordCloud visuals and CSV, PDF, and JSON exports.",
-    "problem": "Organizations lack centralized, structured feedback channels with automated multi-engine sentiment, emotion, and topic analytics.",
-    "solution": "Built a Python and Flask REST API backend backed by SQLAlchemy/SQLite, JWT + bcrypt RBAC, multi-engine NLP analysis (NLTK VADER, TextBlob, Custom Rules), and a 30-second auto-refresh Chart.js + WordCloud dashboard with CSV/PDF/JSON exports.",
+    "overview": "I built a Flask and SQLAlchemy/SQLite feedback platform with JWT and bcrypt role-based access (Guest, User, Admin). Submissions run through NLTK VADER, TextBlob, and rule-based fallbacks for sentiment, 6-emotion detection, and topic extraction, updating an 8-chart Chart.js dashboard every 30 seconds with CSV, PDF, and JSON exports.",
+    "problem": "Raw user feedback is hard to triage at scale without structured storage, role-based access, and automated sentiment and topic breakdowns.",
+    "solution": "I built a Flask REST API backed by SQLite, JWT + bcrypt RBAC, and a layered VADER/TextBlob/rule-based NLP pipeline feeding an auto-refreshing Chart.js and WordCloud dashboard.",
     "architecture": [
       "Client Feedback Web Interface (HTML5/CSS3/JS)",
       "Flask REST API & SQLAlchemy/SQLite Layer",
@@ -571,9 +571,9 @@
       "github": "https://github.com/sakethlingerker/Resume-Tracking",
       "demo": "https://resume-tracking-sakethlingerker.streamlit.app/"
     },
-    "overview": "An AI-powered resume evaluation tool that analyzes uploaded PDF resumes against job descriptions using Google Gemini AI (Flash). The system performs ATS compatibility scoring, keyword gap analysis, and generates actionable improvement suggestions — helping job seekers optimize their resumes for Applicant Tracking Systems.",
-    "problem": "Job applicants suffer high ATS rejection rates due to missing keywords, formatting errors, and poor alignment with specific job postings.",
-    "solution": "Integrated Google Gemini Flash API with PyMuPDF text extraction to evaluate resumes against detailed job prompts, generating actionable breakdown reports.",
+    "overview": "I built a Streamlit app that extracts text from digital PDF resumes with PyMuPDF, compares skills against a target job description, and uses Google Gemini Flash to return an ATS match score, missing keywords, and specific bullet-point edits.",
+    "problem": "Applicants often get filtered out by ATS screens because of missing role keywords or unclear alignment with the job description.",
+    "solution": "I combined PyMuPDF text extraction with keyword gap matching and structured Gemini Flash prompts to produce section-by-section feedback.",
     "architecture": [
       "PDF Resume Ingestion & PyMuPDF Parsing",
       "Job Description Text & Keyword Extraction",
@@ -1065,9 +1065,9 @@
     "links": {
       "github": "https://github.com/sakethlingerker/AI-Driven-Virtual-Interior-Designer"
     },
-    "overview": "A generative AI application that creates interior design images from text prompts using Stable Diffusion and provides real-time material cost estimates with direct purchase links. Users select room type (6 options), architectural style (5 styles), colors, wood finishes, and flooring — the system generates a unique design in 15–30 seconds.",
-    "problem": "Interior design visualization requires manual CAD rendering or expensive architectural consulting, taking days for concepts.",
-    "solution": "Implemented a PyTorch pipeline leveraging Stable Diffusion and CUDA acceleration to generate styled room renders in 15-30 seconds with material cost breakdowns.",
+    "overview": "I built a Streamlit app that generates room concepts from text prompts using Stable Diffusion in PyTorch and pairs each render with estimated material costs and supplier links. Users pick from 6 room types, 5 styles, colors, wood finishes, and flooring to generate a concept in 15–30 seconds on GPU.",
+    "problem": "Interior design visualization typically relies on manual CAD rendering or slow back-and-forth before a client can preview basic style and material combinations.",
+    "solution": "I built a PyTorch Stable Diffusion pipeline with CUDA FP16 inference (and CPU fallback) to generate styled room concepts in 15–30 seconds alongside itemized material cost estimates.",
     "architecture": [
       "User Room Preference Input Ingestion",
       "PyTorch & Stable Diffusion Prompt Engineering",
@@ -1106,7 +1106,7 @@
         "badge": "https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white"
       }
     ],
-    "challenges": "Eliminating AI image artifacts while strictly respecting fixed structural architectural elements.",
+    "challenges": "Keeping room proportions and architectural layouts coherent in diffusion outputs while applying user-selected finishes.",
     "quantifiableImpact": [
       {
         "value": "Days → Mins",
@@ -1226,9 +1226,9 @@
     "links": {
       "github": "https://github.com/sakethlingerker/Flight-Price-Prediction"
     },
-    "overview": "A machine learning application that predicts flight ticket prices based on features like airline, departure city, destination, time of day, number of stops, and flight duration. Uses ensemble ML models achieving an R² score of 96.95%, deployed as a Flask web application with real-time prediction capability.",
-    "problem": "Volatile airline pricing algorithms make it difficult for travelers to identify optimal booking windows.",
-    "solution": "Engineered a Scikit-Learn ensemble model trained on temporal flight data, integrated with a Flask backend for instant fare predictions.",
+    "overview": "I trained a Scikit-Learn Random Forest regression pipeline on flight booking data to predict ticket prices from airline, route, departure time, duration, and stops (96.95% R²), and served it through a Flask web app.",
+    "problem": "Airline ticket prices shift quickly by route, carrier, and timing, making it hard to estimate a fair fare before booking.",
+    "solution": "I engineered temporal and route features in Scikit-Learn, tuned a Random Forest regressor, and serialized the pipeline behind a Flask prediction endpoint.",
     "architecture": [
       "Raw Flight Telemetry Data Extraction",
       "Temporal Datetime Feature Engineering",
@@ -1382,9 +1382,9 @@
     "links": {
       "github": "https://github.com/sakethlingerker/Polyglot-AI"
     },
-    "overview": "A multilingual language detection system using Linear SVM (Scikit-learn) that automatically identifies the language of input text across 17+ languages with 99%+ accuracy. Deployed as a REST API for integration into multilingual content processing pipelines.",
-    "problem": "Global software applications require instant language identification for automated content routing and localization.",
-    "solution": "Trained a Linear SVM classifier with character n-gram TF-IDF features capable of sub-millisecond language detection across 17+ international languages.",
+    "overview": "I trained a Linear SVM classifier on character n-gram TF-IDF features to identify 17+ languages at 99%+ accuracy, and exposed it via a Flask REST API for sub-millisecond text routing.",
+    "problem": "Multilingual applications need fast, lightweight language detection to route incoming text before downstream translation or processing.",
+    "solution": "I trained a LinearSVC model with 3–5 character n-gram TF-IDF features capable of sub-millisecond classification across 17+ languages.",
     "architecture": [
       "Multilingual Corpus Text Ingestion",
       "Character N-gram TF-IDF Vectorization",
@@ -1534,9 +1534,9 @@
       "github": "https://github.com/sakethlingerker/Cloudcast---Advanced-Weather-Application/",
       "demo": "https://sakethlingerker.github.io/Cloudcast---Advanced-Weather-Application/"
     },
-    "overview": "A responsive weather application built with vanilla JavaScript and CSS that fetches real-time weather data from live APIs, dynamically updates the UI based on weather conditions, and presents current and forecasted weather information with an intuitive, visually engaging interface.",
-    "problem": "Standard weather dashboards are cluttered with ad banners and lack responsive, intuitive user interfaces.",
-    "solution": "Built a clean vanilla JavaScript app with dynamic background weather transitions and OpenWeather REST API integration, deployed on GitHub Pages.",
+    "overview": "I built a zero-framework weather web app in vanilla JavaScript and CSS that fetches live forecasts from the OpenWeather API and updates its background theme based on current conditions, hosted on GitHub Pages.",
+    "problem": "Many weather dashboards are heavy with ads and clutter when all a user wants is current conditions and a clean 5-day forecast.",
+    "solution": "I built a lightweight vanilla JavaScript app with OpenWeather API caching and CSS variable theming that adapts to the local weather.",
     "architecture": [
       "User City Search & Location Query",
       "OpenWeather REST API Payload Request",
@@ -1585,7 +1585,7 @@
         "label": "API forecast integration"
       }
     ],
-    "lessonsLearned": "Vanilla JavaScript and native CSS variables can deliver unmatched speed and aesthetic elegance.",
+    "lessonsLearned": "Native CSS variables and modular DOM updates keep the bundle small and transitions fast without needing a frontend framework.",
     "relatedProjectIds": [
       "smart_feedback",
       "clearview",

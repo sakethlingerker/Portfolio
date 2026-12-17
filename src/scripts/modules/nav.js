@@ -7,9 +7,12 @@
 import { initTheme } from "./theme.js";
 import { openWorkbench } from "./workbench.js";
 import { initPortfolioAI } from "./ai-assistant.js";
+import "lenis/dist/lenis.css";
+import { initSmoothScroll, scrollPageToTop } from "../animations/smooth-scroll.ts";
 
 export function initGlobalNav(currentPage = "home") {
   initTheme();
+  initSmoothScroll();
   setupScrollState();
   setupMobileMenu();
   setupReadingProgress();
@@ -239,11 +242,7 @@ function setupFloatingBackToTop() {
 
   btn.addEventListener("click", (e) => {
     e.preventDefault();
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-    });
+    scrollPageToTop();
   });
 }
 

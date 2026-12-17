@@ -23,6 +23,10 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+html.lenis {
+  scroll-behavior: auto;
+}
+
 body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
