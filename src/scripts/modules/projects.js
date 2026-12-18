@@ -1,4 +1,10 @@
 import { gsap } from 'gsap';
+import {
+  initContainerSmoothScroll,
+  destroyContainerSmoothScroll,
+  resizeContainerSmoothScroll,
+  scrollContainerToTop,
+} from '../animations/smooth-scroll.ts';
 /**
  * Projects Module - Refined macOS Finder Split-View Interface
  * Single source of truth: Consumes public/data/projects.json via projects-data.js.
@@ -13,6 +19,66 @@ let searchQuery = '';
 let studioMode = 'deep-dive';
 let traceTimer = null;
 let currentStageIdx = 0;
+let studioDetailCtx = null;
+const STUDIO_DESKTOP_MEDIA_QUERY = '(min-width: 869px)';
+let studioBreakpointBound = false;
+
+function isStudioDesktopLayout() {
+  if (typeof window === 'undefined' || !window.matchMedia) return true;
+  return window.matchMedia(STUDIO_DESKTOP_MEDIA_QUERY).matches;
+}
+
+function setupStudioSmoothScrollBreakpoint() {
+  if (studioBreakpointBound || typeof window === 'undefined' || !window.matchMedia) return;
+  studioBreakpointBound = true;
+  const mq = window.matchMedia(STUDIO_DESKTOP_MEDIA_QUERY);
+  const handleChange = () => {
+    const studioSection = document.querySelector('#projects');
+    if (mq.matches && (!studioSection || !studioSection.classList.contains('studio-collapsed'))) {
+      ensureStudioSmoothScroll();
+    } else {
+      destroyContainerSmoothScroll(document.querySelector('#finder-workspace'));
+      destroyContainerSmoothScroll(document.querySelector('#finder-sidebar'));
+    }
+  };
+  mq.addEventListener('change', handleChange);
+}
+
+function ensureStudioSmoothScroll() {
+  setupStudioSmoothScrollBreakpoint();
+
+  const workspaceScrollParent = document.querySelector('#finder-workspace');
+  const detailContainer = document.querySelector('#finder-detail-container');
+  const sidebarEl = document.querySelector('#finder-sidebar');
+
+  if (!isStudioDesktopLayout()) {
+    destroyContainerSmoothScroll(workspaceScrollParent);
+    destroyContainerSmoothScroll(sidebarEl);
+    return;
+  }
+
+  if (workspaceScrollParent) {
+    initContainerSmoothScroll(workspaceScrollParent, {
+      content: detailContainer || workspaceScrollParent,
+      prevent: (node) => Boolean(node?.closest?.('textarea, select, [data-lenis-prevent]')),
+    });
+  }
+
+  if (sidebarEl) {
+    initContainerSmoothScroll(sidebarEl, {
+      prevent: (node) => Boolean(node?.closest?.('.finder-cat-menu, textarea, select, [data-lenis-prevent]')),
+    });
+  }
+}
+
+function teardownStudioSmoothScroll() {
+  destroyContainerSmoothScroll(document.querySelector('#finder-workspace'));
+  destroyContainerSmoothScroll(document.querySelector('#finder-sidebar'));
+  if (studioDetailCtx) {
+    studioDetailCtx.revert();
+    studioDetailCtx = null;
+  }
+}
 const TRACE_INTERVAL_MS = 2200;
 
 const CATEGORY_PARAM_MAP = {
@@ -95,6 +161,14 @@ function setStudioMode(mode) {
   });
   if (studioMode === 'brief') {
     clearTraceFlow();
+  }
+  const workspaceScrollParent = document.querySelector('#finder-workspace');
+  const detailContainer = document.querySelector('#finder-detail-container');
+  if (detailContainer && detailContainer.children.length > 0) {
+    resizeContainerSmoothScroll(workspaceScrollParent);
+    if (studioMode === 'deep-dive') {
+      animateStudioDetailReveal(detailContainer);
+    }
   }
 }
 
@@ -243,6 +317,7 @@ export async function initProjects() {
   });
 
   // Initial Render
+  ensureStudioSmoothScroll();
   renderSidebarList();
   renderProjectDetail(activeProjectId);
 }
@@ -401,12 +476,14 @@ function setupStudioToggle() {
         studioSection.classList.remove('studio-collapsed');
         toggleBtn.innerHTML = '<i class="fas fa-times"></i> Close System Studio';
         toggleBtn.setAttribute('aria-expanded', 'true');
+        ensureStudioSmoothScroll();
         animateFinderNavItems();
         studioSection.scrollIntoView({ behavior: 'smooth' });
       } else {
         studioSection.classList.add('studio-collapsed');
         toggleBtn.innerHTML = '<i class="fas fa-folder-open"></i> Launch System Studio';
         toggleBtn.setAttribute('aria-expanded', 'false');
+        teardownStudioSmoothScroll();
       }
     });
   }
@@ -415,6 +492,7 @@ function setupStudioToggle() {
     closeDot.addEventListener('click', (e) => {
       e.preventDefault();
       studioSection.classList.add('studio-collapsed');
+      teardownStudioSmoothScroll();
       if (toggleBtn) {
         toggleBtn.innerHTML = '<i class="fas fa-folder-open"></i> Launch System Studio';
         toggleBtn.setAttribute('aria-expanded', 'false');
@@ -431,6 +509,7 @@ function setupStudioToggle() {
       const isLightboxOpen = lightbox && lightbox.classList.contains('active');
       if (!isLightboxOpen && !isWorkbenchOpen) {
         studioSection.classList.add('studio-collapsed');
+        teardownStudioSmoothScroll();
         if (toggleBtn) {
           toggleBtn.innerHTML = '<i class="fas fa-folder-open"></i> Launch System Studio';
           toggleBtn.setAttribute('aria-expanded', 'false');
@@ -449,6 +528,7 @@ export function openProjectInStudio(projectId) {
   // 1. Reveal System Studio section if collapsed
   if (studioSection && studioSection.classList.contains('studio-collapsed')) {
     studioSection.classList.remove('studio-collapsed');
+    ensureStudioSmoothScroll();
     if (toggleBtn) {
       toggleBtn.innerHTML = '<i class="fas fa-times"></i> Close System Studio';
       toggleBtn.setAttribute('aria-expanded', 'true');
@@ -582,7 +662,9 @@ function renderSidebarList() {
         handleSelect();
       }
     });
-  }); animateFinderNavItems();
+  });
+  animateFinderNavItems();
+  resizeContainerSmoothScroll(document.querySelector('#finder-sidebar'));
 }
 
 function selectProject(id) {
@@ -616,17 +698,17 @@ function selectProject(id) {
   if (workspaceContainer) {
     workspaceContainer.classList.add('finder-fade-out');
     setTimeout(() => {
+      if (workspaceScrollParent) {
+        scrollContainerToTop(workspaceScrollParent, true);
+      }
       renderProjectDetail(id);
       workspaceContainer.classList.remove('finder-fade-out');
-      if (workspaceScrollParent) {
-        workspaceScrollParent.scrollTop = 0;
-      }
     }, 200);
   } else {
-    renderProjectDetail(id);
     if (workspaceScrollParent) {
-      workspaceScrollParent.scrollTop = 0;
+      scrollContainerToTop(workspaceScrollParent, true);
     }
+    renderProjectDetail(id);
   }
 }
 
@@ -856,6 +938,11 @@ function renderProjectDetail(id) {
   const headerAskAiBtn = document.getElementById('finder-ask-ai-btn');
   if (headerAskAiBtn) {
     headerAskAiBtn.setAttribute('aria-label', `Ask NEXUS about ${p.title}`);
+  }
+
+  if (studioDetailCtx) {
+    studioDetailCtx.revert();
+    studioDetailCtx = null;
   }
 
   const workspaceContainer = document.querySelector('#finder-detail-container');
@@ -1088,6 +1175,7 @@ function renderProjectDetail(id) {
         mobileToggleBtn.querySelector('.toggle-text').textContent = 'Hide Project Details';
         mobileToggleBtn.querySelector('.toggle-chevron').className = 'fas fa-chevron-up toggle-chevron';
       }
+      resizeContainerSmoothScroll(document.querySelector('#finder-workspace'));
     });
   }
 
@@ -1111,7 +1199,7 @@ function renderProjectDetail(id) {
       setStudioMode('deep-dive');
       const workspaceScrollParent = document.querySelector('#finder-workspace');
       if (workspaceScrollParent) {
-        workspaceScrollParent.scrollTo({ top: 0, behavior: 'smooth' });
+        scrollContainerToTop(workspaceScrollParent, false);
       }
     });
   }
@@ -1261,6 +1349,99 @@ function renderProjectDetail(id) {
       });
     }
   }
+
+  const workspaceScrollParent = document.querySelector('#finder-workspace');
+  resizeContainerSmoothScroll(workspaceScrollParent);
+  animateStudioDetailReveal(workspaceContainer);
+}
+
+/**
+ * Applies fail-open GSAP entrance motion (slide / scale, 0.6s, power2.out)
+ * to System Studio detail sections without gating visibility on ScrollTrigger.
+ */
+function animateStudioDetailReveal(workspaceContainer) {
+  if (!workspaceContainer) return;
+
+  const headerInfo = workspaceContainer.querySelector('.finder-header-info');
+  const previewFrame = workspaceContainer.querySelector('.finder-preview-frame');
+  const detailCards = Array.from(
+    workspaceContainer.querySelectorAll('.finder-details-grid > .finder-card')
+  ).filter((card) => window.getComputedStyle(card).display !== 'none');
+
+  const allTargets = [headerInfo, previewFrame, ...detailCards].filter(Boolean);
+  if (!allTargets.length) return;
+
+  if (
+    typeof window !== 'undefined' &&
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    gsap.set(allTargets, { opacity: 1, clearProps: 'transform,transition,willChange' });
+    return;
+  }
+
+  try {
+    if (studioDetailCtx) {
+      studioDetailCtx.revert();
+      studioDetailCtx = null;
+    }
+
+    studioDetailCtx = gsap.context(() => {
+      if (headerInfo) {
+        gsap.fromTo(
+          headerInfo,
+          { opacity: 0, y: 24, transition: 'none', willChange: 'transform, opacity' },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            ease: 'power2.out',
+            overwrite: 'auto',
+            clearProps: 'willChange,transform,transition',
+          }
+        );
+      }
+
+      if (previewFrame) {
+        gsap.fromTo(
+          previewFrame,
+          { opacity: 0, scale: 0.96, transition: 'none', willChange: 'transform, opacity' },
+          {
+            opacity: 1,
+            scale: 1,
+            duration: 0.6,
+            delay: 0.06,
+            ease: 'power2.out',
+            overwrite: 'auto',
+            clearProps: 'willChange,transform,transition',
+          }
+        );
+      }
+
+      if (detailCards.length) {
+        gsap.fromTo(
+          detailCards,
+          { opacity: 0, y: 24, transition: 'none', willChange: 'transform, opacity' },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            delay: 0.08,
+            stagger: 0.04,
+            ease: 'power2.out',
+            overwrite: 'auto',
+            clearProps: 'willChange,transform,transition',
+          }
+        );
+      }
+    }, workspaceContainer);
+  } catch {
+    gsap.set(allTargets, { opacity: 1, clearProps: 'transform,transition,willChange' });
+  }
+
+  requestAnimationFrame(() => {
+    resizeContainerSmoothScroll(document.querySelector('#finder-workspace'));
+  });
 }
 
 export function animateFinderNavItems() {
@@ -1269,9 +1450,19 @@ export function animateFinderNavItems() {
   }
   const items = document.querySelectorAll('#finder-project-list .finder-nav-item');
   if (items.length > 0) {
-    gsap.fromTo(items,
-      { opacity: 0, y: 8 },
-      { opacity: 1, y: 0, duration: 0.25, stagger: 0.025, ease: 'power2.out', clearProps: 'transform,opacity' }
+    gsap.killTweensOf(items);
+    gsap.fromTo(
+      items,
+      { opacity: 0, y: 24, transition: 'none', willChange: 'transform, opacity' },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        stagger: 0.035,
+        ease: 'power2.out',
+        overwrite: 'auto',
+        clearProps: 'willChange,transform,transition',
+      }
     );
   }
 }

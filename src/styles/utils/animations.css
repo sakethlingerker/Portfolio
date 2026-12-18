@@ -105,4 +105,9 @@
         transition: none !important;
         animation: none !important;
     }
+
+    .journey-timeline .marker-line::after {
+        transform: scaleY(1) !important;
+        transition: none !important;
+    }
 }

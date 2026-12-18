@@ -31,9 +31,59 @@ const DEFAULT_CONFIG: Required<RevealOptions> = {
   wordStagger: 0.04,
   elementStagger: 0.08,
   ease: "power2.out",
-  triggerHook: "top 92%",
+  triggerHook: "top 85%",
   once: true,
 };
+
+type CoreRevealVariant = "fade" | "slide" | "scale";
+
+function resolveRevealVariant(
+  el: HTMLElement,
+  fallback: CoreRevealVariant = "slide"
+): CoreRevealVariant {
+  const raw = (el.dataset.revealVariant || el.dataset.reveal || "").trim().toLowerCase();
+  if (raw === "fade") return "fade";
+  if (raw === "scale" || raw === "scale-in") return "scale";
+  if (raw === "slide" || raw === "fade-up" || raw === "text" || raw === "card") return "slide";
+  return fallback;
+}
+
+function isStructuralStickyOrFixed(el: HTMLElement): boolean {
+  if (typeof window === "undefined" || !window.getComputedStyle) return false;
+  const pos = window.getComputedStyle(el).position;
+  return pos === "sticky" || pos === "fixed";
+}
+
+function getRevealFromVars(
+  variant: CoreRevealVariant,
+  config: Required<RevealOptions>,
+  avoidTransform: boolean
+): gsap.TweenVars {
+  const base: gsap.TweenVars = {
+    opacity: 0,
+    transition: "none",
+  };
+  if (avoidTransform || variant === "fade") {
+    return { ...base, willChange: "opacity" };
+  }
+  if (variant === "scale") {
+    return { ...base, scale: 0.96, willChange: "transform, opacity" };
+  }
+  return { ...base, y: config.yOffset, willChange: "transform, opacity" };
+}
+
+function getRevealToVars(
+  variant: CoreRevealVariant,
+  avoidTransform: boolean
+): gsap.TweenVars {
+  if (avoidTransform || variant === "fade") {
+    return { opacity: 1 };
+  }
+  if (variant === "scale") {
+    return { scale: 1, opacity: 1 };
+  }
+  return { y: 0, opacity: 1 };
+}
 
 currentConfig = { ...DEFAULT_CONFIG };
 
@@ -75,6 +125,9 @@ export function initScrollReveals(options: RevealOptions = {}): AnimationControl
 
       // 4. Dedicated per-entry triggers for Journey Timeline (.timeline-entry)
       initTimelineReveals(currentConfig);
+
+      // 4b. Scroll-linked progress line for About Journey Timeline
+      initTimelineProgress();
 
       // 5. Batch reveals for card grids (KPI cards, role cards, inquiry cards, philosophy items)
       initCardBatchReveals(currentConfig);
@@ -172,6 +225,7 @@ export function initHeadingReveals(config = DEFAULT_CONFIG): void {
   );
 
   headingElements.forEach((heading) => {
+    if (heading.dataset.revealBound === "true") return;
     // Avoid splitting hero title (handled with exact semantic spans in initHeroSequence)
     if (
       heading.classList.contains("hero-name") ||
@@ -180,6 +234,7 @@ export function initHeadingReveals(config = DEFAULT_CONFIG): void {
     ) return;
     // Avoid re-splitting or splitting if hidden inside collapsed modals
     if (heading.closest(".studio-collapsed, .modal-hidden, [hidden]")) return;
+    heading.dataset.revealBound = "true";
 
     try {
       const split = new SplitText(heading, {
@@ -233,7 +288,9 @@ export function initLineReveals(config = DEFAULT_CONFIG): void {
   const lineElements = document.querySelectorAll<HTMLElement>('[data-reveal="lines"]');
 
   lineElements.forEach((el) => {
+    if (el.dataset.revealBound === "true") return;
     if (el.closest(".studio-collapsed, .modal-hidden, [hidden]")) return;
+    el.dataset.revealBound = "true";
 
     try {
       const split = new SplitText(el, {
@@ -285,6 +342,8 @@ export function initProjectActsReveals(config = DEFAULT_CONFIG): void {
   if (!cards.length) return;
 
   cards.forEach((card) => {
+    if (card.dataset.revealBound === "true") return;
+    card.dataset.revealBound = "true";
     const meta = card.querySelector<HTMLElement>(".work-meta");
     const title = card.querySelector<HTMLElement>(".work-act-title");
     const category = card.querySelector<HTMLElement>(".work-act-category");
@@ -393,6 +452,8 @@ export function initTimelineReveals(config = DEFAULT_CONFIG): void {
   if (!entries.length) return;
 
   entries.forEach((entry) => {
+    if (entry.dataset.revealBound === "true") return;
+    entry.dataset.revealBound = "true";
     const meta = entry.querySelector<HTMLElement>(".timeline-meta");
     const marker = entry.querySelector<HTMLElement>(".timeline-marker");
     const body = entry.querySelector<HTMLElement>(".timeline-body");
@@ -454,6 +515,46 @@ export function initTimelineReveals(config = DEFAULT_CONFIG): void {
 }
 
 /**
+ * Scroll-linked progress line for About Page Journey Timeline (.journey-timeline)
+ */
+export function initTimelineProgress(): void {
+  const timeline = document.querySelector<HTMLElement>(".journey-timeline");
+  if (!timeline || timeline.dataset.timelineProgressBound === "true") return;
+
+  const lines = Array.from(
+    timeline.querySelectorAll<HTMLElement>(".timeline-entry:not(:last-child) .marker-line")
+  );
+  if (!lines.length) return;
+
+  timeline.dataset.timelineProgressBound = "true";
+
+  if (prefersReducedMotion()) {
+    lines.forEach((line) => line.style.setProperty("--line-progress", "1"));
+    return;
+  }
+
+  lines.forEach((line) => line.style.setProperty("--line-progress", "0"));
+
+  const progressTl = gsap.timeline({
+    defaults: { ease: "none" },
+    scrollTrigger: {
+      trigger: timeline,
+      start: "top 70%",
+      end: "bottom 60%",
+      scrub: true,
+    },
+  });
+
+  lines.forEach((line) => {
+    progressTl.to(line, {
+      "--line-progress": 1,
+      duration: 1,
+      ease: "none",
+    });
+  });
+}
+
+/**
  * Batch reveals for card grids across pages using ScrollTrigger.batch:
  * Targets [data-reveal="card"], .kpi-card, .role-card, .inquiry-card,
  * .proof-assessment-item, .overview-grid > .card, .philosophy-item.
@@ -471,6 +572,7 @@ export function initCardBatchReveals(config = DEFAULT_CONFIG): void {
 
   const cards = document.querySelectorAll<HTMLElement>(selector);
   const validCards = Array.from(cards).filter((card) => {
+    if (card.dataset.revealBound === "true") return false;
     return !card.closest(
       ".hero, .work-acts-list, [data-reveal-group], .studio-collapsed, .modal-hidden, [hidden]"
     );
@@ -478,10 +580,10 @@ export function initCardBatchReveals(config = DEFAULT_CONFIG): void {
 
   if (!validCards.length) return;
 
-  gsap.set(validCards, {
-    y: config.yOffset,
-    opacity: 0,
-    willChange: "transform, opacity",
+  validCards.forEach((card) => {
+    card.dataset.revealBound = "true";
+    const avoidTransform = isStructuralStickyOrFixed(card);
+    gsap.set(card, getRevealFromVars("slide", config, avoidTransform));
   });
 
   ScrollTrigger.batch(validCards, {
@@ -497,7 +599,7 @@ export function initCardBatchReveals(config = DEFAULT_CONFIG): void {
         ease: config.ease,
         stagger: config.elementStagger,
         overwrite: "auto",
-        clearProps: "willChange,transform",
+        clearProps: "willChange,transform,transition",
       });
     },
   });
@@ -508,10 +610,11 @@ export function initCardBatchReveals(config = DEFAULT_CONFIG): void {
  */
 export function initPipelineStepsReveals(config = DEFAULT_CONFIG): void {
   const pipelineBox = document.querySelector<HTMLElement>(".pipeline-box");
-  if (!pipelineBox) return;
+  if (!pipelineBox || pipelineBox.dataset.revealBound === "true") return;
 
   const steps = pipelineBox.querySelectorAll<HTMLElement>(".pipeline-steps > .step-node");
   if (!steps.length) return;
+  pipelineBox.dataset.revealBound = "true";
 
   gsap.set(steps, {
     y: 16,
@@ -541,7 +644,8 @@ export function initPipelineStepsReveals(config = DEFAULT_CONFIG): void {
  */
 export function initContactFormReveals(config = DEFAULT_CONFIG): void {
   const formFrame = document.querySelector<HTMLElement>(".contact-form-frame");
-  if (!formFrame) return;
+  if (!formFrame || formFrame.dataset.revealBound === "true") return;
+  formFrame.dataset.revealBound = "true";
 
   const header = formFrame.querySelector<HTMLElement>(".form-frame-header");
   const formGroups = formFrame.querySelectorAll<HTMLElement>(".form-group, .btn-contact-submit");
@@ -603,29 +707,38 @@ export function initStaggerGroups(config = DEFAULT_CONFIG): void {
   const groups = document.querySelectorAll<HTMLElement>("[data-reveal-group]");
 
   groups.forEach((group) => {
+    if (group.dataset.revealBound === "true") return;
     // Avoid animating inside hero or specialized containers
     if (group.closest(".hero, .work-acts-list, .journey-timeline, .pipeline-box, .studio-collapsed, .modal-hidden, [hidden]")) return;
 
-    const items = group.querySelectorAll<HTMLElement>(":scope > *");
+    const items = Array.from(group.querySelectorAll<HTMLElement>(":scope > *")).filter(
+      (item) => item.dataset.revealBound !== "true"
+    );
     if (items.length === 0) return;
 
-    // Fail-open initial state inside JS
-    gsap.set(items, {
-      y: config.yOffset,
-      opacity: 0,
-      willChange: "transform, opacity",
-    });
+    group.dataset.revealBound = "true";
 
+    const groupVariant = resolveRevealVariant(group, "slide");
     const triggerHook = group.dataset.revealTrigger || config.triggerHook;
     const groupStagger = parseFloat(group.dataset.revealStagger || String(config.elementStagger));
+    const groupDelay = parseFloat(group.dataset.revealDelay || "0");
+
+    const avoidTransform = items.some((item) => isStructuralStickyOrFixed(item));
+    items.forEach((item) => {
+      item.dataset.revealBound = "true";
+      const itemVariant = item.dataset.reveal || item.dataset.revealVariant
+        ? resolveRevealVariant(item, groupVariant)
+        : groupVariant;
+      gsap.set(item, getRevealFromVars(itemVariant, config, avoidTransform || isStructuralStickyOrFixed(item)));
+    });
 
     gsap.to(items, {
-      y: 0,
-      opacity: 1,
+      ...getRevealToVars(groupVariant, avoidTransform),
       duration: config.duration,
       ease: config.ease,
+      delay: groupDelay,
       stagger: groupStagger,
-      clearProps: "willChange,transform",
+      clearProps: "willChange,transform,transition",
       scrollTrigger: {
         trigger: group,
         start: triggerHook,
@@ -636,14 +749,17 @@ export function initStaggerGroups(config = DEFAULT_CONFIG): void {
 }
 
 /**
- * Standalone elements with data-reveal="fade-up", scale-in, text
+ * Standalone elements with data-reveal="fade", "slide", "scale",
+ * as well as legacy "fade-up", "scale-in", "text", or bare data-reveal.
  */
 function initStandaloneReveals(config = DEFAULT_CONFIG): void {
   const elements = document.querySelectorAll<HTMLElement>(
-    '[data-reveal="fade-up"], [data-reveal="scale-in"], [data-reveal="text"]'
+    '[data-reveal="fade"], [data-reveal="slide"], [data-reveal="scale"], ' +
+    '[data-reveal="fade-up"], [data-reveal="scale-in"], [data-reveal="text"], [data-reveal=""]'
   );
 
   elements.forEach((el) => {
+    if (el.dataset.revealBound === "true") return;
     // Ignore elements inside custom systems or hidden containers
     if (
       el.closest(
@@ -655,22 +771,22 @@ function initStandaloneReveals(config = DEFAULT_CONFIG): void {
       return;
     }
 
-    gsap.set(el, {
-      y: config.yOffset,
-      opacity: 0,
-      willChange: "transform, opacity",
-    });
+    el.dataset.revealBound = "true";
+
+    const variant = resolveRevealVariant(el, "slide");
+    const avoidTransform = isStructuralStickyOrFixed(el);
+
+    gsap.set(el, getRevealFromVars(variant, config, avoidTransform));
 
     const triggerHook = el.dataset.revealTrigger || config.triggerHook;
     const delay = parseFloat(el.dataset.revealDelay || "0");
 
     gsap.to(el, {
-      y: 0,
-      opacity: 1,
+      ...getRevealToVars(variant, avoidTransform),
       duration: config.duration,
       ease: config.ease,
       delay,
-      clearProps: "willChange,transform",
+      clearProps: "willChange,transform,transition",
       scrollTrigger: {
         trigger: el,
         start: triggerHook,
@@ -883,6 +999,16 @@ export function refreshScrollAnimations(): void {
     return;
   }
   try {
+    if (animationCtx) {
+      animationCtx.add(() => {
+        initHeadingReveals(currentConfig);
+        initLineReveals(currentConfig);
+        initCardBatchReveals(currentConfig);
+        initStaggerGroups(currentConfig);
+        initStandaloneReveals(currentConfig);
+        initTimelineProgress();
+      });
+    }
     ScrollTrigger.refresh();
     revealVisibleOrPassedElements();
   } catch (e) {
@@ -984,6 +1110,15 @@ export function destroyScrollAnimations(): void {
     trigger.kill();
   });
 
+  if (typeof document !== "undefined") {
+    document.querySelectorAll<HTMLElement>("[data-reveal-bound]").forEach((el) => {
+      delete el.dataset.revealBound;
+    });
+    document.querySelectorAll<HTMLElement>("[data-timeline-progress-bound]").forEach((el) => {
+      delete el.dataset.timelineProgressBound;
+    });
+  }
+
   isSystemInitialized = false;
   heroTimeline = null;
 }
@@ -1002,6 +1137,10 @@ function revealAllContentInstantly(): void {
     el.style.opacity = "1";
     el.style.visibility = "visible";
     el.style.transform = "none";
+  });
+
+  document.querySelectorAll<HTMLElement>(".journey-timeline .marker-line").forEach((line) => {
+    line.style.setProperty("--line-progress", "1");
   });
 }
 

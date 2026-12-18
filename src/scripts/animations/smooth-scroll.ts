@@ -29,10 +29,29 @@ const NESTED_SCROLL_SELECTORS = [
 ].join(", ");
 
 let lenisInstance: Lenis | null = null;
+const containerLenisMap = new Map<HTMLElement, Lenis>();
 let tickerCallback: ((time: number) => void) | null = null;
 let overlayObserver: MutationObserver | null = null;
 let reducedMotionQuery: MediaQueryList | null = null;
 let reducedMotionListenerBound = false;
+
+export interface ContainerSmoothScrollOptions {
+  content?: HTMLElement | null;
+  prevent?: (node: HTMLElement) => boolean;
+}
+
+function ensureGsapTickerBound(): void {
+  if (tickerCallback) return;
+  tickerCallback = (time: number) => {
+    const ms = time * 1000;
+    lenisInstance?.raf(ms);
+    containerLenisMap.forEach((instance) => {
+      instance.raf(ms);
+    });
+  };
+  gsap.ticker.add(tickerCallback);
+  gsap.ticker.lagSmoothing(0);
+}
 
 export function hasActiveScrollLockOverlay(): boolean {
   if (typeof document === "undefined") return false;
@@ -71,11 +90,82 @@ export function scrollPageToTop(): void {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+export function destroyContainerSmoothScroll(wrapper: HTMLElement | null | undefined): void {
+  if (!wrapper) return;
+  const instance = containerLenisMap.get(wrapper);
+  if (instance) {
+    instance.destroy();
+    containerLenisMap.delete(wrapper);
+  }
+}
+
+export function getContainerLenis(wrapper: HTMLElement | null | undefined): Lenis | null {
+  if (!wrapper) return null;
+  return containerLenisMap.get(wrapper) || null;
+}
+
+export function resizeContainerSmoothScroll(wrapper: HTMLElement | null | undefined): void {
+  if (!wrapper) return;
+  containerLenisMap.get(wrapper)?.resize();
+}
+
+export function scrollContainerToTop(wrapper: HTMLElement | null | undefined, immediate = true): void {
+  if (!wrapper) return;
+  const instance = containerLenisMap.get(wrapper);
+  if (instance && !prefersReducedMotion()) {
+    instance.scrollTo(0, { immediate });
+    return;
+  }
+  wrapper.scrollTo({ top: 0, behavior: immediate || prefersReducedMotion() ? "auto" : "smooth" });
+}
+
+export function initContainerSmoothScroll(
+  wrapper: HTMLElement | null | undefined,
+  options: ContainerSmoothScrollOptions = {}
+): Lenis | null {
+  if (typeof window === "undefined" || !wrapper) return null;
+
+  if (prefersReducedMotion()) {
+    destroyContainerSmoothScroll(wrapper);
+    return null;
+  }
+
+  const existing = containerLenisMap.get(wrapper);
+  if (existing) {
+    existing.resize();
+    return existing;
+  }
+
+  ensureGsapTickerBound();
+
+  const instance = new Lenis({
+    wrapper,
+    content: options.content || wrapper,
+    autoRaf: false,
+    smoothWheel: true,
+    duration: 1.1,
+    easing: (t) => 1 - Math.pow(1 - t, 3),
+    wheelMultiplier: 1.0,
+    syncTouch: false,
+    respectReducedMotion: true,
+    prevent: options.prevent,
+  });
+
+  instance.on("scroll", ScrollTrigger.update);
+  containerLenisMap.set(wrapper, instance);
+  return instance;
+}
+
 export function destroySmoothScroll(): void {
   if (overlayObserver) {
     overlayObserver.disconnect();
     overlayObserver = null;
   }
+
+  containerLenisMap.forEach((instance) => {
+    instance.destroy();
+  });
+  containerLenisMap.clear();
 
   if (tickerCallback) {
     gsap.ticker.remove(tickerCallback);
@@ -118,8 +208,8 @@ export function initSmoothScroll(): Lenis | null {
   lenisInstance = new Lenis({
     autoRaf: false,
     smoothWheel: true,
-    duration: 1.25,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    duration: 1.1,
+    easing: (t) => 1 - Math.pow(1 - t, 3),
     wheelMultiplier: 1.0,
     syncTouch: false,
     anchors: true,
@@ -129,12 +219,7 @@ export function initSmoothScroll(): Lenis | null {
 
   lenisInstance.on("scroll", ScrollTrigger.update);
 
-  tickerCallback = (time: number) => {
-    lenisInstance?.raf(time * 1000);
-  };
-
-  gsap.ticker.add(tickerCallback);
-  gsap.ticker.lagSmoothing(0);
+  ensureGsapTickerBound();
 
   overlayObserver = new MutationObserver(() => {
     syncSmoothScrollOverlayState();

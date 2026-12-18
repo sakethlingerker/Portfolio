@@ -974,6 +974,17 @@
   width: 1px;
   background: var(--line, #222b26);
   z-index: 1;
+  overflow: hidden;
+}
+
+.marker-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--accent, #FF521B) 0%, rgba(255, 82, 27, 0.45) 100%);
+  transform-origin: top center;
+  transform: scaleY(var(--line-progress, 0));
+  will-change: transform;
 }
 
 .timeline-entry:last-child .marker-line {

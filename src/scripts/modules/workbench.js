@@ -4,6 +4,14 @@
  * Modes: Find Projects, Inspect Architecture, Compare Projects, Ask About My Work
  */
 
+import { gsap } from 'gsap';
+import {
+  initContainerSmoothScroll,
+  destroyContainerSmoothScroll,
+  resizeContainerSmoothScroll,
+  scrollContainerToTop,
+  getContainerLenis,
+} from '../animations/smooth-scroll.ts';
 import { loadProjectsData } from './projects-data.js';
 import { openProjectInStudio, getAssetUrl } from './projects.js';
 import { renderChatMarkdown } from './chat-markdown.js';
@@ -554,6 +562,117 @@ export function isWorkbenchOpen() {
   return modal ? modal.classList.contains('active') : false;
 }
 
+let lastAnimatedArchProjectId = null;
+let workbenchProjectsCtx = null;
+let workbenchArchCtx = null;
+let workbenchCompareCtx = null;
+let workbenchAskCtx = null;
+
+function getWorkbenchContentArea() {
+  return document.querySelector('#workbench-modal .workbench-content-area');
+}
+
+function getWorkbenchChatContainer() {
+  return document.getElementById('workbench-ask-messages');
+}
+
+function ensureWorkbenchSmoothScroll() {
+  const contentArea = getWorkbenchContentArea();
+  const chatMessages = getWorkbenchChatContainer();
+
+  if (contentArea) {
+    initContainerSmoothScroll(contentArea, {
+      prevent: (node) =>
+        Boolean(
+          node?.closest?.(
+            '#workbench-ask-messages, .workbench-chat-messages, textarea, select, [data-lenis-prevent]'
+          )
+        ),
+    });
+  }
+
+  if (chatMessages) {
+    initContainerSmoothScroll(chatMessages, {
+      prevent: (node) => Boolean(node?.closest?.('textarea, select, [data-lenis-prevent]')),
+    });
+  }
+}
+
+function revertWorkbenchScrollContexts() {
+  if (workbenchProjectsCtx) {
+    workbenchProjectsCtx.revert();
+    workbenchProjectsCtx = null;
+  }
+  if (workbenchArchCtx) {
+    workbenchArchCtx.revert();
+    workbenchArchCtx = null;
+  }
+  if (workbenchCompareCtx) {
+    workbenchCompareCtx.revert();
+    workbenchCompareCtx = null;
+  }
+  if (workbenchAskCtx) {
+    workbenchAskCtx.revert();
+    workbenchAskCtx = null;
+  }
+}
+
+function teardownWorkbenchSmoothScroll() {
+  revertWorkbenchScrollContexts();
+  destroyContainerSmoothScroll(getWorkbenchContentArea());
+  destroyContainerSmoothScroll(getWorkbenchChatContainer());
+}
+
+/**
+ * Applies fail-open GSAP entrance motion (fade / slide / scale, 0.6s, power2.out)
+ * inside Workbench without gating visibility on ScrollTrigger.
+ */
+function animateWorkbenchScrollReveals(targets, { variant = 'slide', stagger = 0.04, delay = 0 } = {}) {
+  const elements = (Array.isArray(targets) ? targets : Array.from(targets || [])).filter(Boolean);
+  if (!elements.length || !isWorkbenchOpen()) return null;
+
+  if (
+    typeof window !== 'undefined' &&
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    gsap.set(elements, { opacity: 1, clearProps: 'transform,transition,willChange' });
+    return null;
+  }
+
+  const contentArea = getWorkbenchContentArea();
+
+  try {
+    return gsap.context(() => {
+      const fromVars = { opacity: 0, transition: 'none', willChange: 'transform, opacity' };
+      const toVars = {
+        opacity: 1,
+        duration: 0.6,
+        delay,
+        stagger: elements.length > 1 ? stagger : 0,
+        ease: 'power2.out',
+        overwrite: 'auto',
+        clearProps: 'willChange,transform,transition',
+      };
+
+      if (variant === 'fade') {
+        fromVars.willChange = 'opacity';
+      } else if (variant === 'scale') {
+        fromVars.scale = 0.96;
+        toVars.scale = 1;
+      } else {
+        fromVars.y = 24;
+        toVars.y = 0;
+      }
+
+      gsap.fromTo(elements, fromVars, toVars);
+    }, contentArea || undefined);
+  } catch {
+    gsap.set(elements, { opacity: 1, clearProps: 'transform,transition,willChange' });
+    return null;
+  }
+}
+
 export function openWorkbench(targetMode = null) {
   const modal = document.getElementById('workbench-modal');
   if (!modal) return;
@@ -567,6 +686,8 @@ export function openWorkbench(targetMode = null) {
   modal.setAttribute('data-active-mode', targetMode || activeMode);
   document.body.style.overflow = 'hidden';
 
+  ensureWorkbenchSmoothScroll();
+
   if (targetMode) {
     switchMode(targetMode);
   } else {
@@ -574,6 +695,11 @@ export function openWorkbench(targetMode = null) {
     const q = input ? input.value.trim() : '';
     handleSearchInput(q);
   }
+
+  requestAnimationFrame(() => {
+    resizeContainerSmoothScroll(getWorkbenchContentArea());
+    resizeContainerSmoothScroll(getWorkbenchChatContainer());
+  });
 
   if (activeMode === 'ask') {
     refreshWorkbenchHealth();
@@ -598,6 +724,7 @@ export function closeWorkbench() {
   const modal = document.getElementById('workbench-modal');
   if (!modal) return;
 
+  teardownWorkbenchSmoothScroll();
   modal.classList.remove('active');
   modal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
@@ -661,17 +788,39 @@ function switchMode(mode) {
     if (pane) pane.classList.toggle('active', key === mode);
   });
 
-  if (mode === 'architecture') {
+  revertWorkbenchScrollContexts();
+  const contentArea = getWorkbenchContentArea();
+  scrollContainerToTop(contentArea, true);
+
+  if (mode === 'projects') {
+    const items = document.querySelectorAll('#workbench-results-list .workbench-project-item');
+    workbenchProjectsCtx = animateWorkbenchScrollReveals(items, {
+      variant: 'slide',
+      stagger: 0.035,
+    });
+  } else if (mode === 'architecture') {
+    lastAnimatedArchProjectId = null;
     renderArchitectureFlow();
   } else if (mode === 'compare') {
     renderComparisonMatrix();
   } else if (mode === 'ask') {
+    const askPane = panes.ask;
+    if (askPane) {
+      workbenchAskCtx = animateWorkbenchScrollReveals([askPane], {
+        variant: 'fade',
+      });
+    }
     refreshWorkbenchHealth();
     const askInput = document.getElementById('workbench-ask-input');
     setTimeout(() => {
       if (askInput && !askInput.disabled) askInput.focus();
     }, 80);
   }
+
+  requestAnimationFrame(() => {
+    resizeContainerSmoothScroll(contentArea);
+    resizeContainerSmoothScroll(getWorkbenchChatContainer());
+  });
 }
 
 function populateInitialData() {
@@ -818,6 +967,23 @@ function renderSearchResults(projects, query) {
         handleSelect();
       }
     });
+  });
+
+  if (workbenchProjectsCtx) {
+    workbenchProjectsCtx.revert();
+    workbenchProjectsCtx = null;
+  }
+
+  workbenchProjectsCtx = animateWorkbenchScrollReveals(
+    container.querySelectorAll('.workbench-project-item'),
+    {
+      variant: 'slide',
+      stagger: 0.035,
+    }
+  );
+
+  requestAnimationFrame(() => {
+    resizeContainerSmoothScroll(getWorkbenchContentArea());
   });
 }
 
@@ -994,6 +1160,33 @@ function renderArchitectureFlow() {
       handleAskSubmit('Explain how the Portfolio AI assistant works under the hood (Vite build, FastAPI, TF-IDF retrieval, and Groq fallback).');
     });
   }
+
+  if (lastAnimatedArchProjectId !== project.id) {
+    lastAnimatedArchProjectId = project.id;
+    if (workbenchArchCtx) {
+      workbenchArchCtx.revert();
+      workbenchArchCtx = null;
+    }
+    workbenchArchCtx = animateWorkbenchScrollReveals(
+      [
+        ...Array.from(flowContainer.querySelectorAll('.workbench-stage-node')),
+        ...Array.from(detailContainer.children),
+      ],
+      {
+        variant: 'slide',
+        stagger: 0.035,
+      }
+    );
+  } else {
+    animateWorkbenchScrollReveals(detailContainer.children, {
+      variant: 'slide',
+      stagger: 0.03,
+    });
+  }
+
+  requestAnimationFrame(() => {
+    resizeContainerSmoothScroll(getWorkbenchContentArea());
+  });
 }
 
 /* ==========================================================================
@@ -1080,6 +1273,23 @@ function renderComparisonMatrix() {
   };
 
   container.innerHTML = `${renderCol(pA)}${renderCol(pB)}`;
+
+  if (workbenchCompareCtx) {
+    workbenchCompareCtx.revert();
+    workbenchCompareCtx = null;
+  }
+
+  workbenchCompareCtx = animateWorkbenchScrollReveals(
+    container.querySelectorAll('.workbench-compare-column'),
+    {
+      variant: 'slide',
+      stagger: 0.06,
+    }
+  );
+
+  requestAnimationFrame(() => {
+    resizeContainerSmoothScroll(getWorkbenchContentArea());
+  });
 }
 
 /* ==========================================================================
@@ -1348,7 +1558,17 @@ async function handleAskSubmit(questionText) {
 function scrollChatToLatest(container) {
   if (!container) return;
   window.requestAnimationFrame(() => {
-    container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
+    const lenis = getContainerLenis(container);
+    if (lenis) {
+      lenis.resize();
+      lenis.scrollTo(container.scrollHeight);
+      return;
+    }
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    container.scrollTo({ top: container.scrollHeight, behavior: prefersReduced ? 'auto' : 'smooth' });
   });
 }
 

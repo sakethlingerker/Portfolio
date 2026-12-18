@@ -5,6 +5,9 @@ import type { gsap } from "gsap";
  */
 
 export type RevealVariant =
+  | "fade"
+  | "slide"
+  | "scale"
   | "heading"
   | "words"
   | "lines"

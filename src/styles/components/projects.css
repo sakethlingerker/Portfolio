@@ -349,11 +349,29 @@ body.light-mode .finder-header-ask-ai-btn:focus-visible {
   height: 100%;
   min-height: 0;
   overflow-y: auto;
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.finder-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.finder-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.finder-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
 }
 
 body.light-mode .finder-sidebar {
   background: #f8faf9;
   border-right-color: rgba(0, 0, 0, 0.08);
+  color-scheme: light;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
 }
 
 .finder-sidebar-header {
@@ -843,10 +861,28 @@ body.light-mode .finder-item-title {
   overflow-x: hidden;
   background: #0b0f0d;
   box-sizing: border-box;
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.finder-workspace::-webkit-scrollbar {
+  width: 6px;
+}
+
+.finder-workspace::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.finder-workspace::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
 }
 
 body.light-mode .finder-workspace {
   background: #ffffff;
+  color-scheme: light;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
 }
 
 .finder-detail-container {
