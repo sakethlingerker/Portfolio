@@ -53,6 +53,11 @@
       } else {
         document.documentElement.classList.add("dark");
       }
+      try {
+        if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("portrait-anim-ready");
+        }
+      } catch (e) { }
     })();
   </script>
 </head>
@@ -184,9 +189,12 @@
             </p>
           </div>
 
-          <!-- Right: Cinematic Portrait (Original 8-Stage Particle Reconstruction Animation) -->
+          <!-- Right: Cinematic Portrait (Scroll-Triggered Mask Reveal & Silhouette Particles) -->
           <div class="about-portrait-col" data-reveal="fade-up">
             <div class="cinematic-portrait-wrapper stage-1" id="hero-cinematic-portrait">
+              <!-- Subtle Amber Ambient Illumination Behind Portrait -->
+              <div class="portrait-ambient-glow" aria-hidden="true"></div>
+
               <!-- Left Technical Telemetry Axis -->
               <div class="portrait-telemetry-axis" aria-hidden="true">
                 <span class="telemetry-node node-top"></span>
@@ -259,15 +267,15 @@
                 <!-- Inner Media Viewport Frame (Chamfered Silhouette) -->
                 <div class="portrait-media-frame">
                   <!-- Layer 1: Base Blurred Photograph (Silhouette & Formation Foundation) -->
-                  <img src="../src/assets/Display-picture.jpg" alt="" class="cinematic-portrait-base"
+                  <img src="../src/assets/Saketh-portrait.webp" alt="" class="cinematic-portrait-base"
                     aria-hidden="true" />
 
-                  <!-- Layer 2: Particle Matrix Canvas (Stages 2 & 3: Particle Assembly & Vector Contours) -->
+                  <!-- Layer 2: Sparse Interactive Silhouette Particle Canvas -->
                   <canvas class="portrait-particle-canvas" id="portrait-particle-canvas" aria-hidden="true"></canvas>
 
-                  <!-- Layer 3: Progressive Reveal Photograph (Unmasked by Horizontal Scan) -->
+                  <!-- Layer 3: Sharp Portrait Photograph -->
                   <div class="portrait-reveal-layer" id="portrait-reveal-layer">
-                    <img src="../src/assets/Display-picture.jpg"
+                    <img src="../src/assets/Saketh-portrait.webp"
                       alt="Saketh Lingerker — Systems Engineer &amp; AI Developer" class="cinematic-portrait-img"
                       fetchpriority="high" />
                   </div>
@@ -280,13 +288,6 @@
                     <div class="scan-beam-line"></div>
                     <div class="scan-beam-glow"></div>
                   </div>
-                </div>
-
-                <!-- Portrait Motto Stack: THINK. BUILD. EVOLVE. (Text-Only, Static, No Background) -->
-                <div class="hud-motto-stack" aria-hidden="true">
-                  <span class="hud-motto-line">THINK<span class="hud-motto-dot">.</span></span>
-                  <span class="hud-motto-line">BUILD<span class="hud-motto-dot">.</span></span>
-                  <span class="hud-motto-line">EVOLVE<span class="hud-motto-dot">.</span></span>
                 </div>
               </div>
             </div>

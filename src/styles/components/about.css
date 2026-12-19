@@ -403,6 +403,7 @@
     opacity: 0;
     transform: translateY(6px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -758,8 +759,17 @@
 }
 
 @keyframes pulseBeacon {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.4); opacity: 0.55; }
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.4);
+    opacity: 0.55;
+  }
 }
 
 .learning-focus-subtitle {
@@ -1706,9 +1716,30 @@
   flex-shrink: 0;
 }
 
+/* Subtle Amber Ambient Illumination Behind Portrait */
+.portrait-ambient-glow {
+  position: absolute;
+  inset: -18px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 28px;
+  background: radial-gradient(circle at 58% 40%,
+      rgba(245, 158, 11, 0.20) 0%,
+      rgba(244, 81, 53, 0.11) 42%,
+      transparent 74%);
+  filter: blur(26px);
+  opacity: 0.9;
+}
+
+body.light-mode .portrait-ambient-glow,
+html.light-mode .portrait-ambient-glow {
+  opacity: 0.45;
+}
+
 /* Main HUD Card Frame */
 .cinematic-portrait-card {
   position: relative;
+  z-index: 1;
   width: 100%;
   aspect-ratio: 1 / 1.06;
   background: #0B0E0D;
@@ -1744,7 +1775,7 @@ body.light-mode .cinematic-portrait-card {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
+  object-position: center 30%;
   display: block;
   filter: blur(18px) brightness(0.18);
   opacity: 0.2;
@@ -1764,7 +1795,7 @@ body.light-mode .cinematic-portrait-card {
   transition: opacity 0.4s ease;
 }
 
-/* Layer 3: Progressive Reveal Photograph (Unmasked by Horizontal Scan) */
+/* Layer 3: Progressive Reveal Photograph (Fail-open visible; masked only during active stage-1 intro) */
 .portrait-reveal-layer {
   position: absolute;
   inset: 0;
@@ -1773,6 +1804,12 @@ body.light-mode .cinematic-portrait-card {
   z-index: 3;
   pointer-events: none;
   overflow: hidden;
+  opacity: 1;
+  visibility: visible;
+  clip-path: inset(0 0 0 0);
+}
+
+html.portrait-anim-ready .cinematic-portrait-wrapper.stage-1 .portrait-reveal-layer {
   clip-path: inset(0 0 100% 0);
 }
 
@@ -1780,11 +1817,12 @@ body.light-mode .cinematic-portrait-card {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
+  object-position: center 30%;
   display: block;
-  filter: blur(2.5px);
-  transform: scale(1.01);
-  transition: filter 0.5s ease, transform 0.5s ease;
+  filter: none;
+  transform: none;
+  opacity: 1;
+  visibility: visible;
 }
 
 /* Layer 4: Digital Grid Overlay */
@@ -2022,48 +2060,6 @@ body.light-mode .hud-tag-sl .hud-logo-text {
   text-shadow: none;
 }
 
-/* Portrait Motto Stack: THINK. BUILD. EVOLVE. (Text-Only, Static, No Background) */
-.hud-motto-stack {
-  position: absolute;
-  right: 28px;
-  bottom: 34px;
-  z-index: 7;
-  pointer-events: none;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  padding: 0 !important;
-}
-
-.hud-motto-line {
-  font-family: var(--font-display, 'Syne', sans-serif);
-  font-size: 13.5px;
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: 0.16em;
-  color: #F0F0EB;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95), 0 2px 10px rgba(0, 0, 0, 0.9);
-  white-space: nowrap;
-  text-transform: uppercase;
-}
-
-.hud-motto-dot {
-  color: #FF451A;
-  font-weight: 900;
-  text-shadow: 0 0 6px rgba(255, 69, 26, 0.75);
-}
-
-body.light-mode .hud-motto-line {
-  color: #121915;
-  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9);
-}
-
 /* ==========================================================================
    Coordinated 8-Stage Animation State Transitions
    ========================================================================== */
@@ -2154,10 +2150,11 @@ body.light-mode .hud-motto-line {
 @media (prefers-reduced-motion: reduce) {
 
   .cinematic-portrait-wrapper *,
+  .cinematic-portrait-card,
+  .portrait-ambient-glow,
   .cinematic-portrait-img,
   .hud-corner,
   .hud-tag-sl,
-  .hud-motto-stack,
   .portrait-telemetry-axis,
   .portrait-scan-beam {
     animation: none !important;
@@ -2165,6 +2162,15 @@ body.light-mode .hud-motto-line {
     filter: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .portrait-ambient-glow {
+    filter: blur(26px) !important;
+    opacity: 0.9 !important;
+  }
+
+  .portrait-reveal-layer {
+    clip-path: inset(0 0 0 0) !important;
   }
 
   .portrait-scan-beam,
@@ -2482,23 +2488,6 @@ body.light-mode .hud-motto-line {
 
   .scan-beam-glow {
     height: 28px;
-  }
-
-  .hud-motto-stack {
-    right: 16px;
-    bottom: 18px;
-    gap: 2.5px;
-    padding: 0 !important;
-  }
-
-  .hud-motto-line {
-    font-size: 9.5px;
-    letter-spacing: 0.12em;
-    line-height: 1.25;
-  }
-
-  .hud-motto-dot {
-    text-shadow: 0 0 4px rgba(255, 69, 26, 0.7);
   }
 }
 
