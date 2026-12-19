@@ -40,26 +40,27 @@
    ========================================================================== */
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 60px 80px;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 44px 64px;
   align-items: start;
   margin-bottom: 0;
 }
 
 /* ==========================================================================
-   Left Column: Heading, Intro, Location & Map
+   Left Column: Primary Email, Recruiter Facts, Links & Compact Map
    ========================================================================== */
 .contact-intro-col {
   display: flex;
   flex-direction: column;
+  gap: 20px;
 }
 
-/* Eyebrow: ● CONTACT // 01 ---- */
+/* Eyebrow: ● PRIMARY CONTACT // DIRECT EMAIL */
 .contact-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 22px;
+  margin-bottom: 12px;
 }
 
 .eyebrow-dot {
@@ -122,77 +123,170 @@
   margin: 0 0 18px 0;
 }
 
-/* Hairline Direct Channels Strip */
-.direct-channels-strip {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-width: 460px;
-  padding: 14px 0 18px;
-  margin-bottom: 12px;
-  border-top: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.08));
-  border-bottom: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.08));
+/* Primary Email Action Card */
+.primary-email-card {
+  padding: 20px 22px;
+  background: var(--bg-surface, #12100F);
+  border: 1px solid var(--border-accent, rgba(255, 82, 27, 0.35));
+  border-radius: 6px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 
-.direct-email-row {
+.primary-email-address {
+  display: block;
+  width: 100%;
+  min-height: 1.35em;
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  font-weight: 600;
+  color: var(--text-primary, #F5F3F0);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  margin-bottom: 16px;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transition: color 0.18s ease;
+}
+
+.primary-email-address:hover,
+.primary-email-address:focus-visible {
+  color: var(--accent, #FF521B);
+  outline: none;
+}
+
+.primary-email-actions {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
   gap: 10px;
 }
 
-.direct-email-label {
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  color: var(--accent, #FF521B);
-  font-weight: 600;
-}
-
-.direct-email-value {
-  font-size: 12.5px;
-  color: var(--text-primary, #F5F3F0);
-  text-decoration: none;
-  overflow-wrap: anywhere;
-  transition: color 0.18s ease;
-}
-
-.direct-email-value:hover {
-  color: var(--accent, #FF521B);
-}
-
-.direct-copy-btn {
-  margin-left: auto;
-  padding: 4px 10px;
+.primary-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
   border-radius: 4px;
-  background: var(--bg-surface, #12100F);
-  border: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.14));
-  color: var(--text-secondary, #A8A29E);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.03em;
+  text-decoration: none;
   cursor: pointer;
-  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease, transform 0.15s ease;
 }
 
-.direct-copy-btn:hover,
-.direct-copy-btn:focus-visible {
-  border-color: var(--accent, #FF521B);
-  color: var(--text-primary, #F5F3F0);
-  background: rgba(255, 82, 27, 0.1);
+.primary-copy-btn {
+  background: var(--accent, #F45135);
+  border: 1px solid #ff654c;
+  color: #0B0E0D;
+}
+
+.primary-copy-btn:hover,
+.primary-copy-btn:focus-visible {
+  background: #ff6247;
+  transform: translateY(-1px);
   outline: none;
 }
 
-.direct-copy-btn.is-copied {
-  border-color: rgba(46, 229, 157, 0.45);
+.primary-copy-btn.is-copied {
+  background: rgba(46, 229, 157, 0.16);
+  border-color: rgba(46, 229, 157, 0.5);
   color: var(--accent-emerald, #2EE59D);
-  background: rgba(46, 229, 157, 0.1);
+}
+
+.primary-open-btn {
+  background: var(--bg-surface-elevated, #181412);
+  border: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.14));
+  color: var(--text-primary, #F5F3F0);
+}
+
+.primary-open-btn:hover,
+.primary-open-btn:focus-visible {
+  border-color: var(--accent, #FF521B);
+  background: rgba(255, 82, 27, 0.1);
+  color: var(--text-primary, #F5F3F0);
+  transform: translateY(-1px);
+  outline: none;
 }
 
 .direct-copy-status {
-  margin: 2px 0 0 0;
+  margin: 10px 0 0 0;
   font-size: 11px;
   color: #D2CCC6;
   line-height: 1.4;
+}
+
+/* Recruiter Quick-Facts List (Hairline-Divided Key-Value Rows) */
+.recruiter-facts-grid {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.recruiter-fact-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.08));
+}
+
+.recruiter-fact-row:first-child {
+  border-top: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.08));
+}
+
+.fact-label {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary, #A8A29E);
+  flex-shrink: 0;
+}
+
+.fact-value {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text-primary, #F5F3F0);
+  text-align: right;
+}
+
+.fact-status-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.fact-status-inline .status-dot-pulse {
+  flex-shrink: 0;
+}
+
+.fact-time-value {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hairline Direct Channels Strip */
+.direct-channels-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 0 16px;
+  border-top: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.08));
+  border-bottom: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.08));
+}
+
+.direct-links-heading {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary, #A8A29E);
 }
 
 .direct-links-row {
@@ -205,7 +299,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 10px;
+  padding: 7px 11px;
   border-radius: 4px;
   background: var(--bg-surface, #12100F);
   border: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.1));
@@ -222,6 +316,11 @@
   color: var(--text-primary, #F5F3F0);
   background: rgba(255, 82, 27, 0.08);
   outline: none;
+}
+
+.direct-channel-resume {
+  border-color: rgba(255, 255, 255, 0.18);
+  color: var(--text-primary, #F5F3F0);
 }
 
 .direct-channel-ai {
@@ -931,20 +1030,52 @@ body.light-mode .contact-privacy-note svg {
 }
 
 
+@media (max-width: 768px) {
+  main:has(.contact-page-container) + .global-editorial-footer {
+    padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px));
+  }
+
+  main:has(.contact-page-container) + .global-editorial-footer .footer-bottom-bar {
+    padding-right: 68px;
+  }
+
+  main:has(.contact-page-container) + .global-editorial-footer .footer-copy {
+    white-space: normal;
+    overflow-wrap: break-word;
+    line-height: 1.5;
+    max-width: 100%;
+  }
+}
+
 @media (max-width: 720px) {
+  .contact-page-container {
+    padding: 100px 5% 44px;
+  }
+
+  .contact-editorial-header {
+    margin-bottom: 24px;
+  }
+
+  .contact-editorial-title {
+    margin-bottom: 14px;
+  }
+
+  .contact-hero-statement {
+    margin-bottom: 8px;
+  }
+
+  .contact-lead {
+    margin-bottom: 10px;
+  }
+
   .contact-section {
     padding: 32px 18px 22px;
     border-radius: 4px;
   }
 
-  .contact-status-strip {
-    gap: 10px 14px;
-    padding: 12px 16px;
-    margin-bottom: 20px;
-  }
-
-  .status-divider {
-    display: none;
+  .recruiter-fact-row {
+    flex-wrap: wrap;
+    gap: 4px 16px;
   }
 
   .contact-form-frame {
@@ -1004,7 +1135,8 @@ body.light-mode .contact-privacy-note svg {
 }
 
 .contact-editorial-header {
-  margin-bottom: 40px;
+  margin-bottom: 36px;
+  max-width: 660px;
 }
 
 .contact-kicker {
@@ -1012,19 +1144,19 @@ body.light-mode .contact-privacy-note svg {
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent, #F45135);
+  color: var(--accent, #FF521B);
   display: inline-block;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .contact-editorial-title {
   font-family: var(--font-display, 'Syne', sans-serif);
-  font-size: clamp(2.4rem, 4.8vw, 4.2rem);
+  font-size: clamp(2.25rem, 4.8vw, 4.1rem);
   font-weight: 700;
-  line-height: 1.08;
+  line-height: 1.06;
   letter-spacing: -0.03em;
-  color: var(--ink, #e8ece6);
-  margin-bottom: 18px;
+  color: var(--text-primary, #F5F3F0);
+  margin: 0 0 18px 0;
 }
 
 .contact-editorial-title em {
@@ -1033,12 +1165,38 @@ body.light-mode .contact-privacy-note svg {
   color: #9cb0a0;
 }
 
+.contact-hero-statement {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--text-primary, #F5F3F0);
+  margin: 0 0 10px 0;
+}
+
 .contact-lead {
-  font-size: clamp(15px, 1.25vw, 17px);
-  line-height: 1.7;
-  color: #a0b2a4;
-  max-width: 740px;
-  margin-bottom: 32px;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: clamp(14.5px, 1.1vw, 16px);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--text-secondary, #A8A29E);
+  max-width: 580px;
+  margin: 0 0 14px 0;
+}
+
+.contact-hero-instruction {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: clamp(13.5px, 1vw, 14.5px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-muted, #96908B);
+  margin: 0;
+}
+
+.contact-instruction-accent {
+  color: var(--accent, #FF521B);
+  font-weight: 500;
 }
 
 .contact-status-strip {
@@ -1153,8 +1311,16 @@ body.light-mode .contact-editorial-title em {
   color: #4b5f50;
 }
 
+body.light-mode .contact-hero-statement {
+  color: #121915;
+}
+
 body.light-mode .contact-lead {
-  color: #435447;
+  color: #4b5563;
+}
+
+body.light-mode .contact-hero-instruction {
+  color: #5d6e63;
 }
 
 body.light-mode .contact-status-strip {
@@ -1185,13 +1351,35 @@ body.light-mode .inquiry-card-interactive:focus-visible {
   border-color: rgba(244, 81, 53, 0.55);
 }
 
+body.light-mode .primary-email-card {
+  background: #ffffff;
+  border-color: rgba(244, 81, 53, 0.4);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .primary-email-address,
+body.light-mode .fact-value {
+  color: #121915;
+}
+
+body.light-mode .primary-open-btn {
+  background: #f8faf9;
+  border-color: #d6dfd9;
+  color: #121915;
+}
+
+body.light-mode .recruiter-fact-row,
+body.light-mode .recruiter-fact-row:first-child {
+  border-color: #dbe4de;
+}
+
+body.light-mode .fact-label {
+  color: #4b5f50;
+}
+
 body.light-mode .direct-channels-strip {
   border-top-color: #dbe4de;
   border-bottom-color: #dbe4de;
-}
-
-body.light-mode .direct-email-value {
-  color: #121915;
 }
 
 body.light-mode .direct-copy-btn,

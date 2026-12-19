@@ -61,10 +61,20 @@ function setupDirectChannels() {
 
   if (copyBtn) {
     let resetTimer = null;
+    const copyLabelEl = copyBtn.querySelector(".copy-btn-label");
+    const defaultCopyLabel = copyLabelEl ? copyLabelEl.textContent : "Copy email";
+    const setCopyButtonLabel = (text) => {
+      if (copyLabelEl) {
+        copyLabelEl.textContent = text;
+      } else {
+        copyBtn.textContent = text;
+      }
+    };
+
     copyBtn.addEventListener("click", async () => {
       try {
         await copyEmailToClipboard("saketh1805@gmail.com");
-        copyBtn.textContent = "COPIED \u2713";
+        setCopyButtonLabel("Copied \u2713");
         copyBtn.classList.add("is-copied");
         if (copyStatus) {
           copyStatus.textContent = "Copied saketh1805@gmail.com to clipboard.";
@@ -72,7 +82,7 @@ function setupDirectChannels() {
         }
         if (resetTimer) clearTimeout(resetTimer);
         resetTimer = setTimeout(() => {
-          copyBtn.textContent = "COPY";
+          setCopyButtonLabel(defaultCopyLabel);
           copyBtn.classList.remove("is-copied");
           if (copyStatus) {
             copyStatus.textContent = "";
@@ -81,7 +91,7 @@ function setupDirectChannels() {
         }, 2200);
       } catch {
         selectEmailFallback(emailLink);
-        copyBtn.textContent = "MANUAL COPY";
+        setCopyButtonLabel("Manual copy");
         copyBtn.classList.remove("is-copied");
         if (copyStatus) {
           copyStatus.textContent =
@@ -90,7 +100,7 @@ function setupDirectChannels() {
         }
         if (resetTimer) clearTimeout(resetTimer);
         resetTimer = setTimeout(() => {
-          copyBtn.textContent = "COPY";
+          setCopyButtonLabel(defaultCopyLabel);
         }, 3500);
       }
     });
@@ -174,6 +184,28 @@ function setupInquiryIntentHandoff() {
   });
 }
 
+function formatIstTime() {
+  const formatter = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Kolkata",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  });
+  return `${formatter.format(new Date()).replace(/\b(AM|PM)\b/g, (m) => m.toLowerCase())} IST`;
+}
+
+function setupLiveIstTime() {
+  const timeEl = document.getElementById("contact-ist-time");
+  if (!timeEl) return;
+
+  const update = () => {
+    timeEl.textContent = formatIstTime();
+  };
+
+  update();
+  window.setInterval(update, 60000);
+}
+
 async function initContactPage() {
   setupGlobalErrorHandling();
 
@@ -188,6 +220,7 @@ async function initContactPage() {
   document.body.classList.add("hero-ready");
 
   setupDirectChannels();
+  setupLiveIstTime();
   setupInquiryIntentHandoff();
 
   // Initialize EmailJS contact form
