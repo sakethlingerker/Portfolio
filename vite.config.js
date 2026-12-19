@@ -17,6 +17,7 @@ export default defineConfig(({ mode }) => {
           about: resolve(rootDir, "about/index.html"),
           research: resolve(rootDir, "research/index.html"),
           contact: resolve(rootDir, "contact/index.html"),
+          resume: resolve(rootDir, "resume/index.html"),
         },
       },
     },

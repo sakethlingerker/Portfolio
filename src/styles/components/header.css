@@ -393,3 +393,15 @@ body.light-mode .mobile-nav-links a {
 body.light-mode .mobile-close {
     color: var(--accent);
 }
+
+/* Compact segmented rail spacing for 5 nav items on narrower desktop viewports */
+@media (min-width: 901px) and (max-width: 1240px) {
+    .topbar .rail-segment {
+        padding: 0 16px;
+    }
+
+    .topbar .rail-brand-accents,
+    .topbar .rail-trailing-accents {
+        display: none;
+    }
+}

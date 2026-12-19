@@ -1,4 +1,4 @@
-const CACHE_NAME = "saketh-portfolio-v4";
+const CACHE_NAME = "saketh-portfolio-v5";
 
 const PRECACHE_ASSETS = [
   "./",
@@ -11,6 +11,8 @@ const PRECACHE_ASSETS = [
   "./research/index.html",
   "./contact/",
   "./contact/index.html",
+  "./resume/",
+  "./resume/index.html",
   "./manifest.json",
   "./assets/ls-logo.jpg",
   "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",

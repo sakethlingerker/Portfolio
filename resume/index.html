@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume | Saketh Lingerker — Systems Engineer &amp; AI Developer</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description"
+    content="Web resume of Saketh Lingerker — Systems Engineer &amp; AI Developer based in Hyderabad, India. IIIT Hyderabad speech-AI research internship, applied AI &amp; MLOps projects, technical skills, B.Tech CSE (JNTUH Manthani), and verified credentials." />
+  <meta name="keywords"
+    content="Saketh Lingerker Resume, Systems Engineer, AI Developer, IIIT Hyderabad LTRC, Python, RAG, MLOps, AWS, Docker, JNTUH Manthani" />
+  <meta name="author" content="Saketh Lingerker" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://sakethlingerker.github.io/Portfolio/resume/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Resume · Saketh Lingerker — Systems Engineer &amp; AI Developer" />
+  <meta property="og:description"
+    content="Experience, selected engineering projects, technical capabilities, education, and verified credentials of Saketh Lingerker." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sakethlingerker.github.io/Portfolio/resume/" />
+  <meta property="og:image" content="../src/assets/Display-picture.jpg" />
+
+  <link rel="icon" type="image/jpeg" href="../src/assets/Display-picture.jpg" />
+  <link rel="manifest" href="../manifest.json" />
+  <meta name="theme-color" content="#0A0908" />
+  <link rel="apple-touch-icon" href="../assets/ls-logo.jpg" />
+
+  <!-- Google Fonts: Syne, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Font Awesome & Devicons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
+  <!-- External Stylesheets -->
+  <link rel="stylesheet" href="../src/styles/preloader.css" />
+  <link rel="stylesheet" href="../src/styles/main.css" />
+
+  <script>
+    (function () {
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem("theme");
+      } catch (e) { }
+      if (savedTheme === "light") {
+        document.documentElement.classList.add("light-mode");
+      } else {
+        document.documentElement.classList.add("dark");
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <!-- Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Ambient Radial World Lighting -->
+  <div class="world" aria-hidden="true"></div>
+
+  <!-- Reading Progress Bar -->
+  <div class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Skip Navigation -->
+  <a href="#main-content" class="skip-link"
+    style="position: absolute; top: -90px; left: 20px; z-index: 999; background: #fff; color: #000; padding: 10px 18px; text-decoration: none; font-family: var(--font-mono); font-size: 11px;">Skip
+    to content</a>
+
+  <!-- Top Global Navigation Bar: Futuristic Segmented Rail (Design 04) -->
+  <header class="topbar segmented-rail-topbar">
+    <div class="rail-container">
+      <!-- Left: Brand Section with Geometric Chamfered Badge -->
+      <div class="rail-brand-group">
+        <a href="../" class="rail-brand-badge" aria-label="Saketh Lingerker Home">
+          <span class="brand-logo" aria-hidden="true">
+            <span class="logo-letters">Saketh</span><span class="logo-dot"></span>
+          </span>
+        </a>
+        <div class="rail-brand-accents" aria-hidden="true">
+          <span class="rail-slash"></span>
+          <span class="rail-slash"></span>
+          <span class="rail-slash"></span>
+          <span class="rail-line-connector"></span>
+        </div>
+      </div>
+
+      <!-- Center: Segmented Navigation Rail -->
+      <nav class="rail-nav" aria-label="Main navigation">
+        <div class="rail-track">
+          <a href="../" class="rail-segment" data-page="home">
+            <span class="segment-label">HOME</span>
+          </a>
+          <a href="./" class="rail-segment active" data-page="resume" aria-current="page">
+            <span class="segment-label">RESUME</span>
+          </a>
+          <a href="../projects/" class="rail-segment" data-page="projects">
+            <span class="segment-label">PROJECTS</span>
+          </a>
+          <a href="../about/" class="rail-segment" data-page="about">
+            <span class="segment-label">ABOUT</span>
+          </a>
+          <a href="../research/" class="rail-segment" data-page="research">
+            <span class="segment-label">RESEARCH</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Right: Action Controls (Workbench & Let's Talk) -->
+      <div class="rail-actions-group">
+        <span class="rail-connector-right" aria-hidden="true"></span>
+        <button id="workbench-nav-trigger" class="rail-workbench-btn" title="Open Engineering Workbench (Ctrl+K)"
+          aria-label="Open Engineering Workbench">
+          <span class="wb-prompt mono" aria-hidden="true">&gt;_</span>
+          <span class="workbench-btn-text">WORKBENCH</span>
+        </button>
+        <div class="rail-talk-wrapper">
+          <a class="rail-talk-btn" href="../contact/" data-page="contact" aria-label="Contact - Let's talk">
+            <span class="talk-btn-text">LET'S TALK</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+          <div class="rail-trailing-accents" aria-hidden="true">
+            <span class="rail-slash"></span>
+            <span class="rail-slash"></span>
+            <span class="rail-slash"></span>
+          </div>
+        </div>
+        <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="6" y2="6"></line>
+            <line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Cinematic Menu Overlay -->
+  <div class="mobile-cinematic-menu" aria-hidden="true">
+    <button id="mobile-workbench-trigger" class="rail-workbench-btn"
+      style="width: 100%; justify-content: center; margin-bottom: 12px; padding: 12px; transform: none;">
+      <span class="wb-prompt mono" aria-hidden="true">&gt;_</span>
+      <span>ENGINEERING WORKBENCH (Ctrl+K)</span>
+    </button>
+    <a href="../" data-page="home"><span>HOME</span> <span class="mono nav-idx">01</span></a>
+    <a href="./" data-page="resume"><span>RESUME</span> <span class="mono nav-idx">02</span></a>
+    <a href="../projects/" data-page="projects"><span>PROJECTS</span> <span class="mono nav-idx">03</span></a>
+    <a href="../about/" data-page="about"><span>ABOUT</span> <span class="mono nav-idx">04</span></a>
+    <a href="../research/" data-page="research"><span>RESEARCH</span> <span class="mono nav-idx">05</span></a>
+    <a href="../contact/" data-page="contact"><span>LET'S TALK</span> <span class="mono nav-idx">06</span></a>
+  </div>
+
+  <!-- Main Content Wrap -->
+  <main id="main-content" class="resume-page">
+    <!-- Document Header -->
+    <header class="resume-header">
+      <span class="resume-kicker">// RESUME</span>
+      <h1 class="resume-name">Saketh Lingerker</h1>
+      <p class="resume-positioning">
+        Systems Engineer &amp; AI Developer <span class="resume-sep" aria-hidden="true">&middot;</span> Hyderabad, India
+      </p>
+
+      <ul class="resume-contact-strip" aria-label="Contact details">
+        <li><a href="mailto:saketh1805@gmail.com">saketh1805@gmail.com</a></li>
+        <li><a href="https://github.com/sakethlingerker" target="_blank" rel="noopener noreferrer">github.com/sakethlingerker</a></li>
+        <li><a href="https://www.linkedin.com/in/sakethlingerker/" target="_blank" rel="noopener noreferrer">linkedin.com/in/sakethlingerker</a></li>
+      </ul>
+
+      <p class="resume-summary">
+        B.Tech Computer Science &amp; Engineering graduate (JNTUH Manthani) with speech-AI research internship
+        experience at IIIT Hyderabad (LTRC) and hands-on engineering across Python backend services, retrieval-augmented
+        generation (RAG), NLP pipelines, and containerized AWS MLOps workflows.
+      </p>
+
+      <div class="resume-actions">
+        <a href="../assets/Saketh_Lingerker_8688791352.pdf" data-resume-link target="_blank" rel="noopener noreferrer"
+          class="resume-btn resume-btn-primary">
+          <i class="fas fa-file-pdf" aria-hidden="true"></i>
+          <span>Download PDF</span>
+        </a>
+        <a href="../contact/" data-nav-link="contact" class="resume-btn resume-btn-secondary">
+          <span>Get in touch</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Two-Column Document Body -->
+    <div class="resume-layout">
+      <!-- Sticky Desktop Section Index / Mobile Jump Strip -->
+      <aside class="resume-index-rail" aria-label="Resume sections">
+        <p class="resume-index-title">ON THIS PAGE</p>
+        <nav class="resume-index-nav" aria-label="Section index">
+          <a href="#experience" class="resume-index-link is-active" data-section="experience" aria-current="location">Experience</a>
+          <a href="#projects" class="resume-index-link" data-section="projects">Projects</a>
+          <a href="#skills" class="resume-index-link" data-section="skills">Skills</a>
+          <a href="#education" class="resume-index-link" data-section="education">Education</a>
+          <a href="#certifications" class="resume-index-link" data-section="certifications">Certifications</a>
+        </nav>
+      </aside>
+
+      <!-- Document Sections -->
+      <div class="resume-content">
+
+        <!-- 1. EXPERIENCE & RESEARCH -->
+        <section id="experience" class="resume-section" aria-labelledby="heading-experience">
+          <div class="resume-section-header">
+            <h2 id="heading-experience" class="resume-section-title">Experience &amp; Research</h2>
+            <span class="resume-section-code">01 // EXPERIENCE</span>
+          </div>
+
+          <article class="resume-entry">
+            <div class="resume-entry-head">
+              <h3 class="resume-entry-role">Research Intern &mdash; Artificial Intelligence &amp; Machine Learning</h3>
+              <span class="resume-entry-date">Dec 2024 &ndash; May 2025</span>
+            </div>
+            <p class="resume-entry-org">
+              <strong>International Institute of Information Technology (IIIT) Hyderabad</strong> &middot; Speech Lab (LTRC), Hyderabad
+            </p>
+            <ul class="resume-bullets">
+              <li>
+                Built and evaluated Python frame-level Voice Activity Detection (<code>rVAD 2.0</code>, 10 ms frame shift)
+                pipelines for an AI-driven Multimodal Multi-Video Question Answering and summarization framework.
+              </li>
+              <li>
+                Designed a boundary-constrained short-gap recovery post-processing filter that lifted frame-level
+                classification accuracy from <strong>91.54% to 96.02%</strong> (+4.48 percentage points), achieving a <strong>0.9791 F1 score</strong>
+                (0.9943 recall) and reducing missed speech frames from 1,116 to 330.
+              </li>
+              <li>
+                Mapped <code>WhisperX</code> word-level forced-alignment timestamps (<code>base</code> and <code>large-v3</code> models)
+                onto 10 ms rVAD frames, confirming <strong>0.978 word coverage</strong> across downstream ASR and video
+                stitching modules in a 5-member lab collaboration.
+              </li>
+            </ul>
+            <div class="resume-inline-links">
+              <a href="../research/" class="resume-text-link">View Research Case Study &rarr;</a>
+              <a href="../assets/certificates/SakethCertificate-IIIT.pdf" target="_blank" rel="noopener noreferrer"
+                class="resume-text-link">Verified Internship Certificate (PDF) &#8599;</a>
+            </div>
+          </article>
+
+          <!-- Separate Offer Note (Distinct from Completed Employment) -->
+          <aside class="resume-offer-note" aria-label="Pending employment offer">
+            <div class="resume-offer-head">
+              <h3 class="resume-offer-title">TCS Digital &mdash; Systems Engineer (Tata Consultancy Services)</h3>
+              <span class="resume-status-pill">
+                <span class="resume-status-dot" aria-hidden="true"></span>
+                <span>Offer Received &middot; Joining Pending</span>
+              </span>
+            </div>
+            <p class="resume-offer-desc">
+              Selected for the Systems Engineer role (India); onboarding and joining date pending.
+            </p>
+          </aside>
+        </section>
+
+        <!-- 2. SELECTED ENGINEERING PROJECTS (TOP 4 ONLY) -->
+        <section id="projects" class="resume-section" aria-labelledby="heading-projects">
+          <div class="resume-section-header">
+            <h2 id="heading-projects" class="resume-section-title">Selected Engineering Projects</h2>
+            <span class="resume-section-code">02 // PROJECTS</span>
+          </div>
+
+          <div class="resume-projects-list">
+            <!-- Project 1 -->
+            <article class="resume-project-item">
+              <div class="resume-project-head">
+                <h3 class="resume-project-title">Enterprise-Ready RAG Agent</h3>
+                <div class="resume-inline-links">
+                  <a href="https://github.com/sakethlingerker/Enterprise-Ready-RAG-Agent" target="_blank"
+                    rel="noopener noreferrer" class="resume-text-link">GitHub &#8599;</a>
+                  <a href="https://enterprise-ready-rag-agent.streamlit.app/" target="_blank"
+                    rel="noopener noreferrer" class="resume-text-link">Live App &#8599;</a>
+                </div>
+              </div>
+              <p class="resume-project-stack">Python &middot; LangChain &middot; FAISS &middot; ChromaDB &middot; PyMuPDF &middot; Groq Llama 3.3 70B &middot; Google Gemini &middot; Streamlit</p>
+              <div class="resume-project-details">
+                <p class="resume-project-row">
+                  <span class="resume-project-label">Problem:</span>
+                  Multi-page PDFs and arXiv papers are difficult to query by keyword alone, and ungrounded LLMs fabricate claims without source traceability.
+                </p>
+                <p class="resume-project-row">
+                  <span class="resume-project-label">Implementation:</span>
+                  Built a PyMuPDF ingestion pipeline with table-to-Markdown restoration, recursive semantic chunking, dual FAISS and ChromaDB vector indexing, an intent router, and a swappable Groq Llama 3.3 70B / Google Gemini client.
+                </p>
+                <p class="resume-project-row">
+                  <span class="resume-project-label">Outcome:</span>
+                  Delivers grounded answers with expandable page-level source citations and multi-turn conversation memory.
+                </p>
+              </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="resume-project-item">
+              <div class="resume-project-head">
+                <h3 class="resume-project-title">Vehicle Insurance MLOps Pipeline</h3>
+                <div class="resume-inline-links">
+                  <a href="https://github.com/sakethlingerker/MLOPS-Project" target="_blank"
+                    rel="noopener noreferrer" class="resume-text-link">GitHub &#8599;</a>
+                </div>
+              </div>
+              <p class="resume-project-stack">Python &middot; Scikit-Learn &middot; MongoDB Atlas &middot; Docker &middot; AWS S3 / ECR / EC2 &middot; GitHub Actions</p>
+              <div class="resume-project-details">
+                <p class="resume-project-row">
+                  <span class="resume-project-label">Problem:</span>
+                  Manual ML training and server deployments are fragile under schema drift, environment mismatches, and unverified model promotion.
+                </p>
+                <p class="resume-project-row">
+                  <span class="resume-project-label">Implementation:</span>
+                  Architected a 6-stage sequential Python pipeline: MongoDB Atlas ingestion, YAML schema validation, feature transformation, model training, S3 benchmark comparison, and Dockerized deployment to AWS ECR and an EC2 self-hosted runner via GitHub Actions.
+                </p>
+                <p class="resume-project-row">
+                  <span class="resume-project-label">Outcome:</span>
+                  Automates schema checks, S3 benchmark gating, and containerized EC2 rollouts on push.
+                </p>
+              </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article class="resume-project-item">
+              <div class="resume-project-head">
+                <h3 class="resume-project-title">Smart Feedback Collection &amp; Analysis System</h3>
+                <div class="resume-inline-links">
+                  <a href="https://github.com/sakethlingerker/Smart-Feedback-Collection-and-Analysis-System"
+                    target="_blank" rel="noopener noreferrer" class="resume-text-link">GitHub &#8599;</a>
+                </div>
+              </div>
+              <p class="resume-project-stack">Python &middot; Flask &middot; SQLAlchemy &middot; SQLite &middot; JWT &middot; bcrypt &middot; NLTK VADER &middot; TextBlob &middot; Chart.js</p>
+              <div class="resume-project-details">
+                <p class="resume-project-row">
+                  <span class="resume-project-label">Problem:</span>
+                  Unstructured customer feedback is slow to triage without structured persistence, role-based access, and automated sentiment and topic breakdowns.
+                </p>
+                <p class="resume-project-row">
+                  <span class="resume-project-label">Implementation:</span>
+                  Built a Flask REST API backed by SQLAlchemy/SQLite with JWT + bcrypt RBAC (Guest, User, Admin), a layered NLTK VADER, TextBlob, and rule-based NLP pipeline with 6-emotion detection, and an 8-chart Chart.js dashboard with CSV, PDF, and JSON exports.
+                </p>
+                <p class="resume-project-row">
+                  <span class="resume-project-label">Outcome:</span>
+                  Automates sentiment classification, 6-emotion detection, topic extraction, and 8-chart Chart.js analytics with CSV, PDF, and JSON report exports.
+                </p>
+              </div>
+            </article>
+
+            <!-- Project 4 -->
+            <article class="resume-project-item">
+              <div class="resume-project-head">
+                <h3 class="resume-project-title">ATS Resume Expert Pro</h3>
+                <div class="resume-inline-links">
+                  <a href="https://github.com/sakethlingerker/Resume-Tracking" target="_blank"
+                    rel="noopener noreferrer" class="resume-text-link">GitHub &#8599;</a>
+                  <a href="https://resume-tracking-sakethlingerker.streamlit.app/" target="_blank"
+                    rel="noopener noreferrer" class="resume-text-link">Live App &#8599;</a>
+                </div>
+              </div>
+              <p class="resume-project-stack">Python &middot; Streamlit &middot; PyMuPDF &middot; Google Gemini Flash</p>
+              <div class="resume-project-details">
+                <p class="resume-project-row">
+                  <span class="resume-project-label">Problem:</span>
+                  Applicants are frequently filtered out by ATS screens due to missing role keywords or unclear alignment with job descriptions.
+                </p>
+                <p class="resume-project-row">
+                  <span class="resume-project-label">Implementation:</span>
+                  Built a Streamlit app that extracts text from digital PDF resumes via PyMuPDF, performs bidirectional keyword gap analysis against target job descriptions, and prompts Google Gemini Flash for structured compatibility scoring and bullet-level edits.
+                </p>
+                <p class="resume-project-row">
+                  <span class="resume-project-label">Outcome:</span>
+                  Provides real-time ATS match scoring, missing-skill diagnostics, and actionable revision feedback.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 3. TECHNICAL CAPABILITIES -->
+        <section id="skills" class="resume-section" aria-labelledby="heading-skills">
+          <div class="resume-section-header">
+            <h2 id="heading-skills" class="resume-section-title">Technical Capabilities</h2>
+            <span class="resume-section-code">03 // SKILLS</span>
+          </div>
+
+          <dl class="resume-skills-dl">
+            <div class="resume-skill-row">
+              <dt class="resume-skill-domain">Languages</dt>
+              <dd class="resume-skill-items">Python, C, SQL, JavaScript, Java (foundational)</dd>
+            </div>
+            <div class="resume-skill-row">
+              <dt class="resume-skill-domain">Backend &amp; Web</dt>
+              <dd class="resume-skill-items">Flask, FastAPI, REST APIs, Streamlit, HTML5, CSS3, Node.js &amp; Express (foundational)</dd>
+            </div>
+            <div class="resume-skill-row">
+              <dt class="resume-skill-domain">Applied AI &amp; NLP</dt>
+              <dd class="resume-skill-items">PyTorch, LangChain, FAISS, ChromaDB, Scikit-learn, Hugging Face, NLTK, TensorFlow (basic), Google Gemini &amp; Groq APIs</dd>
+            </div>
+            <div class="resume-skill-row">
+              <dt class="resume-skill-domain">Data &amp; Storage</dt>
+              <dd class="resume-skill-items">PostgreSQL, MySQL, SQLite, SQLAlchemy, MongoDB, Pandas, NumPy</dd>
+            </div>
+            <div class="resume-skill-row">
+              <dt class="resume-skill-domain">Cloud &amp; DevOps</dt>
+              <dd class="resume-skill-items">Docker, AWS (EC2, ECR, S3, IAM), GitHub Actions (CI/CD), Git, Linux, Postman</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- 4. EDUCATION & LEADERSHIP -->
+        <section id="education" class="resume-section" aria-labelledby="heading-education">
+          <div class="resume-section-header">
+            <h2 id="heading-education" class="resume-section-title">Education &amp; Leadership</h2>
+            <span class="resume-section-code">04 // EDUCATION</span>
+          </div>
+
+          <div class="resume-edu-stack">
+            <article class="resume-edu-item">
+              <div class="resume-entry-head">
+                <h3 class="resume-entry-role">B.Tech &mdash; Computer Science &amp; Engineering</h3>
+                <span class="resume-entry-date">2021 &ndash; 2025</span>
+              </div>
+              <p class="resume-entry-org">
+                <strong>JNTUH University College of Engineering, Manthani</strong> &middot; Telangana, India
+              </p>
+              <p class="resume-edu-meta">CGPA: 7.47 / 10.0 (First Class)</p>
+            </article>
+
+            <div>
+              <h3 class="resume-subblock-title">Positions of Responsibility</h3>
+              <ul class="resume-bullets">
+                <li>
+                  <strong>Coding Club Mentor</strong> &mdash; JNTUH College of Engineering, Manthani (2023 &ndash; 2024):
+                  Mentored 50+ students in programming fundamentals, DSA, and collaborative problem-solving.
+                </li>
+                <li>
+                  <strong>Technical &amp; Main Coordinator</strong> &mdash; College Fest (2024 &ndash; 2025):
+                  Led a 15-member team managing technical infrastructure and event operations for 400+ participants.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. CERTIFICATIONS, ASSESSMENTS & TRAINING -->
+        <section id="certifications" class="resume-section" aria-labelledby="heading-certifications">
+          <div class="resume-section-header">
+            <h2 id="heading-certifications" class="resume-section-title">Certifications &amp; Training</h2>
+            <span class="resume-section-code">05 // CREDENTIALS</span>
+          </div>
+
+          <div class="resume-cert-groups">
+            <div>
+              <h3 class="resume-subblock-title">Verified Assessments &amp; Proficiency</h3>
+              <ul class="resume-cert-list">
+                <li class="resume-cert-item">
+                  <div>
+                    <span class="resume-cert-name">TCS iON National Qualifier Test (NQT) &mdash; Cognitive</span>
+                    <span class="resume-cert-issuer">&middot; TCS iON (91.51%)</span>
+                  </div>
+                  <span class="resume-cert-meta">Feb 2026</span>
+                </li>
+                <li class="resume-cert-item">
+                  <div>
+                    <span class="resume-cert-name">TCS iON NPT &mdash; Graduate Engineer Trainee (GET-IT)</span>
+                    <span class="resume-cert-issuer">&middot; TCS iON (89.00%)</span>
+                  </div>
+                  <span class="resume-cert-meta">Feb 2026</span>
+                </li>
+                <li class="resume-cert-item">
+                  <div>
+                    <span class="resume-cert-name">TCS iON NPT &mdash; English with British Council</span>
+                    <span class="resume-cert-issuer">&middot; CEFR B1 Speaking / B2+ Writing</span>
+                  </div>
+                  <span class="resume-cert-meta">Feb 2026</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="resume-subblock-title">Training Programmes &amp; Virtual Simulations</h3>
+              <ul class="resume-cert-list">
+                <li class="resume-cert-item">
+                  <div>
+                    <span class="resume-cert-name">AI / ML Training Course (6-Month Program)</span>
+                    <span class="resume-cert-issuer">&middot; iHub-Data, IIIT Hyderabad</span>
+                  </div>
+                  <span class="resume-cert-meta">May &ndash; Oct 2024</span>
+                </li>
+                <li class="resume-cert-item">
+                  <div>
+                    <span class="resume-cert-name">TCS iON Job Achiever Training Programme</span>
+                    <span class="resume-cert-issuer">&middot; TCS iON (College-Partnered Curriculum)</span>
+                  </div>
+                  <span class="resume-cert-meta">Jul 2025 &ndash; Feb 2026</span>
+                </li>
+                <li class="resume-cert-item">
+                  <div>
+                    <span class="resume-cert-name">AWS Skill Builder &mdash; Cloud Practitioner Essentials &amp; AIF-C01 Exam Prep</span>
+                    <span class="resume-cert-issuer">&middot; AWS Skill Builder (Course Completion)</span>
+                  </div>
+                  <span class="resume-cert-meta">Apr 2025</span>
+                </li>
+                <li class="resume-cert-item">
+                  <div>
+                    <span class="resume-cert-name">GenAI Powered Data Analytics Virtual Simulation</span>
+                    <span class="resume-cert-issuer">&middot; Tata Group (Forage Simulation)</span>
+                  </div>
+                  <span class="resume-cert-meta">Dec 2025</span>
+                </li>
+                <li class="resume-cert-item">
+                  <div>
+                    <span class="resume-cert-name">Data Analytics Virtual Job Simulation</span>
+                    <span class="resume-cert-issuer">&middot; Deloitte Australia (Forage Simulation)</span>
+                  </div>
+                  <span class="resume-cert-meta">Dec 2025</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ======================================================================
+       GLOBAL EDITORIAL FOOTER
+       ====================================================================== -->
+  <footer class="global-editorial-footer">
+    <div class="footer-container">
+      <div class="footer-top-row">
+        <div class="footer-brand-col">
+          <a href="../" class="brand-monogram" data-footer-brand>
+            <span class="brand-name">Saketh Lingerker</span>
+          </a>
+          <p class="footer-tagline">Systems Engineer &amp; AI Developer</p>
+        </div>
+        <div class="footer-nav-col">
+          <span class="footer-col-title mono">// NAVIGATION</span>
+          <ul class="footer-nav-links">
+            <li><a href="../" data-footer-link="home">Home</a></li>
+            <li><a href="./" data-footer-link="resume" aria-current="page">Resume</a></li>
+            <li><a href="../projects/" data-footer-link="projects">Projects</a></li>
+            <li><a href="../about/" data-footer-link="about">About</a></li>
+            <li><a href="../research/" data-footer-link="research">Research</a></li>
+            <li><a href="#workbench" id="footer-workbench-trigger" data-footer-link="workbench">Workbench</a></li>
+            <li><a href="../contact/" data-footer-link="contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <span class="footer-col-title mono">// CONNECT</span>
+          <ul class="footer-links-list">
+            <li>
+              <a href="https://github.com/sakethlingerker" target="_blank" rel="noopener noreferrer"
+                aria-label="GitHub (opens in a new tab)" data-tooltip="GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/sakethlingerker/" target="_blank" rel="noopener noreferrer"
+                aria-label="LinkedIn (opens in a new tab)" data-tooltip="LinkedIn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:saketh1805@gmail.com" aria-label="Email saketh1805@gmail.com" data-tooltip="Email">
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="../assets/Saketh_Lingerker_8688791352.pdf" data-resume-link target="_blank"
+                rel="noopener noreferrer" aria-label="Resume PDF (opens in a new tab)" data-tooltip="Resume (PDF)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="8" y1="13" x2="16" y2="13" />
+                  <line x1="8" y1="17" x2="13" y2="17" />
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom-bar">
+        <span class="footer-copy mono">&copy; 2026 Saketh Lingerker. Built with engineering rigor.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       ENGINEERING WORKBENCH MODAL (Ctrl+K Diagnostic Suite)
+       ====================================================================== -->
+  <div id="workbench-modal" class="workbench-modal" role="dialog" aria-modal="true"
+    aria-labelledby="workbench-modal-title" aria-hidden="true">
+    <div class="workbench-backdrop" id="workbench-backdrop"></div>
+    <div class="workbench-dialog">
+      <header class="workbench-header">
+        <div class="workbench-brand">
+          <span id="workbench-modal-title" class="workbench-title">Engineering Workbench</span>
+          <span class="workbench-version">v1.0</span>
+        </div>
+        <div class="workbench-header-actions">
+          <button id="workbench-close-btn" class="workbench-close-btn"
+            aria-label="Close Engineering Workbench">&times;</button>
+        </div>
+      </header>
+
+      <div class="workbench-search-area">
+        <div class="workbench-search-wrapper">
+          <i class="fas fa-search workbench-search-icon" aria-hidden="true"></i>
+          <input type="text" id="workbench-search-input" class="workbench-search-input"
+            placeholder="Search projects, tech, concepts, tools, or ask a question..." autocomplete="off"
+            spellcheck="false" />
+        </div>
+        <div class="workbench-try-row" aria-label="Try quick queries">
+          <span class="workbench-try-label">Try:</span>
+          <button class="workbench-try-chip" data-query="rag">rag</button>
+          <button class="workbench-try-chip" data-query="aws">aws</button>
+          <button class="workbench-try-chip" data-query="docker">docker</button>
+          <button class="workbench-try-chip" data-query="system design">system design</button>
+          <button class="workbench-try-chip" data-query="machine learning">machine learning</button>
+          <button class="workbench-try-chip" data-query="data pipeline">data pipeline</button>
+          <button class="workbench-try-chip" data-query="react">react</button>
+          <button class="workbench-try-chip" data-query="resume">resume</button>
+        </div>
+      </div>
+
+      <nav class="workbench-modes-grid" aria-label="Workbench modes">
+        <button class="workbench-mode-card active" data-mode="projects" id="mode-btn-projects">
+          <div class="workbench-mode-top">
+            <i class="fas fa-layer-group workbench-mode-icon" aria-hidden="true"></i>
+            <span class="workbench-mode-index">01</span>
+          </div>
+          <h3 class="workbench-mode-name">Explore Projects</h3>
+          <p class="workbench-mode-desc">Filter by domain, stack &amp; impact</p>
+        </button>
+
+        <button class="workbench-mode-card" data-mode="architecture" id="mode-btn-architecture">
+          <div class="workbench-mode-top">
+            <i class="fas fa-project-diagram workbench-mode-icon" aria-hidden="true"></i>
+            <span class="workbench-mode-index">02</span>
+          </div>
+          <h3 class="workbench-mode-name">Inspect Architecture</h3>
+          <p class="workbench-mode-desc">Trace pipelines &amp; engineering decisions</p>
+        </button>
+
+        <button class="workbench-mode-card" data-mode="compare" id="mode-btn-compare">
+          <div class="workbench-mode-top">
+            <i class="fas fa-columns workbench-mode-icon" aria-hidden="true"></i>
+            <span class="workbench-mode-index">03</span>
+          </div>
+          <h3 class="workbench-mode-name">Compare Projects</h3>
+          <p class="workbench-mode-desc">Side-by-side tech, features &amp; use cases</p>
+        </button>
+
+        <button class="workbench-mode-card" data-mode="ask" id="mode-btn-ask">
+          <div class="workbench-mode-top">
+            <i class="fas fa-comment-dots workbench-mode-icon" aria-hidden="true"></i>
+            <span class="workbench-mode-index">04</span>
+          </div>
+          <h3 class="workbench-mode-name">Ask About My Work</h3>
+          <p class="workbench-mode-desc">Get answers from my portfolio data</p>
+        </button>
+      </nav>
+
+      <div class="workbench-content-area">
+        <main class="workbench-main-view">
+          <div id="workbench-pane-projects" class="workbench-view-pane active">
+            <div class="workbench-section-header">
+              <span class="workbench-section-title">// PROJECTS MATCHING <span
+                  id="workbench-query-display">"all"</span></span>
+              <span class="workbench-section-meta" id="workbench-results-count">10 results</span>
+            </div>
+            <div id="workbench-results-list" class="workbench-results-list" role="list"></div>
+          </div>
+
+          <div id="workbench-pane-architecture" class="workbench-view-pane">
+            <div class="workbench-arch-container">
+              <div class="workbench-arch-header">
+                <span class="workbench-section-title">// SYSTEM ARCHITECTURE INSPECTOR</span>
+                <select id="workbench-arch-project-select" class="workbench-project-select">
+                  <option value="enterprise_rag">Enterprise-Ready RAG Agent</option>
+                  <option value="mlops">Vehicle Insurance MLOps Pipeline</option>
+                </select>
+              </div>
+              <div id="workbench-arch-flow" class="workbench-arch-flow"></div>
+              <div id="workbench-arch-detail" class="workbench-arch-detail-card"></div>
+            </div>
+          </div>
+
+          <div id="workbench-pane-compare" class="workbench-view-pane">
+            <div class="workbench-compare-container">
+              <div class="workbench-section-header">
+                <span class="workbench-section-title">// SIDE-BY-SIDE SPECIFICATION COMPARISON</span>
+              </div>
+              <div class="workbench-compare-selectors">
+                <div>
+                  <label for="compare-select-a" class="workbench-detail-label">Project A</label>
+                  <select id="compare-select-a" class="workbench-project-select" style="width: 100%;"></select>
+                </div>
+                <div>
+                  <label for="compare-select-b" class="workbench-detail-label">Project B</label>
+                  <select id="compare-select-b" class="workbench-project-select" style="width: 100%;"></select>
+                </div>
+              </div>
+              <div id="workbench-compare-matrix" class="workbench-compare-grid"></div>
+            </div>
+          </div>
+
+          <div id="workbench-pane-ask" class="workbench-view-pane">
+            <div class="workbench-ask-container">
+              <div class="workbench-section-header">
+                <span class="workbench-section-title">// NEXUS // PORTFOLIO INTELLIGENCE</span>
+                <span class="workbench-section-meta" id="workbench-ask-status" data-state="connecting">Connecting</span>
+              </div>
+              <div id="workbench-chat-messages" class="workbench-chat-messages" role="log" aria-live="polite"></div>
+              <div class="workbench-suggested-area" style="margin-top: 6px; padding-top: 8px;">
+                <div class="workbench-try-row" style="margin-top: 0;">
+                  <span class="workbench-try-label">SUGGESTED</span>
+                  <button class="workbench-try-chip" data-ask="Summarize your experience and TCS status">TCS
+                    Status</button>
+                  <button class="workbench-try-chip" data-ask="Tell me about your IIIT Hyderabad research">IIIT
+                    Research</button>
+                  <button class="workbench-try-chip" data-ask="What is your highest impact ML project?">Best ML
+                    Project</button>
+                  <button class="workbench-try-chip"
+                    data-ask="Which certifications do you hold?">Certifications</button>
+                </div>
+              </div>
+              <div class="workbench-chat-input-bar"
+                style="display: flex; gap: 8px; margin-top: 10px; align-items: center;">
+                <textarea id="workbench-ask-input" class="workbench-search-input workbench-chat-textarea"
+                  style="padding: 9px 14px; font-size: 13px; min-height: 38px; max-height: 112px; resize: vertical;"
+                  placeholder="Ask NEXUS about a project, technology, or engineering decision..."
+                  aria-label="Ask NEXUS about my work" autocomplete="off" spellcheck="false" maxlength="500" rows="1"></textarea>
+                <button type="button" id="workbench-ask-submit-btn" class="workbench-tag accent-tag"
+                  aria-label="Send message"
+                  style="height: 38px; padding: 0 16px; border: none; cursor: pointer; display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 12px;">
+                  <span>Send</span> <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <aside class="workbench-sidebar-area">
+          <div>
+            <div class="workbench-section-header">
+              <span class="workbench-section-title" style="color: #F45135;">// QUICK ACTIONS</span>
+            </div>
+            <div class="workbench-quick-list">
+              <a href="../assets/Saketh_Lingerker_8688791352.pdf" target="_blank" rel="noopener"
+                class="workbench-quick-item" id="quick-action-resume">
+                <span class="workbench-quick-label"><i class="fas fa-file-alt" aria-hidden="true"></i> View Resume </span>
+                <span class="workbench-quick-key">R</span>
+              </a>
+              <a href="https://github.com/sakethlingerker" target="_blank" rel="noopener" class="workbench-quick-item"
+                id="quick-action-github">
+                <span class="workbench-quick-label"><i class="fab fa-github" aria-hidden="true"></i> Open GitHub</span>
+                <span class="workbench-quick-key">G</span>
+              </a>
+              <a href="https://www.linkedin.com/in/sakethlingerker/" target="_blank" rel="noopener"
+                class="workbench-quick-item" id="quick-action-linkedin">
+                <span class="workbench-quick-label"><i class="fab fa-linkedin-in" aria-hidden="true"></i> Open LinkedIn</span>
+                <span class="workbench-quick-key">L</span>
+              </a>
+              <a href="mailto:saketh1805@gmail.com" class="workbench-quick-item" id="quick-action-email">
+                <span class="workbench-quick-label"><i class="fas fa-envelope" aria-hidden="true"></i> Send an Email</span>
+                <span class="workbench-quick-key">E</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="workbench-footer">
+        <div class="workbench-footer-keys">
+          <span><kbd style="color: #F45135;">&uarr;&darr;</kbd> Navigate</span>
+          <span><kbd style="color: #F45135;">&crarr;</kbd> Select</span>
+          <span><kbd style="color: #F45135;">esc</kbd> Close</span>
+        </div>
+        <div class="workbench-footer-tagline">
+          <span class="workbench-status-dot" aria-hidden="true">&bull;</span> SEARCH &middot; EXPLORE &middot; INSPECT &middot; COMPARE
+          &middot; ASK
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Floating Back to Top Button -->
+  <button id="floating-back-to-top" class="floating-back-to-top" aria-label="Back to top" title="Back to top">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- JavaScript Entry Point for Resume Page -->
+  <script type="module" src="../src/scripts/pages/resume.js"></script>
+</body>
+
+</html>
