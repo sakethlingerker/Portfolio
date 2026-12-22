@@ -1,5 +1,5 @@
 import { gsap } from 'gsap';
-import fallbackPortraitUrl from '../../assets/Display-picture.jpg';
+import fallbackPortraitUrl from '../../assets/Saketh-portrait.webp';
 import {
   PORTRAIT_PARTICLES,
   observePortraitVisibility,

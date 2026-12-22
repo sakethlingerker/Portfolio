@@ -174,7 +174,7 @@ function renderProofLinks(proofs, normalizedBase) {
         ${proofs
           .map(
             (p) => `
-          <a href="${normalizedBase}projects/?id=${encodeURIComponent(p.id)}" class="atlas-proof-link">
+          <a href="${normalizedBase}projects/?project=${encodeURIComponent(p.id)}" class="atlas-proof-link">
             <span class="atlas-proof-main">
               <span class="atlas-proof-title">${p.title}</span>
               <span class="atlas-proof-role mono">${p.role}</span>

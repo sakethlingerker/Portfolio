@@ -806,15 +806,15 @@ body.ai-drawer-open .floating-back-to-top {
    -------------------------------------------------------------------------- */
 @media (max-width: 768px) {
   .floating-back-to-top {
-    bottom: 68px;
-    right: 16px;
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    right: calc(16px + env(safe-area-inset-right, 0px));
     width: 44px;
     height: 44px;
   }
 
   .ai-assistant-toggle {
-    bottom: 16px;
-    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    right: calc(16px + env(safe-area-inset-right, 0px));
     width: 44px;
     height: 44px;
     padding: 0;
@@ -830,11 +830,63 @@ body.ai-drawer-open .floating-back-to-top {
   .ai-assistant-drawer {
     left: 12px;
     right: 12px;
-    bottom: 68px;
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     width: auto;
     max-width: none;
     height: min(520px, calc(100dvh - 86px));
     max-height: calc(100dvh - 86px);
+  }
+
+  /* Safe-area spacing so floating NEXUS & Back-to-Top never cover links, tags, email CTAs, or footer */
+  main:not(:has(.resume-page)) + .global-editorial-footer {
+    padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px));
+  }
+
+  main:not(:has(.resume-page)) + .global-editorial-footer .footer-top-row,
+  main:not(:has(.resume-page)) + .global-editorial-footer .footer-bottom-bar {
+    padding-right: calc(68px + env(safe-area-inset-right, 0px));
+  }
+
+  main:not(:has(.resume-page)) + .global-editorial-footer .footer-copy {
+    white-space: normal;
+    overflow-wrap: break-word;
+    line-height: 1.5;
+    max-width: 100%;
+  }
+
+  .proof-section .credential-row,
+  #about-credentials-list .credential-row {
+    padding-right: calc(58px + env(safe-area-inset-right, 0px));
+  }
+
+  .proof-section .credential-action {
+    right: calc(18px + env(safe-area-inset-right, 0px));
+  }
+
+  .projects .finder-tech-badges,
+  .research-container .chip-group,
+  .research-container .role-footer,
+  .primary-email-actions,
+  .direct-links-row {
+    padding-right: calc(56px + env(safe-area-inset-right, 0px));
+  }
+
+  .home-closing-section {
+    padding-left: max(5%, calc(18px + env(safe-area-inset-left, 0px))) !important;
+    padding-right: max(5%, calc(68px + env(safe-area-inset-right, 0px))) !important;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .projects-closing-strip-inner,
+  .about-closing-section {
+    padding-right: calc(64px + env(safe-area-inset-right, 0px));
+  }
+
+  .projects,
+  .about-page-container,
+  .research-container,
+  .contact-page-container {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -842,7 +894,7 @@ body.ai-drawer-open .floating-back-to-top {
   .ai-assistant-drawer {
     left: 8px;
     right: 8px;
-    bottom: 68px;
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     height: min(500px, calc(100dvh - 84px));
     max-height: calc(100dvh - 84px);
   }

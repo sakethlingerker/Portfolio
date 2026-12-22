@@ -43,12 +43,13 @@
 
 .studio-header h2 {
   font-family: var(--font-display, 'Syne', sans-serif);
-  font-size: clamp(30px, 3.6vw, 44px);
+  font-size: clamp(26px, 3.6vw, 44px);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;
   color: #FFFFFF;
   margin: 6px 0 12px 0;
+  overflow-wrap: break-word;
 }
 
 .studio-header p {
@@ -90,14 +91,15 @@ body.light-mode .finder-window {
 
 /* 2. Top Chrome Bar & Window Controls */
 .finder-header {
-  height: 46px;
+  min-height: 46px;
+  height: auto;
   background: #0e1411;
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 0 16px;
+  padding: 6px 16px;
   user-select: none;
   flex-shrink: 0;
 }
@@ -237,9 +239,14 @@ body.light-mode .finder-title {
 #finder-breadcrumb {
   font-weight: 600;
   color: var(--ink);
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  white-space: normal;
   overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: break-word;
+  line-height: 1.28;
   min-width: 0;
 }
 
@@ -782,7 +789,7 @@ body.light-mode .finder-nav-item.active .finder-item-index {
 
 .finder-item-title-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 6px;
   min-width: 0;
@@ -793,10 +800,14 @@ body.light-mode .finder-nav-item.active .finder-item-index {
   font-size: 0.84rem;
   font-weight: 700;
   color: var(--ink);
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  white-space: normal;
   overflow: hidden;
-  text-overflow: ellipsis;
-  line-height: 1.25;
+  overflow-wrap: break-word;
+  line-height: 1.3;
   flex: 0 1 auto;
   min-width: 0;
 }
@@ -814,6 +825,7 @@ body.light-mode .finder-nav-item.active .finder-item-index {
   border: 1px solid rgba(16, 185, 129, 0.35);
   text-transform: uppercase;
   flex-shrink: 0;
+  margin-top: 2px;
 }
 
 body.light-mode .finder-live-tag {
@@ -965,9 +977,9 @@ body.light-mode .finder-workspace-header {
 
 .finder-project-title {
   font-family: var(--font-display, 'Syne', sans-serif);
-  font-size: clamp(24px, 2.4vw, 32px);
+  font-size: clamp(20px, 2.4vw, 32px);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.22;
   margin-bottom: 10px;
   color: #FFFFFF;
   letter-spacing: -0.02em;
@@ -2274,8 +2286,9 @@ body.finder-lightbox-open {
 
   /* Optimized Mobile Header Bar: generous space beside dots */
   .finder-header {
-    height: 44px;
-    padding: 0 10px;
+    min-height: 44px;
+    height: auto;
+    padding: 6px 10px;
     gap: 8px;
   }
 
@@ -2316,9 +2329,8 @@ body.finder-lightbox-open {
     min-width: 0;
     font-size: 0.71rem;
     gap: 5px;
-    white-space: nowrap;
+    white-space: normal;
     overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .finder-title i {
@@ -2327,12 +2339,15 @@ body.finder-lightbox-open {
   }
 
   #finder-breadcrumb {
-    white-space: nowrap;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
     overflow: hidden;
-    text-overflow: ellipsis;
-    display: inline-block;
+    overflow-wrap: break-word;
+    line-height: 1.25;
     max-width: 100%;
-    vertical-align: middle;
   }
 
   /* Hide redundant 'Projects / ' prefix on mobile to give maximum room beside dots for project name */
@@ -2341,9 +2356,8 @@ body.finder-lightbox-open {
   }
 
   .finder-bc-name {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
+    overflow-wrap: break-word;
   }
 
   /* Keep Action Buttons Side by Side on Mobile */
@@ -2450,12 +2464,12 @@ body.finder-lightbox-open {
   }
 
   .finder-details-grid-wrapper.expanded {
-    max-height: 12000px;
+    max-height: none;
     opacity: 1;
     overflow: visible;
     pointer-events: auto;
     margin-top: 14px;
-    transition: max-height 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+    transition: opacity 0.35s ease;
   }
 }
 
@@ -2469,7 +2483,7 @@ body.finder-lightbox-open {
   }
 
   .studio-header h2 {
-    font-size: clamp(1.625rem, 6.2vw, 2.25rem);
+    font-size: clamp(1.5rem, 6vw, 2.25rem);
     line-height: 1.18;
   }
 
@@ -2488,7 +2502,7 @@ body.finder-lightbox-open {
   }
 
   .finder-project-title {
-    font-size: clamp(1.28rem, 5.2vw, 1.75rem);
+    font-size: clamp(1.2rem, 5vw, 1.75rem);
     line-height: 1.24;
     margin-bottom: 10px;
   }

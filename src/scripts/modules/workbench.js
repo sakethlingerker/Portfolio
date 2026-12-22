@@ -1002,7 +1002,7 @@ function navigateToProject(projectId) {
       openProjectInStudio(projectId);
     } else {
       const normalizedBase = getNormalizedBaseUrl();
-      window.location.href = `${normalizedBase}projects/?id=${encodeURIComponent(projectId)}`;
+      window.location.href = `${normalizedBase}projects/?project=${encodeURIComponent(projectId)}`;
     }
   }, 100);
 }

@@ -90,7 +90,7 @@
 /* Editorial Title / Concrete Focus Heading */
 .contact-title {
   font-family: var(--font-display, 'Syne', sans-serif);
-  font-size: clamp(3.6rem, 6.2vw, 5.8rem);
+  font-size: clamp(2.1rem, 6.2vw, 5.8rem);
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -0.035em;
@@ -98,7 +98,7 @@
 }
 
 .contact-title.contact-focus-heading {
-  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-size: clamp(1.65rem, 3.2vw, 3rem);
   line-height: 1.08;
   letter-spacing: -0.03em;
   margin-bottom: 16px;
@@ -1151,7 +1151,7 @@ body.light-mode .contact-privacy-note svg {
 
 .contact-editorial-title {
   font-family: var(--font-display, 'Syne', sans-serif);
-  font-size: clamp(2.25rem, 4.8vw, 4.1rem);
+  font-size: clamp(2rem, 4.8vw, 4.1rem);
   font-weight: 700;
   line-height: 1.06;
   letter-spacing: -0.03em;

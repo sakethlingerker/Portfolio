@@ -9,13 +9,13 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "assets/ls-logo.jpg",
-      "type": "image/jpeg",
+      "src": "assets/saketh-icon-192.png",
+      "type": "image/png",
       "sizes": "192x192"
     },
     {
-      "src": "assets/ls-logo.jpg",
-      "type": "image/jpeg",
+      "src": "assets/saketh-icon-512.png",
+      "type": "image/png",
       "sizes": "512x512"
     }
   ]

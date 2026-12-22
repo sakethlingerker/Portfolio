@@ -1,4 +1,4 @@
-const CACHE_NAME = "saketh-portfolio-v5";
+const CACHE_NAME = "saketh-portfolio-v6";
 
 const PRECACHE_ASSETS = [
   "./",
@@ -14,7 +14,10 @@ const PRECACHE_ASSETS = [
   "./resume/",
   "./resume/index.html",
   "./manifest.json",
-  "./assets/ls-logo.jpg",
+  "./assets/saketh-favicon.png?v=2",
+  "./assets/saketh-apple-touch-icon.png?v=2",
+  "./assets/saketh-icon-192.png",
+  "./assets/saketh-icon-512.png",
   "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
   "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css",
   "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap",

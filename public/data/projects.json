@@ -2,7 +2,7 @@
   "enterprise_rag": {
     "id": "enterprise_rag",
     "title": "Enterprise-Ready RAG Agent",
-    "subtitle": "Turns dense multi-page PDFs and arXiv papers into verifiable, page-cited answers in under 5 seconds.",
+    "subtitle": "Turns dense multi-page PDFs and arXiv papers into citation-grounded answers with page-level source traceability (reported <5 sec via Groq).",
     "category": "ai-ml",
     "isFeatured": true,
     "tags": [
@@ -67,7 +67,7 @@
         "inputs": "Semantic text chunks and source metadata dictionaries",
         "outputs": "Dense vector index (FAISS index file & ChromaDB collection)",
         "responsibility": "Generate vector embeddings and index high-dimensional vectors for ultra-low latency similarity queries.",
-        "engineeringDecision": "Engineered a dual vector store strategy: in-memory FAISS index for high-speed sub-millisecond retrieval alongside ChromaDB for persistent document collections."
+        "engineeringDecision": "Engineered a dual vector store strategy: in-memory FAISS index for low-latency vector retrieval alongside ChromaDB for persistent document collections."
       },
       {
         "stageNumber": 4,
@@ -93,8 +93,8 @@
         ],
         "inputs": "Injected context prompt + user question + conversation memory",
         "outputs": "Raw generated response strictly grounded in context chunks",
-        "responsibility": "Synthesize natural language answers grounded strictly in retrieved chunks, eliminating hallucinated claims.",
-        "engineeringDecision": "Designed a hot-swappable client abstraction supporting Llama 3.3 (70B) via Groq API for sub-5s latency, with fallback to Google Gemini."
+        "responsibility": "Synthesize natural language answers grounded strictly in retrieved chunks to reduce hallucinated claims via page-level citation grounding.",
+        "engineeringDecision": "Designed a hot-swappable client abstraction supporting Llama 3.3 (70B) via Groq API (reported <5 sec query latency), with fallback to Google Gemini."
       },
       {
         "stageNumber": 6,
@@ -107,7 +107,7 @@
         "inputs": "Generated response and retrieved chunk source metadata",
         "outputs": "Formatted answer with expandable page-level citations and verified sources",
         "responsibility": "Validate synthesized facts against source chunks and render page-referenced citations in the Streamlit UI.",
-        "engineeringDecision": "Enforced citation verification where every answer is paired with page and section references, reducing hallucinated responses by ~80%."
+        "engineeringDecision": "Enforced citation verification where every answer is paired with page and section references (reported ~80% reduction in hallucinated responses)."
       }
     ],
     "engineeringDecisions": [
@@ -161,15 +161,15 @@
     "quantifiableImpact": [
       {
         "value": "~80%",
-        "label": "Reduction in hallucinated responses"
+        "label": "Reported hallucination reduction"
       },
       {
         "value": "<5 sec",
-        "label": "Avg. query-to-answer latency"
+        "label": "Avg. query latency via Groq"
       },
       {
-        "value": "4+",
-        "label": "Reusable enterprise use cases"
+        "value": "Page-Level",
+        "label": "Source citation traceability"
       }
     ],
     "lessonsLearned": "Chunk overlap strategy and metadata-aware retrieval matter far more for RAG accuracy than prompt engineering alone.",
@@ -182,7 +182,7 @@
   "mlops": {
     "id": "mlops",
     "title": "Vehicle Insurance MLOps Pipeline",
-    "subtitle": "Automates model training, S3 benchmark gating, and zero-downtime AWS EC2 rollouts—cutting deployment time by 85%.",
+    "subtitle": "Automates a 6-stage ML pipeline from MongoDB Atlas ingestion and S3 benchmark gating to Dockerized AWS EC2 rollouts (estimated 85% deployment time reduction).",
     "category": "mlops",
     "isFeatured": true,
     "tags": [
@@ -285,8 +285,8 @@
         ],
         "inputs": "Git commit push to main branch",
         "outputs": "Live prediction microservice on AWS EC2 (port 5080)",
-        "responsibility": "Automated build, test, ECR push, and zero-downtime deployment to EC2 self-hosted runner.",
-        "engineeringDecision": "Set up GitHub Actions workflow authenticated via AWS IAM keys deploying to EC2 self-hosted runner, reducing deployment time by 85%."
+        "responsibility": "Automated build, validation, ECR push, and containerized deployment to an EC2 self-hosted runner.",
+        "engineeringDecision": "Set up GitHub Actions workflow authenticated via AWS IAM keys deploying containerized builds to an EC2 self-hosted runner (estimated 85% deployment time reduction)."
       }
     ],
     "engineeringDecisions": [
@@ -332,18 +332,18 @@
     "quantifiableImpact": [
       {
         "value": "85%",
-        "label": "Reduction in deployment time"
+        "label": "Estimated deployment time reduction"
       },
       {
         "value": "6-Stage",
-        "label": "Fully automated ML pipeline"
+        "label": "Automated ML pipeline"
       },
       {
-        "value": "Zero",
-        "label": "Downtime model updates"
+        "value": "S3 Gated",
+        "label": "Automated benchmark promotion"
       }
     ],
-    "lessonsLearned": "Learned the critical importance of decoupling pipeline stages into modular components for zero-downtime container updates.",
+    "lessonsLearned": "Learned the critical importance of decoupling pipeline stages into modular components for reproducible container updates.",
     "relatedProjectIds": [
       "flight_fare",
       "enterprise_rag",
@@ -378,7 +378,7 @@
       "8-Chart Chart.js & WordCloud Auto-Refresh Dashboard"
     ],
     "engineeringDecisions": [
-      "Backend & Persistence: Python/Flask REST architecture backed by SQLAlchemy and SQLite for structured feedback storage and 450 ms average API responses.",
+      "Backend & Persistence: Python/Flask REST architecture backed by SQLAlchemy and SQLite for structured feedback storage (~450 ms avg API response time).",
       "Multi-Engine NLP Pipeline: Combined NLTK VADER, TextBlob, and Custom Rules keyword fallback with 6-emotion detection (Joy, Trust, Fear, Surprise, Sadness, Anger) and topic extraction.",
       "Security & RBAC: Implemented stateless JWT tokens with bcrypt password hashing enforcing Guest, User, and Admin roles.",
       "Visualization & Exports: Built a 30-second auto-refresh Chart.js dashboard (8 chart types) and WordCloud visuals with CSV, PDF, and JSON report exports."
@@ -444,22 +444,22 @@
         "badge": "https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black"
       }
     ],
-    "challenges": "Maintaining consistent sentiment accuracy across informal feedback while keeping SQLite queries and dashboard refreshes responsive for 75+ concurrent users.",
+    "challenges": "Maintaining consistent sentiment classification across informal feedback while keeping SQLite queries and dashboard refreshes responsive.",
     "quantifiableImpact": [
       {
         "value": "92.3%",
         "label": "Reported sentiment accuracy"
       },
       {
-        "value": "450 ms",
-        "label": "Average API response time"
+        "value": "~450 ms",
+        "label": "Avg. API response time"
       },
       {
         "value": "8 Charts",
-        "label": "30s auto-refresh & CSV/PDF/JSON exports"
+        "label": "6 emotions, 30s refresh & exports"
       }
     ],
-    "lessonsLearned": "Combining lexicon-based scoring (NLTK VADER) with TextBlob and deterministic keyword fallback balances accuracy and low-latency 1.8s analysis.",
+    "lessonsLearned": "Combining lexicon-based scoring (NLTK VADER) with TextBlob and deterministic keyword fallback balances interpretability and reliable classification.",
     "relatedProjectIds": [
       "cloudcast",
       "ats_resume",
@@ -520,8 +520,8 @@
         ],
         "inputs": "Raw feedback text strings",
         "outputs": "Sentiment polarity (positive/negative/neutral), 6 emotion scores, and extracted topics",
-        "responsibility": "Runs NLTK VADER, TextBlob, and Custom Rules keyword fallback alongside Joy/Trust/Fear/Surprise/Sadness/Anger emotion detection and topic extraction in ~1.8s.",
-        "engineeringDecision": "Layered NLTK VADER and TextBlob with a Custom Rules keyword fallback to reach 92.3% reported sentiment accuracy."
+        "responsibility": "Runs NLTK VADER, TextBlob, and Custom Rules keyword fallback alongside Joy/Trust/Fear/Surprise/Sadness/Anger emotion detection and topic extraction.",
+        "engineeringDecision": "Layered NLTK VADER and TextBlob with a Custom Rules keyword fallback (92.3% reported sentiment accuracy)."
       },
       {
         "stageNumber": 5,
@@ -535,7 +535,7 @@
         "inputs": "Classified sentiment, emotion, and topic records",
         "outputs": "Aggregated chart datasets, WordCloud visuals, and exportable tables",
         "responsibility": "Aggregates sentiment distributions, emotion trends, and keyword frequencies across time windows.",
-        "engineeringDecision": "Generated server-side WordCloud visuals and pre-aggregated metrics to keep dashboard loads near 2.5s."
+        "engineeringDecision": "Generated server-side WordCloud visuals and pre-aggregated metrics to keep dashboard rendering responsive."
       },
       {
         "stageNumber": 6,
@@ -556,7 +556,7 @@
   "ats_resume": {
     "id": "ats_resume",
     "title": "ATS Resume Expert Pro",
-    "subtitle": "Scores PDF resumes against target job descriptions and surfaces missing skills—boosting shortlisting rates by 40%.",
+    "subtitle": "Scores digital PDF resumes against target job descriptions and surfaces missing skills and bullet-level edits (estimated 40% shortlisting improvement).",
     "category": "ai-ml",
     "isFeatured": true,
     "tags": [
@@ -616,11 +616,11 @@
     "quantifiableImpact": [
       {
         "value": "40%",
-        "label": "Improvement in interview shortlisting rate"
+        "label": "Estimated shortlisting improvement"
       },
       {
         "value": "500+",
-        "label": "Resumes optimized"
+        "label": "Resumes analyzed (reported)"
       }
     ],
     "lessonsLearned": "Understood the nuances of prompt engineering for strict structured JSON output evaluation.",
@@ -693,7 +693,7 @@
         "inputs": "Conditioned evaluation prompt",
         "outputs": "Comprehensive ATS compatibility score (0-100%) and section-by-section breakdown",
         "responsibility": "Generates high-level qualitative and quantitative evaluation of resume strength.",
-        "engineeringDecision": "Selected Google Gemini Flash for rapid sub-3 second latency and cost-effective structured JSON evaluation generation."
+        "engineeringDecision": "Selected Google Gemini Flash for low-latency structured JSON evaluation generation."
       },
       {
         "stageNumber": 6,
@@ -705,7 +705,7 @@
         ],
         "inputs": "ATS score, gap analysis, and Gemini recommendation vectors",
         "outputs": "Visual match gauge, missing keywords badges, and copy-paste bullet suggestions",
-        "responsibility": "Presents actionable resume optimization insights, improving interview callbacks by 40%.",
+        "responsibility": "Presents actionable resume optimization insights, missing-skill diagnostics, and copy-ready bullet suggestions (estimated 40% shortlisting improvement).",
         "engineeringDecision": "Styled Streamlit with custom CSS cards to highlight high-priority recommendations before minor cosmetic fixes."
       }
     ]
@@ -713,7 +713,7 @@
   "crop_yield": {
     "id": "crop_yield",
     "title": "Crop Yield Prediction Model",
-    "subtitle": "Classifies 22 crop classes at 97% accuracy from 7 soil nutrient and climate inputs via a Flask /predict API.",
+    "subtitle": "Classifies 22 crop classes (97% reported model accuracy) from 7 soil nutrient and climate inputs via a TensorFlow/Keras Flask /predict API.",
     "category": "ai-ml",
     "isFeatured": false,
     "tags": [
@@ -727,7 +727,7 @@
     "links": {
       "github": "https://github.com/sakethlingerker/Minor-Project"
     },
-    "overview": "A TensorFlow/Keras neural network model (titled Crop Yield Prediction Model in the portfolio) that classifies 22 crop classes with 97% accuracy from 7 normalized soil and climate inputs (N, P, K, temperature, humidity, soil pH, rainfall), served through a Flask /predict REST endpoint.",
+    "overview": "A TensorFlow/Keras neural network model (titled Crop Yield Prediction Model in the portfolio) that classifies 22 crop classes (97% reported model accuracy) from 7 normalized soil and climate inputs (N, P, K, temperature, humidity, soil pH, rainfall), served through a Flask /predict REST endpoint.",
     "problem": "Selecting suitable crops under varying soil nutrient profiles and regional weather conditions requires multi-variable classification rather than manual guesswork.",
     "solution": "Engineered a TensorFlow/Keras neural network normalized with Scikit-Learn MinMaxScaler and exposed via a Flask /predict REST endpoint to classify 22 crop classes from 7 soil and climate inputs.",
     "architecture": [
@@ -745,7 +745,7 @@
     "keyFeatures": [
       "22-class TensorFlow/Keras crop classification model",
       "7 soil & climate inputs (N, P, K, temp, humidity, pH, rainfall)",
-      "97% reported classification accuracy",
+      "97% reported model accuracy",
       "Scikit-Learn MinMaxScaler feature normalization",
       "Flask /predict REST endpoint & web UI"
     ],
@@ -779,7 +779,7 @@
     "quantifiableImpact": [
       {
         "value": "97%",
-        "label": "Classification accuracy"
+        "label": "Reported model accuracy"
       },
       {
         "value": "22",
@@ -845,9 +845,9 @@
           "Keras"
         ],
         "inputs": "Normalized 7-feature training vectors",
-        "outputs": "Trained TensorFlow/Keras multi-class classifier (97% accuracy)",
+        "outputs": "Trained TensorFlow/Keras 22-class classifier (97% reported model accuracy)",
         "responsibility": "Learns non-linear boundaries between soil nutrients, climate variables, and 22 crop classes.",
-        "engineeringDecision": "Trained a multi-layer TensorFlow/Keras classifier rather than yield tonnage regression to recommend optimal crops at 97% accuracy."
+        "engineeringDecision": "Trained a multi-layer TensorFlow/Keras classifier rather than yield tonnage regression to recommend optimal crops across 22 classes."
       },
       {
         "stageNumber": 5,
@@ -896,7 +896,7 @@
       "github": "https://github.com/sakethlingerker/ClearView-Interactive-Air-Quality-Insights",
       "demo": "https://air-quality-insight.streamlit.app/"
     },
-    "overview": "An environmental intelligence platform combining Python ETL and Geopandas normalization with Power BI dashboards and a live Streamlit + Plotly explorer tracking 10+ pollutants (PM2.5, PM10, NO2, SO2, CO, O3) across 100+ Indian cities with 95% reported data accuracy.",
+    "overview": "An environmental intelligence platform combining Python ETL and Geopandas normalization with Power BI dashboards and a live Streamlit + Plotly explorer tracking 10+ pollutants (PM2.5, PM10, NO2, SO2, CO, O3) across 100+ Indian cities (95% reported data accuracy).",
     "problem": "Raw environmental monitoring data across Indian cities is fragmented and hard to interpret for policy and public exploration.",
     "solution": "Built a Python ETL and Geopandas processing pipeline powering Power BI stakeholder dashboards and an interactive Streamlit + Plotly + Matplotlib explorer.",
     "architecture": [
@@ -989,7 +989,7 @@
           "NumPy"
         ],
         "inputs": "Raw station records with varying pollutant scales",
-        "outputs": "Cleaned, unit-normalized timeseries with 95% reported data accuracy",
+        "outputs": "Cleaned, unit-normalized pollutant time-series (95% reported data accuracy)",
         "responsibility": "Cleans missing readings and aligns pollutant units and timestamps across stations.",
         "engineeringDecision": "Standardized pollutant measurements into consistent units to support cross-city comparisons."
       },
@@ -1051,7 +1051,7 @@
   "interior_design": {
     "id": "interior_design",
     "title": "AI Virtual Interior Designer",
-    "subtitle": "Generates styled photorealistic room concepts with itemized material cost estimates in 15–30 seconds.",
+    "subtitle": "Generates styled room concepts with itemized material cost estimates in 15–30 sec on GPU using PyTorch Stable Diffusion.",
     "category": "ai-ml",
     "isFeatured": false,
     "tags": [
@@ -1065,9 +1065,9 @@
     "links": {
       "github": "https://github.com/sakethlingerker/AI-Driven-Virtual-Interior-Designer"
     },
-    "overview": "I built a Streamlit app that generates room concepts from text prompts using Stable Diffusion in PyTorch and pairs each render with estimated material costs and supplier links. Users pick from 6 room types, 5 styles, colors, wood finishes, and flooring to generate a concept in 15–30 seconds on GPU.",
+    "overview": "I built a Streamlit app that generates room concepts from text prompts using Stable Diffusion in PyTorch and pairs each render with estimated material costs and supplier links. Users pick from 6 room types, 5 styles, colors, wood finishes, and flooring to preview styled concepts (reported 15–30 sec on CUDA GPU, with CPU fallback).",
     "problem": "Interior design visualization typically relies on manual CAD rendering or slow back-and-forth before a client can preview basic style and material combinations.",
-    "solution": "I built a PyTorch Stable Diffusion pipeline with CUDA FP16 inference (and CPU fallback) to generate styled room concepts in 15–30 seconds alongside itemized material cost estimates.",
+    "solution": "I built a PyTorch Stable Diffusion pipeline with CUDA FP16 inference (reported 15–30 sec on GPU, with CPU fallback) to generate styled room concepts alongside itemized material cost estimates.",
     "architecture": [
       "User Room Preference Input Ingestion",
       "PyTorch & Stable Diffusion Prompt Engineering",
@@ -1077,14 +1077,14 @@
     ],
     "engineeringDecisions": [
       "Image Generation: Stable Diffusion model integration via PyTorch with room-specific prompt engineering.",
-      "GPU Optimization: CUDA-accelerated inference pipeline (15-30 sec on GPU) with CPU fallback.",
+      "GPU Optimization: CUDA FP16 inference pipeline (reported 15–30 sec on GPU) with automatic CPU fallback.",
       "Cost Estimation: Material cost calculation logic based on selected finishes, flooring, and furnishings.",
       "Customization: Supports 6 room types, 5 architectural styles (Modern, Classic, Scandinavian, Tropical, Colonial), plus material selection."
     ],
     "keyFeatures": [
       "Stable Diffusion text-prompted room generation",
       "6 room types & 5 architectural styles",
-      "15-30 second GPU-accelerated generation",
+      "15–30 sec GPU inference (reported) with CPU fallback",
       "Integrated material cost estimation & purchase links",
       "Streamlit web interface with real-time status"
     ],
@@ -1109,16 +1109,16 @@
     "challenges": "Keeping room proportions and architectural layouts coherent in diffusion outputs while applying user-selected finishes.",
     "quantifiableImpact": [
       {
-        "value": "Days → Mins",
-        "label": "Design ideation time reduction"
+        "value": "15–30 sec",
+        "label": "GPU inference time (reported)"
       },
       {
-        "value": "15–30 sec",
-        "label": "GPU-accelerated image generation"
+        "value": "Costed",
+        "label": "Itemized finish & flooring estimates"
       },
       {
         "value": "30+",
-        "label": "Customizable design combinations"
+        "label": "Room & style combinations"
       }
     ],
     "lessonsLearned": "Deepened understanding of latent diffusion models, conditioning adapters, and tensor optimization.",
@@ -1165,7 +1165,7 @@
         ],
         "inputs": "Conditioned architectural text prompt",
         "outputs": "High-resolution synthesized interior room image tensor",
-        "responsibility": "Executes latent diffusion sampling to generate unique interior concepts in 15–30 seconds.",
+        "responsibility": "Executes latent diffusion sampling to generate styled interior room concepts (reported 15–30 sec on GPU).",
         "engineeringDecision": "Leveraged PyTorch CUDA acceleration with half-precision (FP16) tensors to halve GPU VRAM consumption while preserving visual detail."
       },
       {
@@ -1204,7 +1204,7 @@
         ],
         "inputs": "Synthesized room image and itemized cost breakdown",
         "outputs": "Interactive visual showcase with direct supplier purchase links",
-        "responsibility": "Presents generated designs with direct procurement links, reducing design ideation from days to minutes.",
+        "responsibility": "Presents generated designs with direct procurement links and itemized material estimates.",
         "engineeringDecision": "Integrated direct purchase referral links for specified materials, bridging the gap between AI ideation and material procurement."
       }
     ]
@@ -1212,7 +1212,7 @@
   "flight_fare": {
     "id": "flight_fare",
     "title": "Real-Time Flight Fare Prediction",
-    "subtitle": "Predicts airline ticket prices in real time with 96.95% R² accuracy—helping travelers save ~20% on bookings.",
+    "subtitle": "Predicts airline ticket prices from route, carrier, and timing features using a Random Forest pipeline (R² = 0.9695 on test data) via Flask.",
     "category": "datascience",
     "isFeatured": false,
     "tags": [
@@ -1226,7 +1226,7 @@
     "links": {
       "github": "https://github.com/sakethlingerker/Flight-Price-Prediction"
     },
-    "overview": "I trained a Scikit-Learn Random Forest regression pipeline on flight booking data to predict ticket prices from airline, route, departure time, duration, and stops (96.95% R²), and served it through a Flask web app.",
+    "overview": "I trained a Scikit-Learn Random Forest regression pipeline on flight booking data to predict ticket prices from airline, route, departure time, duration, and stops (R² = 0.9695 on test data), and served it through a Flask web app.",
     "problem": "Airline ticket prices shift quickly by route, carrier, and timing, making it hard to estimate a fair fare before booking.",
     "solution": "I engineered temporal and route features in Scikit-Learn, tuned a Random Forest regressor, and serialized the pipeline behind a Flask prediction endpoint.",
     "architecture": [
@@ -1242,11 +1242,11 @@
       "Data Processing: Feature extraction from raw flight data including categorical encoding and datetime engineering."
     ],
     "keyFeatures": [
-      "96.95% R² score regression ensemble",
+      "Random Forest regression ensemble (R² = 0.9695 on test data)",
       "Flask RESTful web application endpoint",
       "Temporal feature engineering (departure, duration, stops)",
       "Real-time fare estimation engine",
-      "Average ~20% cost savings for users"
+      "Serialized Scikit-Learn ColumnTransformer & estimator pipeline"
     ],
     "techStackDetailed": [
       {
@@ -1332,7 +1332,7 @@
           "Scikit-Learn"
         ],
         "inputs": "Preprocessed training feature matrices and ticket price labels",
-        "outputs": "Tuned ensemble model achieving 96.95% R2 score on test data",
+        "outputs": "Tuned Random Forest regressor achieving R² = 0.9695 on test data",
         "responsibility": "Trains ensemble regressor capturing non-linear interactions between routes, carrier, and timing.",
         "engineeringDecision": "Tuned Random Forest with RandomizedSearchCV for optimal tree depth and estimators, achieving high predictive accuracy across diverse routes."
       },
@@ -1359,8 +1359,8 @@
           "CSS3"
         ],
         "inputs": "User flight search inputs (airline, route, departure date, stops)",
-        "outputs": "Instant estimated ticket fare and expected cost savings indicator",
-        "responsibility": "Serves live fare estimations via clean web interface, enabling ~20% average cost savings.",
+        "outputs": "Instant estimated ticket fare",
+        "responsibility": "Serves live fare estimations via a Flask web interface using the serialized preprocessing and regression pipeline.",
         "engineeringDecision": "Deployed Flask backend with responsive client interface providing instant fare estimates upon form completion."
       }
     ]
@@ -1368,7 +1368,7 @@
   "polyglot": {
     "id": "polyglot",
     "title": "Polyglot AI – Language Detection System",
-    "subtitle": "Identifies 17+ languages in under a millisecond at 99%+ accuracy for instant multilingual text routing.",
+    "subtitle": "Classifies 17+ languages (99%+ reported accuracy) using LinearSVC and 3–5 character n-gram TF-IDF features behind a Flask REST API.",
     "category": "ai-ml",
     "isFeatured": false,
     "tags": [
@@ -1382,15 +1382,15 @@
     "links": {
       "github": "https://github.com/sakethlingerker/Polyglot-AI"
     },
-    "overview": "I trained a Linear SVM classifier on character n-gram TF-IDF features to identify 17+ languages at 99%+ accuracy, and exposed it via a Flask REST API for sub-millisecond text routing.",
+    "overview": "I trained a LinearSVC classifier on 3–5 character n-gram TF-IDF features to classify 17+ languages (99%+ reported detection accuracy), and exposed it via a lightweight Flask REST API for multilingual text routing.",
     "problem": "Multilingual applications need fast, lightweight language detection to route incoming text before downstream translation or processing.",
-    "solution": "I trained a LinearSVC model with 3–5 character n-gram TF-IDF features capable of sub-millisecond classification across 17+ languages.",
+    "solution": "I trained a LinearSVC model with 3–5 character n-gram TF-IDF features for fast classification across 17+ languages.",
     "architecture": [
       "Multilingual Corpus Text Ingestion",
       "Character N-gram TF-IDF Vectorization",
       "Linear SVM Multilingual Classifier",
       "REST API Real-Time Endpoint Gateway",
-      "Client Sub-Millisecond Classification Response"
+      "Client Language Classification Response"
     ],
     "engineeringDecisions": [
       "Model: Linear SVM classifier with TF-IDF feature extraction trained on multilingual text corpus spanning 17+ languages.",
@@ -1398,11 +1398,11 @@
       "Preprocessing: Text normalization and feature engineering optimized for cross-lingual character patterns."
     ],
     "keyFeatures": [
-      "99%+ language classification accuracy",
+      "99%+ reported detection accuracy across 17+ classes",
+      "3–5 character n-gram TF-IDF vectorization",
       "17+ international languages supported",
-      "Linear SVM & TF-IDF n-gram feature extraction",
-      "REST API real-time detection endpoint",
-      "Sub-millisecond inference speed"
+      "LinearSVC sparse matrix classifier",
+      "Flask REST API real-time detection endpoint"
     ],
     "techStackDetailed": [
       {
@@ -1422,7 +1422,11 @@
     "quantifiableImpact": [
       {
         "value": "99%+",
-        "label": "Detection accuracy"
+        "label": "Reported detection accuracy across 17 classes"
+      },
+      {
+        "value": "LinearSVC",
+        "label": "3–5 char n-gram TF-IDF model"
       },
       {
         "value": "17+",
@@ -1484,9 +1488,9 @@
           "Scikit-Learn"
         ],
         "inputs": "TF-IDF feature matrices and language class labels",
-        "outputs": "Optimized Linear Support Vector Classifier with 99%+ accuracy",
+        "outputs": "Trained Linear Support Vector Classifier across 17+ language classes (99%+ reported accuracy)",
         "responsibility": "Trains maximum-margin hyperplanes to separate 17+ language classes in high-dimensional space.",
-        "engineeringDecision": "Chose Linear Support Vector Classification for sub-millisecond inference speed and exceptional performance on high-dimensional text data."
+        "engineeringDecision": "Chose Linear Support Vector Classification for low-latency linear inference on high-dimensional sparse TF-IDF matrices."
       },
       {
         "stageNumber": 5,
@@ -1497,7 +1501,7 @@
           "Classification Metrics"
         ],
         "inputs": "Held-out multilingual test set",
-        "outputs": "Confusion matrix and precision/recall metrics (>99% across all 17 classes)",
+        "outputs": "Confusion matrix and per-class precision/recall metrics across all 17+ language classes",
         "responsibility": "Evaluates classification accuracy and validates zero degradation across similar languages.",
         "engineeringDecision": "Validated model performance on challenging closely-related language pairs (e.g., Spanish vs. Portuguese; Hindi vs. Marathi)."
       },
@@ -1512,7 +1516,7 @@
         "inputs": "JSON payload containing arbitrary text snippet",
         "outputs": "Predicted language ISO code and classification confidence score",
         "responsibility": "Provides real-time language detection microservice for integration into larger NLP pipelines.",
-        "engineeringDecision": "Built lightweight REST endpoint with sub-10ms response time designed for plug-and-play integration into automated translation pipelines."
+        "engineeringDecision": "Built a lightweight Flask REST endpoint designed for plug-and-play integration into multilingual routing pipelines."
       }
     ]
   },
@@ -1629,7 +1633,7 @@
         "inputs": "Raw OpenWeather JSON payload",
         "outputs": "Structured telemetry state (temperature, humidity, wind, pressure, UV index, forecast array)",
         "responsibility": "Transforms deeply nested API response into normalized application state objects.",
-        "engineeringDecision": "Designed pure JavaScript data transformation utilities without external dependencies, keeping application bundle under 50KB."
+        "engineeringDecision": "Designed pure JavaScript data transformation utilities without external framework dependencies, keeping application bundle under 50KB (reported)."
       },
       {
         "stageNumber": 4,

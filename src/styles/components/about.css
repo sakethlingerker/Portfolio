@@ -60,13 +60,14 @@
 
 .about-editorial-title {
   font-family: var(--font-display, 'Syne', sans-serif);
-  font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+  font-size: clamp(1.85rem, 5.2vw, 4.4rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.03em;
   color: var(--ink, #e8ece6);
   margin: 0;
   text-transform: uppercase;
+  overflow-wrap: break-word;
 }
 
 .about-editorial-title em {
@@ -189,12 +190,13 @@
 
 .about-section-heading {
   font-family: var(--font-display, 'Syne', sans-serif);
-  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  font-size: clamp(1.6rem, 3.4vw, 2.8rem);
   font-weight: 700;
   color: var(--ink, #e8ece6);
   letter-spacing: -0.025em;
   margin: 0;
   line-height: 1.15;
+  overflow-wrap: break-word;
 }
 
 .about-section-sub {
@@ -782,7 +784,7 @@
 
 .learning-topic-title {
   font-family: var(--font-display, 'Syne', sans-serif);
-  font-size: clamp(2rem, 3.2vw, 2.6rem);
+  font-size: clamp(1.65rem, 3.2vw, 2.6rem);
   font-weight: 700;
   color: var(--text-primary, #F5F3F0);
   margin: 0 0 14px 0;
@@ -1390,13 +1392,14 @@
 
 .closing-headline {
   font-family: var(--font-display, 'Syne', sans-serif);
-  font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+  font-size: clamp(1.65rem, 4.6vw, 3.8rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.03em;
   color: var(--ink, #e8ece6);
   margin: 0;
   max-width: 22ch;
+  overflow-wrap: break-word;
 }
 
 .closing-lead {
@@ -1630,11 +1633,11 @@
   }
 
   .about-editorial-title {
-    font-size: 2.15rem;
+    font-size: clamp(1.75rem, 6.8vw, 2.2rem);
   }
 
   .about-section-heading {
-    font-size: 1.8rem;
+    font-size: clamp(1.5rem, 5.8vw, 1.9rem);
   }
 
   .learning-frontier-card {

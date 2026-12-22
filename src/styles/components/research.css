@@ -61,12 +61,13 @@
 
 .research-container .hero-title {
   font-family: var(--font-display, 'Syne', sans-serif);
-  font-size: clamp(2.15rem, 4.5vw, 3.85rem);
+  font-size: clamp(1.65rem, 4.5vw, 3.85rem);
   font-weight: 700;
-  line-height: 1.08;
+  line-height: 1.1;
   letter-spacing: -0.03em;
   margin-bottom: 1.1rem;
   color: var(--text-primary);
+  overflow-wrap: break-word;
 }
 
 .research-container .hero-title em {
@@ -327,12 +328,13 @@
 
 .research-container .section-title {
   font-family: var(--font-display, 'Syne', sans-serif);
-  font-size: clamp(1.45rem, 2.3vw, 2.05rem);
+  font-size: clamp(1.35rem, 2.8vw, 2.05rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
   margin-bottom: 0.45rem;
   color: var(--text-primary);
+  overflow-wrap: break-word;
 }
 
 .research-container .section-subtitle {

@@ -20,16 +20,18 @@
     content="I build digital systems that solve real problems. Full-stack development, applied AI, and production engineering." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sakethlingerker.github.io/Portfolio/" />
-  <meta property="og:image" content="src/assets/Display-picture.jpg" />
+  <meta property="og:image" content="https://sakethlingerker.github.io/Portfolio/assets/saketh-icon-512.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Saketh Lingerker · Systems Engineer &amp; AI Developer" />
   <meta name="twitter:description"
     content="I build digital systems that solve real problems. Full-stack development, applied AI, and production engineering." />
+  <meta name="twitter:image" content="https://sakethlingerker.github.io/Portfolio/assets/saketh-icon-512.png" />
 
-  <link rel="icon" type="image/jpeg" href="src/assets/Display-picture.jpg" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/saketh-favicon.png?v=2" />
+  <link rel="shortcut icon" type="image/png" href="assets/saketh-favicon.png?v=2" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#080b09" />
-  <link rel="apple-touch-icon" href="assets/ls-logo.jpg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/saketh-apple-touch-icon.png?v=2" />
 
   <!-- Google Fonts: Syne, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -74,6 +76,7 @@
     "@type": "Person",
     "name": "Saketh Lingerker",
     "url": "https://sakethlingerker.github.io/Portfolio/",
+    "image": "https://sakethlingerker.github.io/Portfolio/assets/saketh-icon-512.png",
     "jobTitle": "Systems Engineer & AI Developer",
     "description": "Systems Engineer and AI Developer specializing in Scalable Software Systems, Applied Machine Learning, RAG Architectures, and MLOps Cloud Pipelines. Former AI/ML Research Intern at IIIT Hyderabad and Incoming Systems Engineer at TCS.",
     "email": "saketh1805@gmail.com",
@@ -586,16 +589,20 @@
             <span class="work-act-category mono">Document Intelligence Engine</span>
             <h4>Every vector. <br />Every citation.</h4>
             <p class="work-act-desc">Hybrid FAISS &amp; ChromaDB vector search paired with Groq Llama 3.3 70B &amp;
-              Gemini. Autonomous arXiv intent routing, recursive semantic chunking, and strict page-level source
-              citations to eliminate hallucination.</p>
+              Gemini. Autonomous arXiv intent routing, recursive semantic chunking, and page-level source
+              citations to reduce hallucinated claims via page-level citation grounding.</p>
             <div class="work-tech-pills">
               <span>Python</span> &middot; <span>LangChain</span> &middot; <span>FAISS</span> &middot; <span>Llama 3.3
-                70B</span> &middot; <span>ChromaDB</span> &middot; <span>Docker</span>
+                70B</span> &middot; <span>ChromaDB</span> &middot; <span>PyMuPDF</span> &middot; <span>Streamlit</span>
             </div>
             <div class="work-act-actions">
-              <a href="projects/?id=enterprise_rag" class="work-act-link"
+              <a href="projects/?project=enterprise_rag" class="work-act-link"
                 style="color: #F45135; border-color: #F45135;">
                 Inspect Case Study ↗
+              </a>
+              <a href="https://enterprise-ready-rag-agent.streamlit.app/" target="_blank"
+                rel="noopener noreferrer" class="work-act-link">
+                Live Demo ↗
               </a>
               <a href="https://github.com/sakethlingerker/Enterprise-Ready-RAG-Agent" target="_blank"
                 rel="noopener noreferrer" class="work-act-link">
@@ -625,7 +632,7 @@
               <span>MongoDB</span> &middot; <span>Python</span>
             </div>
             <div class="work-act-actions">
-              <a href="projects/?id=mlops" class="work-act-link" style="color: #F45135; border-color: #F45135;">
+              <a href="projects/?project=mlops" class="work-act-link" style="color: #F45135; border-color: #F45135;">
                 Inspect Case Study ↗
               </a>
               <a href="https://github.com/sakethlingerker/MLOPS-Project" target="_blank" rel="noopener noreferrer"
@@ -648,15 +655,13 @@
           <div class="work-act-copy">
             <span class="work-act-category mono">Sentiment &amp; Insights Engine</span>
             <h4>Every opinion. <br />Quantified.</h4>
-            <p class="work-act-desc">Full-stack customer sentiment engine powered by Google Gemini NLP. Automates
-              sentiment scoring, thematic cluster detection, and actionable visual analytics for product
-              decision-makers.</p>
+            <p class="work-act-desc">Flask and SQLAlchemy/SQLite feedback platform with JWT + bcrypt RBAC (Guest, User, Admin), layered NLTK VADER, TextBlob, and rule-based NLP for sentiment and 6-emotion detection, plus an 8-chart Chart.js dashboard with CSV, PDF, and JSON exports.</p>
             <div class="work-tech-pills">
-              <span>React</span> &middot; <span>Node.js</span> &middot; <span>Gemini API</span> &middot;
-              <span>MongoDB</span> &middot; <span>Tailwind</span>
+              <span>Python</span> &middot; <span>Flask</span> &middot; <span>SQLAlchemy</span> &middot;
+              <span>SQLite</span> &middot; <span>JWT</span> &middot; <span>NLTK VADER</span> &middot; <span>Chart.js</span>
             </div>
             <div class="work-act-actions">
-              <a href="projects/?id=smart_feedback" class="work-act-link"
+              <a href="projects/?project=smart_feedback" class="work-act-link"
                 style="color: #F45135; border-color: #F45135;">
                 Inspect Case Study ↗
               </a>
@@ -673,23 +678,27 @@
           <div>
             <div class="work-meta mono">
               <span>AI Agent System</span>
-              <span>Gemini Vision / Multi-Agent / NLP</span>
+              <span>Google Gemini Flash / NLP</span>
             </div>
             <h3 class="work-act-title">ATS-Expert<span>↗</span></h3>
           </div>
           <div class="work-act-copy">
             <span class="work-act-category mono" style="color: var(--cyan);">CV Evaluation Engine</span>
             <h4>Scored against the role. <br />Precision feedback.</h4>
-            <p class="work-act-desc">Multi-agent resume evaluation pipeline analyzing candidate profiles against complex
-              job descriptions using Google Gemini Vision, producing match percentages, missing skill vectors, and
-              bullet recommendations.</p>
+            <p class="work-act-desc">PDF resume evaluation pipeline using PyMuPDF text extraction, bidirectional
+              keyword gap analysis, and Google Gemini Flash to produce match scores, missing skill diagnostics, and
+              bullet-level edits.</p>
             <div class="work-tech-pills">
-              <span>Python</span> &middot; <span>Gemini Vision</span> &middot; <span>PyPDF2</span> &middot;
+              <span>Python</span> &middot; <span>Google Gemini Flash</span> &middot; <span>PyMuPDF</span> &middot;
               <span>Streamlit</span>
             </div>
             <div class="work-act-actions">
-              <a href="projects/?id=ats_resume" class="work-act-link" style="color: #F45135; border-color: #F45135;">
+              <a href="projects/?project=ats_resume" class="work-act-link" style="color: #F45135; border-color: #F45135;">
                 Inspect Case Study ↗
+              </a>
+              <a href="https://resume-tracking-sakethlingerker.streamlit.app/" target="_blank"
+                rel="noopener noreferrer" class="work-act-link">
+                Live Demo ↗
               </a>
               <a href="https://github.com/sakethlingerker/Resume-Tracking" target="_blank" rel="noopener noreferrer"
                 class="work-act-link">
@@ -888,7 +897,7 @@
     <!-- ======================================================================
          6. CLOSING CTA
          ====================================================================== -->
-    <section class="proof-section" style="border-top: 1px solid var(--line); padding: 80px 0;"
+    <section class="proof-section home-closing-section"
       aria-label="Closing Call to Action">
       <div class="proof-container" style="text-align: center;">
         <span class="proof-kicker mono" data-reveal="fade-up">LET'S CONNECT</span>

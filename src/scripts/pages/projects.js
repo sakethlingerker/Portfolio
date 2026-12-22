@@ -40,7 +40,7 @@ async function initProjectsPage() {
   // Bind closing walkthrough strip ASK NEXUS button
   setupClosingAskAiTrigger();
 
-  // Check URL parameters or hash for direct project targeting (e.g. ?id=enterprise_rag or #enterprise_rag)
+  // Check URL parameters or hash for direct project targeting (e.g. ?project=enterprise_rag)
   handleInitialTargetProject();
 
   // Initialize GSAP scroll reveals
@@ -71,11 +71,15 @@ function handleInitialTargetProject() {
     const rawHash = window.location.hash.replace(/^#/, "");
     const hashTargetId =
       rawHash && !rawHash.includes("?") && rawHash !== "projects" ? rawHash : "";
-    const targetId = params.get("id") || hashTargetId;
+    const targetId = params.get("project") || params.get("id") || hashTargetId;
     if (targetId && typeof openProjectInStudio === "function") {
-      setTimeout(() => {
-        openProjectInStudio(targetId);
-      }, 150);
+      // initProjects() already applies the initial slug synchronously; ensure URL is synced cleanly
+      const studioTitle = document.querySelector("#finder-detail-container .finder-project-title");
+      if (!studioTitle) {
+        setTimeout(() => {
+          openProjectInStudio(targetId, { updateHistory: false });
+        }, 150);
+      }
     }
   } catch (e) {
     // URL parsing fallback

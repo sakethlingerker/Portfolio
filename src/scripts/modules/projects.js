@@ -162,6 +162,22 @@ function setStudioMode(mode) {
   if (studioMode === 'brief') {
     clearTraceFlow();
   }
+
+  // Ensure Deep-Dive expands full details by default (including mobile details drawer)
+  const detailsWrapper = document.querySelector('#finder-details-grid-wrapper');
+  const mobileToggleBtn = document.querySelector('#finder-mobile-details-toggle');
+  if (studioMode === 'deep-dive' && detailsWrapper) {
+    detailsWrapper.classList.remove('mobile-collapsed');
+    detailsWrapper.classList.add('expanded');
+    if (mobileToggleBtn) {
+      mobileToggleBtn.setAttribute('aria-expanded', 'true');
+      const textEl = mobileToggleBtn.querySelector('.toggle-text');
+      const chevronEl = mobileToggleBtn.querySelector('.toggle-chevron');
+      if (textEl) textEl.textContent = 'Hide Project Details';
+      if (chevronEl) chevronEl.className = 'fas fa-chevron-up toggle-chevron';
+    }
+  }
+
   const workspaceScrollParent = document.querySelector('#finder-workspace');
   const detailContainer = document.querySelector('#finder-detail-container');
   if (detailContainer && detailContainer.children.length > 0) {
@@ -182,6 +198,45 @@ function setupStudioModeToggle() {
     });
   });
   setStudioMode(studioMode);
+}
+
+function parseProjectSlugFromUrl() {
+  try {
+    const searchParams = new URLSearchParams(window.location.search);
+    const paramSlug = searchParams.get('project') || searchParams.get('id');
+    if (paramSlug && projectsMap[paramSlug]) {
+      return { slug: paramSlug, needsNormalize: !searchParams.has('project') };
+    }
+
+    if (window.location.hash) {
+      const rawHash = window.location.hash.replace(/^#/, '');
+      if (rawHash && !rawHash.includes('?') && rawHash !== 'projects' && projectsMap[rawHash]) {
+        return { slug: rawHash, needsNormalize: true };
+      }
+    }
+
+    return { slug: null, needsNormalize: false };
+  } catch {
+    return { slug: null, needsNormalize: false };
+  }
+}
+
+function syncProjectUrl(slug, { replace = false } = {}) {
+  if (typeof window === 'undefined' || !window.history || !slug || !projectsMap[slug]) return;
+  try {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('id');
+    url.searchParams.set('project', slug);
+    const targetUrl = url.toString();
+    if (targetUrl === window.location.href) return;
+    if (replace) {
+      window.history.replaceState({ project: slug }, '', targetUrl);
+    } else {
+      window.history.pushState({ project: slug }, '', targetUrl);
+    }
+  } catch {
+    // History API unavailable
+  }
 }
 
 function parseCategoryFromUrl() {
@@ -306,6 +361,49 @@ export async function initProjects() {
   if (urlCategory) {
     applyCategorySelection(urlCategory, { selectFirstMatching: true });
   }
+
+  // Apply URL ?project=<slug> (or ?id=<slug> / #<slug>) deep-link if present
+  const { slug: initialSlug, needsNormalize } = parseProjectSlugFromUrl();
+  if (initialSlug && projectsMap[initialSlug]) {
+    activeCategory = 'all';
+    document.querySelectorAll('.finder-cat-btn').forEach((btn) => {
+      const isMatch = btn.getAttribute('data-category') === 'all';
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-selected', String(isMatch));
+    });
+    syncCategoryDropdownTrigger('all');
+    activeProjectId = initialSlug;
+    if (needsNormalize) {
+      syncProjectUrl(initialSlug, { replace: true });
+    }
+  }
+
+  window.addEventListener('popstate', (event) => {
+    const { slug: urlSlug } = parseProjectSlugFromUrl();
+    const targetSlug =
+      (event.state && event.state.project && projectsMap[event.state.project] ? event.state.project : null) ||
+      urlSlug ||
+      Object.keys(projectsMap)[0] ||
+      'enterprise_rag';
+
+    if (projectsMap[targetSlug] && targetSlug !== activeProjectId) {
+      const filtered = getFilteredProjects();
+      if (!filtered.some((p) => p.id === targetSlug)) {
+        activeCategory = 'all';
+        searchQuery = '';
+        const searchInput = document.querySelector('#finder-project-search');
+        if (searchInput) searchInput.value = '';
+        document.querySelectorAll('.finder-cat-btn').forEach((btn) => {
+          const isMatch = btn.getAttribute('data-category') === 'all';
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-selected', String(isMatch));
+        });
+        syncCategoryDropdownTrigger('all');
+        renderSidebarList();
+      }
+      selectProject(targetSlug, { updateHistory: false });
+    }
+  });
 
   window.addEventListener('hashchange', () => {
     const nextCat = parseCategoryFromUrl();
@@ -519,7 +617,7 @@ function setupStudioToggle() {
   });
 }
 
-export function openProjectInStudio(projectId) {
+export function openProjectInStudio(projectId, { updateHistory = true } = {}) {
   if (!projectId) return;
 
   const studioSection = document.querySelector('#projects');
@@ -550,7 +648,7 @@ export function openProjectInStudio(projectId) {
 
   // 3. Select project and render details
   if (projectsMap[projectId]) {
-    selectProject(projectId);
+    selectProject(projectId, { updateHistory });
   } else {
     console.warn(`Projects: Unknown project ID "${projectId}"`);
   }
@@ -667,10 +765,13 @@ function renderSidebarList() {
   resizeContainerSmoothScroll(document.querySelector('#finder-sidebar'));
 }
 
-function selectProject(id) {
+function selectProject(id, { updateHistory = true } = {}) {
   if (!projectsMap[id]) return;
   clearTraceFlow();
   activeProjectId = id;
+  if (updateHistory) {
+    syncProjectUrl(id);
+  }
   if (typeof window !== 'undefined') {
     window.dispatchEvent(
       new CustomEvent('nexus:project-changed', {
@@ -1006,6 +1107,8 @@ function renderProjectDetail(id) {
   // Links buttons
   const githubLink = p.links?.github || null;
   const demoLink = p.links?.demo || null;
+  const frameCaptionUrl = demoLink || githubLink || '';
+  const isDeepDiveDefault = studioMode === 'deep-dive';
 
   workspaceContainer.innerHTML = `
     <!-- TOP WORKSPACE HEADER & HERO IMAGE (Strict Hierarchy: Category -> Title -> Subtitle -> Action Links -> Screenshot Frame) -->
@@ -1026,7 +1129,7 @@ function renderProjectDetail(id) {
 
       <div class="finder-preview-frame" tabindex="0" role="button" aria-label="Click to enlarge ${p.title} preview image">
         <div class="finder-frame-bar">
-          <span class="finder-frame-url">${p.title.toLowerCase().replace(/[^a-z0-9]/g, '-')}.local</span>
+          <span class="finder-frame-url">${frameCaptionUrl}</span>
         </div>
         <div class="finder-preview-img-wrapper">
           <img src="${heroImg}" alt="${p.title} Preview" class="finder-preview-img" />
@@ -1041,16 +1144,16 @@ function renderProjectDetail(id) {
     <button
       id="finder-mobile-details-toggle"
       class="btn-mobile-details-toggle"
-      aria-expanded="false"
+      aria-expanded="${isDeepDiveDefault ? 'true' : 'false'}"
       aria-controls="finder-details-grid-wrapper"
       type="button"
     >
-      <span class="toggle-text">View Project Details</span>
-      <i class="fas fa-chevron-down toggle-chevron" aria-hidden="true"></i>
+      <span class="toggle-text">${isDeepDiveDefault ? 'Hide Project Details' : 'View Project Details'}</span>
+      <i class="fas ${isDeepDiveDefault ? 'fa-chevron-up' : 'fa-chevron-down'} toggle-chevron" aria-hidden="true"></i>
     </button>
 
     <!-- WORKSPACE BENTO DETAILS GRID WRAPPER (Documented Case Study Content) -->
-    <div id="finder-details-grid-wrapper" class="finder-details-grid-wrapper mobile-collapsed">
+    <div id="finder-details-grid-wrapper" class="finder-details-grid-wrapper ${isDeepDiveDefault ? 'expanded' : 'mobile-collapsed'}">
       <div class="finder-details-grid">
         <!-- 1. OVERVIEW -->
         <div class="finder-card span-full" data-studio-section="deep-dive">
