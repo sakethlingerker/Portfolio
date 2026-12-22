@@ -211,7 +211,7 @@ export const achievementsData = [
     id: "ach_coding_mentor",
     title: "Coding Club Mentor",
     issuer: "JNTUH College of Engineering Manthani",
-    date: "2024 – 2025",
+    date: "2023 – 2024",
     tag: "50+ Students Mentored",
     description: "Organized and led coding classes for 50+ students, fostering skill development and collaboration.",
     type: "achievement"
