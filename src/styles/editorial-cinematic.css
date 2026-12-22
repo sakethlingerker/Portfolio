@@ -2028,8 +2028,16 @@ body.light-mode .credential-date {
 
 .work-act-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 20px;
   margin-top: 10px;
+}
+
+.work-act-demo-note {
+  margin: 4px 0 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
 }
 
 .work-act-link {

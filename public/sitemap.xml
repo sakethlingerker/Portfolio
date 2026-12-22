@@ -2,38 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sakethlingerker.github.io/Portfolio/</loc>
-    <lastmod>2026-03-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://sakethlingerker.github.io/Portfolio/resume/</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://sakethlingerker.github.io/Portfolio/projects/</loc>
-    <lastmod>2026-03-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://sakethlingerker.github.io/Portfolio/about/</loc>
-    <lastmod>2026-03-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://sakethlingerker.github.io/Portfolio/research/</loc>
-    <lastmod>2026-03-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://sakethlingerker.github.io/Portfolio/contact/</loc>
-    <lastmod>2026-03-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://sakethlingerker.github.io/Portfolio/assets/Saketh_Lingerker_Resume.pdf</loc>
-    <lastmod>2026-03-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-22</lastmod>
   </url>
 </urlset>

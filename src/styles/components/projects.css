@@ -1061,6 +1061,28 @@ body.light-mode .finder-btn-cta.btn-outline:hover {
   background: #f8faf9;
 }
 
+.finder-demo-note {
+  margin: 10px 0 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  line-height: 1.45;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.finder-demo-note i {
+  color: var(--accent);
+  opacity: 0.85;
+  font-size: 0.72rem;
+  flex-shrink: 0;
+}
+
+body.light-mode .finder-demo-note {
+  color: #526358;
+}
+
 /* Browser Frame Preview Component & Image Zoom */
 .finder-preview-frame {
   background: #000000;
