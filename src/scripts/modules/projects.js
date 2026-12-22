@@ -1126,7 +1126,7 @@ function renderProjectDetail(id) {
           ${demoLink ? `<a href="${demoLink}" target="_blank" rel="noopener noreferrer" class="btn-filled-angled finder-btn-cta"><i class="fas fa-external-link-alt"></i> Live Demo</a>` : ''}
           ${githubLink ? `<a href="${githubLink}" target="_blank" rel="noopener noreferrer" class="btn-outline-angled finder-btn-cta"><i class="fab fa-github"></i> GitHub Repo</a>` : ''}
         </div>
-        ${isStreamlitDemo ? '<p class="finder-demo-note"><i class="fas fa-clock" aria-hidden="true"></i> May take ~30–60s to wake on Streamlit free tier</p>' : ''}
+        ${isStreamlitDemo ? '<p class="finder-demo-note"><i class="fas fa-clock" aria-hidden="true"></i> Free tier: may take ~30–60s to wake if asleep.</p>' : ''}
       </div>
 
       <div class="finder-preview-frame" tabindex="0" role="button" aria-label="Click to enlarge ${p.title} preview image">

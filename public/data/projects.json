@@ -712,7 +712,7 @@
   },
   "crop_yield": {
     "id": "crop_yield",
-    "title": "Crop Yield Prediction Model",
+    "title": "Crop Recommendation System",
     "subtitle": "Classifies 22 crop classes (97% reported model accuracy) from 7 soil nutrient and climate inputs via a TensorFlow/Keras Flask /predict API.",
     "category": "ai-ml",
     "isFeatured": false,
@@ -727,7 +727,7 @@
     "links": {
       "github": "https://github.com/sakethlingerker/Minor-Project"
     },
-    "overview": "A TensorFlow/Keras neural network model (titled Crop Yield Prediction Model in the portfolio) that classifies 22 crop classes (97% reported model accuracy) from 7 normalized soil and climate inputs (N, P, K, temperature, humidity, soil pH, rainfall), served through a Flask /predict REST endpoint.",
+    "overview": "A TensorFlow/Keras neural network model (Minor-Project repo, titled Crop Yield Prediction Model in its README) that classifies 22 crop classes (97% reported model accuracy) from 7 normalized soil and climate inputs (N, P, K, temperature, humidity, soil pH, rainfall), served through a Flask /predict REST endpoint.",
     "problem": "Selecting suitable crops under varying soil nutrient profiles and regional weather conditions requires multi-variable classification rather than manual guesswork.",
     "solution": "Engineered a TensorFlow/Keras neural network normalized with Scikit-Learn MinMaxScaler and exposed via a Flask /predict REST endpoint to classify 22 crop classes from 7 soil and climate inputs.",
     "architecture": [
