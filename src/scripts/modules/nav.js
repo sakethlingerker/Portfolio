@@ -41,9 +41,9 @@ function setupFooterNav(currentPage) {
     footerBrand.setAttribute('href', normalizedBase);
   }
 
-  const resumeHref = `${normalizedBase}assets/Saketh_Lingerker_8688791352.pdf`;
+  const resumeHref = `${normalizedBase}assets/Saketh_Lingerker_Resume.pdf`;
   document
-    .querySelectorAll('a[data-resume-link], .footer-links-list a[href*="Saketh_Lingerker_8688791352.pdf"]')
+    .querySelectorAll('a[data-resume-link], .footer-links-list a[href*="Saketh_Lingerker_Resume.pdf"]')
     .forEach((link) => {
       link.setAttribute('href', resumeHref);
     });

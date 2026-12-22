@@ -123,7 +123,7 @@ export function initUI() {
   // Resume Modal
   const resumeModal = document.getElementById("resume-modal");
   const resumeCloseModal = document.getElementById("close-resume-modal");
-  const resumeButtons = document.querySelectorAll('a[href*="Saketh_Lingerker_8688791352.pdf"]');
+  const resumeButtons = document.querySelectorAll('a[href*="Saketh_Lingerker_Resume.pdf"]');
 
   function isMobileDevice() {
     return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
@@ -155,7 +155,7 @@ export function initUI() {
     });
 
     document.getElementById('open-pdf-btn')?.addEventListener('click', () => {
-      window.open('assets/Saketh_Lingerker_8688791352.pdf', '_blank');
+      window.open('assets/Saketh_Lingerker_Resume.pdf', '_blank');
       resumeModal.classList.remove("open");
       document.body.style.overflow = "auto";
     });

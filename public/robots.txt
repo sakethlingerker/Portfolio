@@ -8,5 +8,5 @@ Sitemap: https://sakethlingerker.github.io/Portfolio/sitemap.xml
 Crawl-delay: 1
 
 # Disallow specific files/folders if needed
-Disallow: /assets/Saketh_Lingerker_8688791352.pdf
+Disallow: /assets/Saketh_Lingerker_Resume.pdf
 Disallow: /assets/SakethCertificate-IIIT.pdf

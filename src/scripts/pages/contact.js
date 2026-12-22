@@ -16,9 +16,9 @@ function getNormalizedBaseUrl() {
 }
 
 function resolveResumeLinks() {
-  const resumeHref = `${import.meta.env.BASE_URL}assets/Saketh_Lingerker_8688791352.pdf`;
+  const resumeHref = `${import.meta.env.BASE_URL}assets/Saketh_Lingerker_Resume.pdf`;
   document
-    .querySelectorAll('a[data-resume-link], a[href*="Saketh_Lingerker_8688791352.pdf"]')
+    .querySelectorAll('a[data-resume-link], a[href*="Saketh_Lingerker_Resume.pdf"]')
     .forEach((link) => {
       link.setAttribute("href", resumeHref);
     });

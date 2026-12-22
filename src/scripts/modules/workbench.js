@@ -132,7 +132,7 @@ function getNormalizedBaseUrl() {
 }
 
 function getResumeAssetUrl() {
-  return `${import.meta.env.BASE_URL}assets/Saketh_Lingerker_8688791352.pdf`;
+  return `${import.meta.env.BASE_URL}assets/Saketh_Lingerker_Resume.pdf`;
 }
 
 function normalizeProjectRecord(raw = {}) {
