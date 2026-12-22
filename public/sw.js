@@ -1,4 +1,4 @@
-const CACHE_NAME = "saketh-portfolio-v6";
+const CACHE_NAME = "saketh-portfolio-v7";
 
 const PRECACHE_ASSETS = [
   "./",
@@ -65,6 +65,11 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
+
+  // Bypass caching for Microsoft Clarity analytics requests
+  if (url.hostname === "clarity.ms" || url.hostname.endsWith(".clarity.ms")) {
+    return;
+  }
 
   // 1. Navigation requests (HTML pages): Network-First
   // Prevents stale HTML after new deployments while supporting offline fallback
