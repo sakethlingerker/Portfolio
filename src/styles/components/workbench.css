@@ -92,7 +92,7 @@
 .workbench-version {
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 11px;
-  color: #6E7571;
+  color: #8D9691;
 }
 
 .workbench-header-actions {
@@ -177,7 +177,7 @@
 }
 
 .workbench-search-input::placeholder {
-  color: #5E6561;
+  color: #8D9691;
 }
 
 .workbench-search-shortcut-badge {
@@ -185,7 +185,7 @@
   right: 14px;
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 11px;
-  color: #6E7571;
+  color: #8D9691;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 2px 7px;
@@ -207,7 +207,7 @@
 .workbench-try-label {
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 11.5px;
-  color: #6E7571;
+  color: #8D9691;
   flex-shrink: 0;
 }
 
@@ -281,7 +281,7 @@
 .workbench-mode-index {
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 11px;
-  color: #5E6561;
+  color: #8D9691;
 }
 
 .workbench-mode-name {
@@ -417,7 +417,7 @@
 .workbench-section-meta {
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 11px;
-  color: #6E7571;
+  color: #8D9691;
 }
 
 /* Project Match Card List */
@@ -616,7 +616,7 @@
 .workbench-quick-key {
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 10.5px;
-  color: #6E7571;
+  color: #8D9691;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.06);
   padding: 1px 6px;
@@ -652,13 +652,13 @@
 }
 
 .workbench-recent-item i {
-  color: #5E6561;
+  color: #8D9691;
 }
 
 .workbench-recent-clear-btn {
   background: transparent;
   border: none;
-  color: #6E7571;
+  color: #8D9691;
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 10.5px;
   cursor: pointer;
@@ -878,7 +878,7 @@
   gap: 14px;
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 11px;
-  color: #6E7571;
+  color: #8D9691;
 }
 
 .workbench-footer-tagline {
@@ -887,7 +887,7 @@
   gap: 6px;
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 10.5px;
-  color: #6E7571;
+  color: #8D9691;
   letter-spacing: 0.1em;
 }
 

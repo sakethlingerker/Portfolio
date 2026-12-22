@@ -113,6 +113,7 @@ const PORTFOLIO_ARCHITECTURE_ENTRY = {
 let isInitialized = false;
 let projectsMap = {};
 let projectsCache = null;
+let hasPopulatedInitialData = false;
 let projectsLoadState = 'idle'; // 'idle' | 'loading' | 'ready' | 'error'
 let projectsFetchPromise = null;
 let workbenchSessionId = null;
@@ -245,7 +246,6 @@ export async function initWorkbench() {
   workbenchSessionId = getOrCreateSessionId(WORKBENCH_AI_SESSION_KEY);
   setupWorkbenchAskUI();
   setupEventListeners();
-  populateInitialData();
   syncModeAccessibilityAttributes();
   isInitialized = true;
 }
@@ -291,8 +291,16 @@ function setupEventListeners() {
 
   mobileTrigger?.addEventListener('click', (e) => {
     e.preventDefault();
-    document.querySelector('.mobile-cinematic-menu')?.classList.remove('active');
-    document.querySelector('.mobile-cinematic-menu')?.classList.remove('open');
+    const mobileMenu = document.querySelector('.mobile-cinematic-menu');
+    const menuToggle = document.querySelector('.menu-toggle');
+    if (mobileMenu) {
+      mobileMenu.classList.remove('active', 'open');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      mobileMenu.inert = true;
+    }
+    if (menuToggle) {
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
     openWorkbench();
   });
 
@@ -688,6 +696,11 @@ export function openWorkbench(targetMode = null) {
 
   ensureWorkbenchSmoothScroll();
 
+  if (!hasPopulatedInitialData && Object.keys(projectsMap).length > 0) {
+    populateInitialData();
+    hasPopulatedInitialData = true;
+  }
+
   if (targetMode) {
     switchMode(targetMode);
   } else {
@@ -824,6 +837,7 @@ function switchMode(mode) {
 }
 
 function populateInitialData() {
+  hasPopulatedInitialData = true;
   populateArchitectureSelector();
   populateCompareSelectors();
   renderRecentSearches();
@@ -930,13 +944,13 @@ function renderSearchResults(projects, query) {
   container.innerHTML = projects
     .map((p) => {
       const tags = (p.tags || []).slice(0, 3);
-      const rawThumb = p.heroImage || 'assets/projects/enterprise_rag_agent.png';
+      const rawThumb = p.heroImage || 'assets/projects/enterprise_rag_agent.webp';
       const thumb = typeof getAssetUrl === 'function' ? getAssetUrl(rawThumb) : rawThumb;
 
       return `
         <div class="workbench-project-item" data-project-id="${escapeHtml(p.id)}" tabindex="0" role="button" aria-label="View project ${escapeHtml(p.title)}">
           <div class="workbench-project-info">
-            <img src="${thumb}" alt="" class="workbench-project-thumb" onerror="this.style.display='none'" aria-hidden="true" />
+            <img src="${thumb}" alt="" class="workbench-project-thumb" loading="lazy" decoding="async" onerror="this.style.display='none'" aria-hidden="true" />
             <div class="workbench-project-text">
               <h4 class="workbench-project-title">${escapeHtml(p.title)}</h4>
               <p class="workbench-project-sub">${escapeHtml(p.subtitle || p.overview)}</p>

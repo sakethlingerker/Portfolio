@@ -61,7 +61,7 @@
 
 .research-container .hero-title {
   font-family: var(--font-display, 'Syne', sans-serif);
-  font-size: clamp(1.65rem, 4.5vw, 3.85rem);
+  font-size: clamp(1.65rem, 3.8vw, 3.25rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -80,9 +80,19 @@
   font-family: var(--font-body, 'Inter', sans-serif);
   color: var(--text-secondary);
   font-size: clamp(1rem, 1.2vw, 1.125rem);
-  max-width: 74ch;
+  max-width: 880px;
   margin-bottom: 1.75rem;
   line-height: 1.72;
+}
+
+@media (min-width: 900px) {
+  .research-container .hero-title {
+    min-height: 115px;
+  }
+
+  .research-container .hero-lead {
+    min-height: 115px;
+  }
 }
 
 .research-container .hero-lead strong {
@@ -100,10 +110,9 @@
   border-left: 2px solid var(--accent-orange);
   padding: 1.1rem 1.25rem;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 1.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
   margin-bottom: 2rem;
 }
 

@@ -119,10 +119,13 @@ function setupMobileMenu() {
   const mobileMenu = document.querySelector(".mobile-cinematic-menu");
   if (!menuToggle || !mobileMenu) return;
 
+  mobileMenu.inert = !mobileMenu.classList.contains("open");
+
   const toggleMenu = (open) => {
     const shouldOpen = open !== undefined ? open : !mobileMenu.classList.contains("open");
     mobileMenu.classList.toggle("open", shouldOpen);
     mobileMenu.setAttribute("aria-hidden", String(!shouldOpen));
+    mobileMenu.inert = !shouldOpen;
     menuToggle.setAttribute("aria-expanded", String(shouldOpen));
     menuToggle.innerHTML = shouldOpen
       ? `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`
@@ -206,9 +209,16 @@ function setupWorkbenchTriggers() {
     mobileBtn.addEventListener("click", (e) => {
       e.preventDefault();
       const mobileMenu = document.querySelector(".mobile-cinematic-menu");
+      const menuToggle = document.querySelector(".menu-toggle");
       if (mobileMenu) {
         mobileMenu.classList.remove("open");
+        mobileMenu.setAttribute("aria-hidden", "true");
+        mobileMenu.inert = true;
         document.body.style.overflow = "";
+      }
+      if (menuToggle) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>`;
       }
       openWorkbench();
     });

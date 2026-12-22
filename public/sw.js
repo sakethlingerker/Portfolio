@@ -1,18 +1,12 @@
-const CACHE_NAME = "saketh-portfolio-v7";
+const CACHE_NAME = "saketh-portfolio-v8";
 
 const PRECACHE_ASSETS = [
   "./",
-  "./index.html",
   "./projects/",
-  "./projects/index.html",
   "./about/",
-  "./about/index.html",
   "./research/",
-  "./research/index.html",
   "./contact/",
-  "./contact/index.html",
   "./resume/",
-  "./resume/index.html",
   "./manifest.json",
   "./assets/saketh-favicon.png?v=2",
   "./assets/saketh-apple-touch-icon.png?v=2",

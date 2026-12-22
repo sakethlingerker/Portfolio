@@ -505,12 +505,25 @@ function setupMobileToggle() {
   const sidebar = document.querySelector('#finder-sidebar');
   if (!toggleBtn || !sidebar) return;
 
+  toggleBtn.setAttribute('aria-expanded', 'false');
+
+  const setSidebarOpen = (open) => {
+    sidebar.classList.toggle('mobile-open', open);
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.innerHTML = open
+      ? `<i class="fas fa-times" aria-hidden="true"></i> <span>Close</span>`
+      : `<i class="fas fa-list" aria-hidden="true"></i> <span>Projects</span>`;
+  };
+
   toggleBtn.addEventListener('click', () => {
-    sidebar.classList.toggle('mobile-open');
-    const isOpen = sidebar.classList.contains('mobile-open');
-    toggleBtn.innerHTML = isOpen
-      ? `<i class="fas fa-times"></i> <span>Close</span>`
-      : `<i class="fas fa-list"></i> <span>Projects</span>`;
+    setSidebarOpen(!sidebar.classList.contains('mobile-open'));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sidebar.classList.contains('mobile-open')) {
+      setSidebarOpen(false);
+      toggleBtn.focus();
+    }
   });
 }
 
@@ -521,9 +534,12 @@ function setupImageLightbox() {
 
   if (!lightbox) return;
 
+  lightbox.inert = !lightbox.classList.contains('active');
+
   const closeLightbox = () => {
     lightbox.classList.remove('active');
     lightbox.setAttribute('aria-hidden', 'true');
+    lightbox.inert = true;
     document.body.classList.remove('finder-lightbox-open');
   };
 
@@ -558,7 +574,9 @@ function openImageLightbox(imgSrc, title) {
 
   lightbox.classList.add('active');
   lightbox.setAttribute('aria-hidden', 'false');
+  lightbox.inert = false;
   document.body.classList.add('finder-lightbox-open');
+  document.querySelector('#finder-lightbox-close')?.focus();
 }
 
 function setupStudioToggle() {
@@ -1049,7 +1067,7 @@ function renderProjectDetail(id) {
   const workspaceContainer = document.querySelector('#finder-detail-container');
   if (!workspaceContainer) return;
 
-  const heroImg = getAssetUrl(p.heroImage || 'assets/projects/enterprise_rag_agent.png');
+  const heroImg = getAssetUrl(p.heroImage || 'assets/projects/enterprise_rag_agent.webp');
 
   // Dark obsidian-orange monochrome-icon Tech Stack pills (preserves techStackDetailed data)
   const techItems = p.techStackDetailed && p.techStackDetailed.length

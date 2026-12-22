@@ -685,7 +685,8 @@ body.light-mode .finder-count {
 
 .finder-cat-btn.active .finder-count {
   background: var(--accent);
-  color: #ffffff;
+  color: #090c0b;
+  font-weight: 700;
   border-color: var(--accent);
 }
 
@@ -2166,12 +2167,14 @@ body.light-mode .finder-tag-pill {
   justify-content: center;
   padding: 24px;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
 .finder-lightbox.active {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
 }
 
@@ -2298,11 +2301,13 @@ body.finder-lightbox-open {
   }
 
   .finder-mobile-toggle {
-    display: inline-flex;
+    display: inline-flex !important;
+    visibility: visible;
     flex-shrink: 0;
-    padding: 3px 7px;
-    font-size: 0.68rem;
-    gap: 4px;
+    min-height: 36px;
+    padding: 5px 10px;
+    font-size: 0.72rem;
+    gap: 5px;
     white-space: nowrap;
   }
 

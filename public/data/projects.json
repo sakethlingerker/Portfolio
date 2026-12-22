@@ -2,7 +2,7 @@
   "enterprise_rag": {
     "id": "enterprise_rag",
     "title": "Enterprise-Ready RAG Agent",
-    "subtitle": "Turns dense multi-page PDFs and arXiv papers into citation-grounded answers with page-level source traceability (reported <5 sec via Groq).",
+    "subtitle": "Turns multi-page PDFs and arXiv papers into answers with page-level source citations using FAISS and Groq.",
     "category": "ai-ml",
     "isFeatured": true,
     "tags": [
@@ -11,22 +11,22 @@
       "GenAI",
       "NLP"
     ],
-    "heroImage": "assets/projects/enterprise_rag_agent.png",
+    "heroImage": "assets/projects/enterprise_rag_agent.webp",
     "matchmakerKey": "genai_rag",
     "links": {
       "github": "https://github.com/sakethlingerker/Enterprise-Ready-RAG-Agent",
       "demo": "https://enterprise-ready-rag-agent.streamlit.app/"
     },
-    "overview": "I built a RAG document assistant that lets users upload PDFs or pull arXiv papers and ask questions in plain English. It splits documents with table-to-Markdown restoration, indexes chunks in FAISS and ChromaDB, and answers via Groq Llama 3.3 70B or Gemini with page-level source citations.",
+    "overview": "I built a RAG document assistant in Streamlit that lets users upload PDFs or pull arXiv papers and ask questions in plain English. It extracts text and Markdown tables via PyMuPDF, applies custom Python parent-child recursive chunking, embeds chunks with Sentence-Transformers (all-MiniLM-L6-v2) in FAISS, and answers via Groq (Llama 3.1 / Llama 3.3 70B) with page-level source snippets.",
     "problem": "Long PDFs are hard to search by keyword alone, and standalone LLMs invent details when they lack grounded document context.",
-    "solution": "I paired FAISS and ChromaDB vector search with Groq Llama 3.3 70B and Google Gemini, using recursive chunking and page metadata so every answer links back to the exact source pages.",
+    "solution": "I paired Sentence-Transformers (all-MiniLM-L6-v2) and FAISS L2 vector search with parent-child recursive chunking and Groq LLM inference, attaching page metadata so answers display source snippets.",
     "architecture": [
       "PDF Upload & PyMuPDF Ingestion",
-      "Table-to-Markdown & Recursive Semantic Chunking",
-      "FAISS / ChromaDB Vector Indexing",
-      "Similarity Retriever & Context Injector",
-      "Groq Llama 3.3 70B LLM Generator",
-      "Grounded Output with Citation Verification"
+      "Table-to-Markdown & Parent-Child Recursive Chunking",
+      "Sentence-Transformers & FAISS Vector Indexing",
+      "Similarity Retriever & Table/Figure Keyword Boost",
+      "Groq API (Llama 3.1 / 3.3 70B) Generator",
+      "Streamlit UI with Page-Level Source Snippets"
     ],
     "architectureStages": [
       {
@@ -38,49 +38,49 @@
           "Python"
         ],
         "inputs": "Raw PDF binary / multi-page documents (user upload or arXiv fetch)",
-        "outputs": "Extracted text streams, restored Markdown tables, source metadata",
-        "responsibility": "Extract document text with table-to-Markdown restoration and attach page numbers for traceability.",
-        "engineeringDecision": "Chose PyMuPDF for fast C++ based extraction over PDFMiner; restored tables into Markdown syntax to preserve structured tabular relationships."
+        "outputs": "Extracted text blocks, restored Markdown tables, page & section metadata",
+        "responsibility": "Extract document text and tables with PyMuPDF and attach page numbers and section tags for traceability.",
+        "engineeringDecision": "Used PyMuPDF block extraction plus page.find_tables() to append Markdown-formatted tables to page text."
       },
       {
         "stageNumber": 2,
-        "name": "Recursive Semantic Chunking",
+        "name": "Parent-Child Recursive Chunking",
         "category": "PROCESSING",
         "tech": [
-          "LangChain",
-          "RecursiveCharacterTextSplitter"
+          "Python",
+          "Recursive Splitter"
         ],
-        "inputs": "Parsed Markdown text streams and document metadata",
-        "outputs": "Overlapping semantic chunks (~200–500 tokens) with attached page metadata",
-        "responsibility": "Split long documents into coherent semantic chunks while preserving paragraph boundaries and sentence continuity.",
-        "engineeringDecision": "Implemented recursive character splitting with 10-15% chunk overlap instead of fixed-length token splitting to prevent truncating context mid-sentence."
+        "inputs": "Parsed Markdown text streams and page metadata",
+        "outputs": "Small child chunks (300 chars) linked to parent chunks (1200 chars) with page metadata",
+        "responsibility": "Split long documents into fine-grained child chunks for embedding search while retaining broader parent chunks for LLM context.",
+        "engineeringDecision": "Implemented custom Python recursive splitting with parent (1200-char) and child (300-char) chunks instead of external framework wrappers."
       },
       {
         "stageNumber": 3,
-        "name": "Dual Vector Indexing",
+        "name": "FAISS Vector Indexing",
         "category": "EMBEDDING & STORAGE",
         "tech": [
           "FAISS",
-          "ChromaDB",
-          "Dense Embeddings"
+          "Sentence-Transformers"
         ],
-        "inputs": "Semantic text chunks and source metadata dictionaries",
-        "outputs": "Dense vector index (FAISS index file & ChromaDB collection)",
-        "responsibility": "Generate vector embeddings and index high-dimensional vectors for ultra-low latency similarity queries.",
-        "engineeringDecision": "Engineered a dual vector store strategy: in-memory FAISS index for low-latency vector retrieval alongside ChromaDB for persistent document collections."
+        "inputs": "Child text chunks and parent metadata dictionaries",
+        "outputs": "In-memory FAISS IndexFlatL2 vector index",
+        "responsibility": "Encode child chunks with all-MiniLM-L6-v2 and index vectors in FAISS for similarity retrieval.",
+        "engineeringDecision": "Built an in-memory FAISS IndexFlatL2 index over Sentence-Transformers embeddings for fast session-scoped retrieval without database setup."
       },
       {
         "stageNumber": 4,
-        "name": "Similarity Retrieval & Context Injection",
+        "name": "Similarity Retrieval & Keyword Boost",
         "category": "RETRIEVAL",
         "tech": [
-          "Cosine Similarity",
-          "Intent Detection Router"
+          "FAISS L2",
+          "Regex Boosting",
+          "arXiv API"
         ],
-        "inputs": "Natural-language query and conversation history",
-        "outputs": "Top-K most relevant document chunks + injected structured prompt",
-        "responsibility": "Query the vector index for top-K semantic chunks and direct queries via an intent router (document Q&A vs. arXiv research agent).",
-        "engineeringDecision": "Integrated an intent router to branch between local document Q&A and arXiv paper discovery; injected structured context prompts to constrain model knowledge."
+        "inputs": "Natural-language query and FAISS index",
+        "outputs": "Top-K (6) deduplicated parent chunks + optional arXiv paper fetch",
+        "responsibility": "Retrieve top-K semantic chunks, prioritize explicit Table/Figure matches via regex, and route paper-search queries to arXiv.",
+        "engineeringDecision": "Added regex prioritization for explicit Table/Figure references and parent-ID deduplication before context assembly."
       },
       {
         "stageNumber": 5,
@@ -88,40 +88,39 @@
         "category": "INTELLIGENCE",
         "tech": [
           "Groq API",
-          "Llama 3.3 70B",
-          "Google Gemini"
+          "Llama 3.1 / 3.3 70B"
         ],
-        "inputs": "Injected context prompt + user question + conversation memory",
-        "outputs": "Raw generated response strictly grounded in context chunks",
-        "responsibility": "Synthesize natural language answers grounded strictly in retrieved chunks to reduce hallucinated claims via page-level citation grounding.",
-        "engineeringDecision": "Designed a hot-swappable client abstraction supporting Llama 3.3 (70B) via Groq API (reported <5 sec query latency), with fallback to Google Gemini."
+        "inputs": "Capped context (12,000 chars) + recent chat history + user question",
+        "outputs": "Synthesized technical response grounded in retrieved chunks",
+        "responsibility": "Generate concise answers from retrieved parent chunks and recent conversation turns using Groq-hosted Llama models.",
+        "engineeringDecision": "Used Groq chat completions with model selection across Llama 3.1 and Llama 3.3 70B variants."
       },
       {
         "stageNumber": 6,
-        "name": "Grounded Output & Citation Verification",
-        "category": "VERIFICATION & UI",
+        "name": "Source Snippet Rendering UI",
+        "category": "UI & CITATIONS",
         "tech": [
           "Streamlit",
-          "Source Metadata Traceability"
+          "Page Metadata"
         ],
-        "inputs": "Generated response and retrieved chunk source metadata",
-        "outputs": "Formatted answer with expandable page-level citations and verified sources",
-        "responsibility": "Validate synthesized facts against source chunks and render page-referenced citations in the Streamlit UI.",
-        "engineeringDecision": "Enforced citation verification where every answer is paired with page and section references (reported ~80% reduction in hallucinated responses)."
+        "inputs": "Generated answer and retrieved chunk metadata",
+        "outputs": "Formatted answer with expandable page-level source snippets",
+        "responsibility": "Render answers alongside the retrieved page numbers, sections, and matching text snippets in Streamlit.",
+        "engineeringDecision": "Displayed retrieved child snippets and page numbers directly beneath each response for manual inspection."
       }
     ],
     "engineeringDecisions": [
-      "Ingestion Pipeline: Used PyMuPDF-based PDF extraction with table-to-Markdown restoration and recursive semantic chunking to preserve paragraph meaning.",
-      "Vector Indexing: Embeddings stored in FAISS and ChromaDB for low-latency similarity search retrieving top-K relevant chunks.",
-      "Multi-Model Support: Hot-swappable between Llama 3.1, Llama 3.3 (70B), and Gemini via Groq API client layer.",
-      "Agentic Workflow: Intent detection router directs queries to document Q&A or automated arXiv paper discovery."
+      "Ingestion Pipeline: PyMuPDF block extraction with table-to-Markdown restoration and custom parent-child recursive chunking (1200/300 chars).",
+      "Vector Indexing: Dense embeddings from Sentence-Transformers (all-MiniLM-L6-v2) indexed in FAISS IndexFlatL2.",
+      "Multi-Model Support: Model switcher over Groq API supporting Llama 3.1 and Llama 3.3 (70B).",
+      "Agentic Workflow: Intent detection routes paper discovery queries to the arXiv search and PDF download pipeline."
     ],
     "keyFeatures": [
-      "PDF upload & real-time arXiv research paper integration",
-      "Advanced semantic text chunking with table-to-Markdown restoration",
-      "Dual vector database (FAISS & ChromaDB)",
-      "LLM-powered answers with page-level source citations",
-      "Multi-turn context-aware chat history & agent routing"
+      "PDF upload & arXiv research paper search/download",
+      "Parent-child recursive chunking with PyMuPDF table-to-Markdown extraction",
+      "Sentence-Transformers + FAISS IndexFlatL2 vector retrieval",
+      "Groq-hosted Llama 3.1 & Llama 3.3 70B inference",
+      "Page-level source snippets & multi-turn chat history"
     ],
     "techStackDetailed": [
       {
@@ -129,16 +128,8 @@
         "badge": "https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white"
       },
       {
-        "name": "LangChain",
-        "badge": "https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white"
-      },
-      {
         "name": "FAISS",
         "badge": "https://img.shields.io/badge/FAISS-4285F4?style=flat-square&logo=meta&logoColor=white"
-      },
-      {
-        "name": "Google Gemini",
-        "badge": "https://img.shields.io/badge/Google_Gemini-8E75B2?style=flat-square&logo=google&logoColor=white"
       },
       {
         "name": "Streamlit",
@@ -149,10 +140,6 @@
         "badge": "https://img.shields.io/badge/PyMuPDF-3776AB?style=flat-square&logo=python&logoColor=white"
       },
       {
-        "name": "ChromaDB",
-        "badge": "https://img.shields.io/badge/ChromaDB-7C3AED?style=flat-square&logo=database&logoColor=white"
-      },
-      {
         "name": "Groq API",
         "badge": "https://img.shields.io/badge/Groq_API-F05032?style=flat-square&logo=fastapi&logoColor=white"
       }
@@ -160,16 +147,16 @@
     "challenges": "Handling large PDF extractions with complex tabular figures and preventing context dilution when synthesizing answers across multi-page papers.",
     "quantifiableImpact": [
       {
-        "value": "~80%",
-        "label": "Reported hallucination reduction"
+        "value": "300 / 1200",
+        "label": "Child / parent char chunking"
       },
       {
-        "value": "<5 sec",
-        "label": "Avg. query latency via Groq"
+        "value": "Top-6",
+        "label": "FAISS IndexFlatL2 retrieval"
       },
       {
         "value": "Page-Level",
-        "label": "Source citation traceability"
+        "label": "Source snippet traceability"
       }
     ],
     "lessonsLearned": "Chunk overlap strategy and metadata-aware retrieval matter far more for RAG accuracy than prompt engineering alone.",
@@ -191,7 +178,7 @@
       "Docker",
       "CI/CD"
     ],
-    "heroImage": "assets/projects/mlops_pipeline.png",
+    "heroImage": "assets/projects/mlops_pipeline.webp",
     "matchmakerKey": "engineering_cloud",
     "links": {
       "github": "https://github.com/sakethlingerker/MLOPS-Project"
@@ -362,30 +349,30 @@
       "Flask",
       "NLP"
     ],
-    "heroImage": "assets/projects/smart_feedback_system.png",
+    "heroImage": "assets/projects/smart_feedback_system.webp",
     "matchmakerKey": "engineering_backend",
     "links": {
       "github": "https://github.com/sakethlingerker/Smart-Feedback-Collection-and-Analysis-System"
     },
-    "overview": "I built a Flask and SQLAlchemy/SQLite feedback platform with JWT and bcrypt role-based access (Guest, User, Admin). Submissions run through NLTK VADER, TextBlob, and rule-based fallbacks for sentiment, 6-emotion detection, and topic extraction, updating an 8-chart Chart.js dashboard every 30 seconds with CSV, PDF, and JSON exports.",
+    "overview": "I built a Flask and SQLAlchemy/SQLite feedback platform with PyJWT and Werkzeug password hashing role-based access (Guest, User, Admin). Submissions run through sequential sentiment analysis in sentiment_analysis.py (NLTK VADER with fallback to TextBlob and custom rules), emotion and topic extraction, updating an 8-chart Chart.js dashboard every 30 seconds with CSV, PDF, and JSON exports.",
     "problem": "Raw user feedback is hard to triage at scale without structured storage, role-based access, and automated sentiment and topic breakdowns.",
-    "solution": "I built a Flask REST API backed by SQLite, JWT + bcrypt RBAC, and a layered VADER/TextBlob/rule-based NLP pipeline feeding an auto-refreshing Chart.js and WordCloud dashboard.",
+    "solution": "I built a Flask REST API backed by SQLite, PyJWT + Werkzeug RBAC, and a sequential VADER -> TextBlob -> custom rules NLP pipeline in sentiment_analysis.py feeding an auto-refreshing Chart.js and WordCloud dashboard.",
     "architecture": [
       "Client Feedback Web Interface (HTML5/CSS3/JS)",
       "Flask REST API & SQLAlchemy/SQLite Layer",
-      "JWT & bcrypt RBAC (Guest / User / Admin)",
-      "Multi-Engine NLP (NLTK VADER, TextBlob, Custom Rules)",
+      "PyJWT & Werkzeug RBAC (Guest / User / Admin)",
+      "Sequential NLP Pipeline in sentiment_analysis.py (VADER -> TextBlob -> Rules)",
       "8-Chart Chart.js & WordCloud Auto-Refresh Dashboard"
     ],
     "engineeringDecisions": [
-      "Backend & Persistence: Python/Flask REST architecture backed by SQLAlchemy and SQLite for structured feedback storage (~450 ms avg API response time).",
-      "Multi-Engine NLP Pipeline: Combined NLTK VADER, TextBlob, and Custom Rules keyword fallback with 6-emotion detection (Joy, Trust, Fear, Surprise, Sadness, Anger) and topic extraction.",
-      "Security & RBAC: Implemented stateless JWT tokens with bcrypt password hashing enforcing Guest, User, and Admin roles.",
+      "Backend & Persistence: Python/Flask REST architecture backed by SQLAlchemy and SQLite for structured feedback storage.",
+      "Sequential NLP Pipeline (sentiment_analysis.py): Runs NLTK VADER as primary analyzer, falling back sequentially to TextBlob and custom rule-based keyword scoring alongside emotion detection and topic extraction.",
+      "Security & RBAC: Implemented stateless PyJWT tokens with Werkzeug password hashing enforcing Guest, User, and Admin roles.",
       "Visualization & Exports: Built a 30-second auto-refresh Chart.js dashboard (8 chart types) and WordCloud visuals with CSV, PDF, and JSON report exports."
     ],
     "keyFeatures": [
-      "JWT + bcrypt RBAC across Guest, User, and Admin roles",
-      "Multi-engine NLP (NLTK VADER, TextBlob, Custom Rules fallback)",
+      "PyJWT + Werkzeug RBAC across Guest, User, and Admin roles",
+      "Sequential NLP fallback in sentiment_analysis.py (NLTK VADER -> TextBlob -> Custom Rules)",
       "6-emotion detection & automated topic extraction",
       "8 interactive Chart.js charts with 30s auto-refresh & WordCloud",
       "CSV, PDF, and JSON analytics report exports"
@@ -410,10 +397,6 @@
       {
         "name": "JWT",
         "badge": "https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white"
-      },
-      {
-        "name": "bcrypt",
-        "badge": "https://img.shields.io/badge/bcrypt-2F363D?style=flat-square&logo=letsencrypt&logoColor=white"
       },
       {
         "name": "NLTK VADER",
@@ -447,16 +430,16 @@
     "challenges": "Maintaining consistent sentiment classification across informal feedback while keeping SQLite queries and dashboard refreshes responsive.",
     "quantifiableImpact": [
       {
-        "value": "92.3%",
-        "label": "Reported sentiment accuracy"
-      },
-      {
-        "value": "~450 ms",
-        "label": "Avg. API response time"
+        "value": "3-Tier",
+        "label": "Sequential VADER -> TextBlob -> Rules"
       },
       {
         "value": "8 Charts",
-        "label": "6 emotions, 30s refresh & exports"
+        "label": "30s auto-refresh dashboard"
+      },
+      {
+        "value": "CSV/PDF/JSON",
+        "label": "Automated report exports"
       }
     ],
     "lessonsLearned": "Combining lexicon-based scoring (NLTK VADER) with TextBlob and deterministic keyword fallback balances interpretability and reliable classification.",
@@ -497,21 +480,21 @@
       },
       {
         "stageNumber": 3,
-        "name": "JWT Security & bcrypt RBAC Layer",
+        "name": "PyJWT Security & Werkzeug RBAC Layer",
         "category": "SECURITY",
         "tech": [
-          "JWT",
-          "bcrypt",
+          "PyJWT",
+          "Werkzeug",
           "Python"
         ],
         "inputs": "User credentials and Authorization Bearer tokens",
         "outputs": "Verified Guest, User, or Admin role context",
         "responsibility": "Enforces three-tier role-based access control (Guest, User, Admin) across submission and analytics endpoints.",
-        "engineeringDecision": "Combined bcrypt password hashing with stateless JWT tokens to protect Admin analytics and export routes."
+        "engineeringDecision": "Combined Werkzeug password hashing with stateless PyJWT tokens to protect Admin analytics and export routes."
       },
       {
         "stageNumber": 4,
-        "name": "Multi-Engine Sentiment & Emotion Pipeline",
+        "name": "Sequential Sentiment & Emotion Pipeline",
         "category": "NLP PIPELINE",
         "tech": [
           "NLTK VADER",
@@ -520,8 +503,8 @@
         ],
         "inputs": "Raw feedback text strings",
         "outputs": "Sentiment polarity (positive/negative/neutral), 6 emotion scores, and extracted topics",
-        "responsibility": "Runs NLTK VADER, TextBlob, and Custom Rules keyword fallback alongside Joy/Trust/Fear/Surprise/Sadness/Anger emotion detection and topic extraction.",
-        "engineeringDecision": "Layered NLTK VADER and TextBlob with a Custom Rules keyword fallback (92.3% reported sentiment accuracy)."
+        "responsibility": "Runs sequential sentiment fallback in sentiment_analysis.py (NLTK VADER -> TextBlob -> Custom Rules) alongside 6-emotion detection and topic extraction.",
+        "engineeringDecision": "Implemented sequential fallback from NLTK VADER to TextBlob and keyword rules inside sentiment_analysis.py."
       },
       {
         "stageNumber": 5,
@@ -556,7 +539,7 @@
   "ats_resume": {
     "id": "ats_resume",
     "title": "ATS Resume Expert Pro",
-    "subtitle": "Scores digital PDF resumes against target job descriptions and surfaces missing skills and bullet-level edits (estimated 40% shortlisting improvement).",
+    "subtitle": "Renders uploaded PDF resumes to JPEG via PyMuPDF and prompts Google Gemini Flash for ATS match feedback.",
     "category": "ai-ml",
     "isFeatured": true,
     "tags": [
@@ -565,34 +548,33 @@
       "Streamlit",
       "NLP"
     ],
-    "heroImage": "assets/projects/ats_resume_expert.png",
+    "heroImage": "assets/projects/ats_resume_expert.webp",
     "matchmakerKey": "genai_resume",
     "links": {
       "github": "https://github.com/sakethlingerker/Resume-Tracking",
       "demo": "https://resume-tracking-sakethlingerker.streamlit.app/"
     },
-    "overview": "I built a Streamlit app that extracts text from digital PDF resumes with PyMuPDF, compares skills against a target job description, and uses Google Gemini Flash to return an ATS match score, missing keywords, and specific bullet-point edits.",
+    "overview": "I built a Streamlit app that renders uploaded PDF resume pages to JPEG images via PyMuPDF (fitz) with @st.cache_data caching and sends the first page alongside a target job description to Google Gemini Flash (models/gemini-flash-latest) for ATS compatibility scoring and revision feedback.",
     "problem": "Applicants often get filtered out by ATS screens because of missing role keywords or unclear alignment with the job description.",
-    "solution": "I combined PyMuPDF text extraction with keyword gap matching and structured Gemini Flash prompts to produce section-by-section feedback.",
+    "solution": "I combined cached PyMuPDF JPEG page rendering with structured Google Gemini Flash multimodal prompts to produce ATS match feedback.",
     "architecture": [
-      "PDF Resume Ingestion & PyMuPDF Parsing",
-      "Job Description Text & Keyword Extraction",
-      "Structured LLM Prompt Engineering",
-      "Google Gemini Flash Semantic API Evaluation",
-      "Streamlit Real-Time ATS Score & Gap Report UI"
+      "PDF Resume Upload & Cached PyMuPDF Rendering (@st.cache_data)",
+      "Job Description Input Capture",
+      "Structured Gemini Multimodal Prompt Assembly",
+      "Google Gemini Flash (models/gemini-flash-latest) Evaluation",
+      "Streamlit ATS Match Score & Feedback UI"
     ],
     "engineeringDecisions": [
-      "PDF Parsing: PyMuPDF-based resume extraction pipeline handling diverse PDF formats with structure preservation.",
-      "LLM Integration: Google Gemini Flash API for semantic resume evaluation and structured HR-expert feedback.",
-      "Keyword Analysis: Automated comparison of resume content against job description keywords identifying missing skills.",
-      "Deployment: Production deployment on Streamlit Cloud with environment-based API key management."
+      "PDF Processing: Cached PyMuPDF (fitz) rendering converts up to 3 PDF pages to JPEG bytes via get_pixmap(), passing page 1 (pdf_content[0]) to Gemini.",
+      "LLM Integration: Cached Google Gemini Flash (models/gemini-flash-latest) calls with retry handling for structured ATS feedback.",
+      "Deployment: Streamlit web app reading GOOGLE_API_KEY from Streamlit secrets or environment variables."
     ],
     "keyFeatures": [
-      "PyMuPDF PDF resume parsing & keyword matching",
-      "Automated job description compatibility scoring",
-      "Detailed missing skills & strengths analysis",
-      "Instant AI optimization recommendations",
-      "Streamlit UI with custom CSS styling and real-time scoring"
+      "PyMuPDF (fitz) JPEG page rendering with @st.cache_data",
+      "Job description compatibility prompting via Gemini Flash",
+      "Missing skills & strength feedback generation",
+      "Retry-wrapped Gemini API response caching",
+      "Streamlit UI with custom CSS styling"
     ],
     "techStackDetailed": [
       {
@@ -615,12 +597,12 @@
     "challenges": "Handling diverse PDF formatting styles without losing key header metadata or section context.",
     "quantifiableImpact": [
       {
-        "value": "40%",
-        "label": "Estimated shortlisting improvement"
+        "value": "PyMuPDF",
+        "label": "Cached JPEG page rendering"
       },
       {
-        "value": "500+",
-        "label": "Resumes analyzed (reported)"
+        "value": "Gemini Flash",
+        "label": "Multimodal page-1 evaluation"
       }
     ],
     "lessonsLearned": "Understood the nuances of prompt engineering for strict structured JSON output evaluation.",
@@ -632,88 +614,76 @@
     "architectureStages": [
       {
         "stageNumber": 1,
-        "name": "Digital PDF Resume Extraction",
+        "name": "Cached PyMuPDF JPEG Rendering",
         "category": "INGESTION",
         "tech": [
           "PyMuPDF (fitz)",
+          "Streamlit @st.cache_data",
           "Python"
         ],
-        "inputs": "User-uploaded digital PDF resume file",
-        "outputs": "Extracted plain-text stream preserving structural hierarchy",
-        "responsibility": "Extracts clean plain text from digital PDF resumes using PyMuPDF (fitz); scanned-PDF OCR is not included.",
-        "engineeringDecision": "Chose PyMuPDF (fitz) for fast digital PDF extraction without OCR overhead or Stage 01 API caching."
+        "inputs": "User-uploaded PDF resume file",
+        "outputs": "Base64-encoded JPEG page image payloads (first 3 pages rendered; page 1 forwarded)",
+        "responsibility": "Renders uploaded PDF pages to JPEG images using PyMuPDF get_pixmap() inside @st.cache_data(input_pdf_setup).",
+        "engineeringDecision": "Used PyMuPDF pixmap rendering to pass visual layout directly to Gemini multimodal input without running separate OCR."
       },
       {
         "stageNumber": 2,
-        "name": "Job Description Analysis & Target Extraction",
-        "category": "PARSING",
+        "name": "Job Description Input Capture",
+        "category": "INPUT",
         "tech": [
-          "Python",
-          "Text Processing"
+          "Streamlit",
+          "Python"
         ],
-        "inputs": "Target job description text and role requirements",
-        "outputs": "Extracted technical requirements, required skills, and qualification vectors",
-        "responsibility": "Identifies core competencies, mandatory tools, and domain keywords.",
-        "engineeringDecision": "Implemented structured keyword extraction to establish the target profile baseline for subsequent comparison."
+        "inputs": "Pasted target job description text",
+        "outputs": "Conditioned job description text input",
+        "responsibility": "Captures target role requirements for multimodal comparison against the rendered resume page.",
+        "engineeringDecision": "Paired raw job description text directly with the rendered resume image inside the Gemini prompt."
       },
       {
         "stageNumber": 3,
-        "name": "Semantic Keyword Gap Analysis",
-        "category": "NLP MATCHING",
-        "tech": [
-          "NLP Matcher",
-          "Python"
-        ],
-        "inputs": "Parsed resume text stream and job requirement keywords",
-        "outputs": "Matched skill frequencies, missing keywords list, and alignment ratio",
-        "responsibility": "Performs bidirectional token and n-gram comparison to pinpoint missing ATS qualifications.",
-        "engineeringDecision": "Employed fuzzy token matching to recognize synonymous technical terms (e.g., AWS vs. Amazon Web Services) without penalty."
-      },
-      {
-        "stageNumber": 4,
-        "name": "Structured Prompt Formulation",
+        "name": "Structured Multimodal Prompting",
         "category": "PROMPT ENGINEERING",
         "tech": [
           "Prompt Templates",
           "Python"
         ],
-        "inputs": "Resume text, job description, and matched keyword vectors",
-        "outputs": "Injected context prompt conditioned for HR recruiter role",
-        "responsibility": "Packages resume data and job requirements into specialized ATS evaluation prompts.",
-        "engineeringDecision": "Engineered strict persona prompting instructing Gemini Flash to evaluate formatting, measurable impact, and skill alignment."
+        "inputs": "Job description text + page-1 JPEG resume payload",
+        "outputs": "Multimodal prompt payload for Gemini Flash",
+        "responsibility": "Formats analysis mode prompts (Quick Scan, Detailed Analysis, Improvement) for Gemini.",
+        "engineeringDecision": "Used mode-specific HR evaluator prompts to structure match percentage, missing keywords, and improvement suggestions."
+      },
+      {
+        "stageNumber": 4,
+        "name": "Gemini Flash Multimodal Evaluation",
+        "category": "INTELLIGENCE",
+        "tech": [
+          "Google Gemini Flash",
+          "google-generativeai"
+        ],
+        "inputs": "Conditioned multimodal prompt + pdf_content[0]",
+        "outputs": "Generated ATS score estimate, strengths, and gap commentary",
+        "responsibility": "Invokes models/gemini-flash-latest with @st.cache_data and up to 3 retry attempts.",
+        "engineeringDecision": "Wrapped generate_content() with retry backoff and Streamlit caching to handle transient API errors."
       },
       {
         "stageNumber": 5,
-        "name": "LLM Semantic Evaluation & Scoring",
-        "category": "INTELLIGENCE",
-        "tech": [
-          "Google Gemini Flash API",
-          "GenAI"
-        ],
-        "inputs": "Conditioned evaluation prompt",
-        "outputs": "Comprehensive ATS compatibility score (0-100%) and section-by-section breakdown",
-        "responsibility": "Generates high-level qualitative and quantitative evaluation of resume strength.",
-        "engineeringDecision": "Selected Google Gemini Flash for low-latency structured JSON evaluation generation."
-      },
-      {
-        "stageNumber": 6,
-        "name": "Interactive Report & Improvement Engine",
+        "name": "Interactive Streamlit Feedback UI",
         "category": "UI & FEEDBACK",
         "tech": [
           "Streamlit Cloud",
           "Custom CSS"
         ],
-        "inputs": "ATS score, gap analysis, and Gemini recommendation vectors",
-        "outputs": "Visual match gauge, missing keywords badges, and copy-paste bullet suggestions",
-        "responsibility": "Presents actionable resume optimization insights, missing-skill diagnostics, and copy-ready bullet suggestions (estimated 40% shortlisting improvement).",
-        "engineeringDecision": "Styled Streamlit with custom CSS cards to highlight high-priority recommendations before minor cosmetic fixes."
+        "inputs": "Gemini evaluation response",
+        "outputs": "Rendered ATS analysis cards inside Streamlit",
+        "responsibility": "Displays structured Gemini feedback in the Streamlit interface.",
+        "engineeringDecision": "Styled Streamlit output panels with custom CSS cards for readability."
       }
     ]
   },
   "crop_yield": {
     "id": "crop_yield",
     "title": "Crop Recommendation System",
-    "subtitle": "Classifies 22 crop classes (97% reported model accuracy) from 7 soil nutrient and climate inputs via a TensorFlow/Keras Flask /predict API.",
+    "subtitle": "Classifies 22 crop classes (94.85% notebook test accuracy) from 7 soil and climate inputs via a Keras MLP and Flask /predict endpoint.",
     "category": "ai-ml",
     "isFeatured": false,
     "tags": [
@@ -722,32 +692,31 @@
       "Keras",
       "Python"
     ],
-    "heroImage": "assets/projects/crop_yield_prediction.png",
+    "heroImage": "assets/projects/crop_yield_prediction.webp",
     "matchmakerKey": "ml_data_agriculture",
     "links": {
       "github": "https://github.com/sakethlingerker/Minor-Project"
     },
-    "overview": "A TensorFlow/Keras neural network model (Minor-Project repo, titled Crop Yield Prediction Model in its README) that classifies 22 crop classes (97% reported model accuracy) from 7 normalized soil and climate inputs (N, P, K, temperature, humidity, soil pH, rainfall), served through a Flask /predict REST endpoint.",
+    "overview": "A TensorFlow/Keras neural network model (Minor-Project repo, titled Crop Yield Prediction Model in its README) that classifies 22 crop classes from 7 soil and climate inputs (N, P, K, temperature, humidity, soil pH, rainfall), reaching 0.9485 (94.85%) test accuracy in the training notebook (where StandardScaler was fit separately while the exported model trained on unscaled features) and served via a Flask /predict endpoint.",
     "problem": "Selecting suitable crops under varying soil nutrient profiles and regional weather conditions requires multi-variable classification rather than manual guesswork.",
-    "solution": "Engineered a TensorFlow/Keras neural network normalized with Scikit-Learn MinMaxScaler and exposed via a Flask /predict REST endpoint to classify 22 crop classes from 7 soil and climate inputs.",
+    "solution": "Trained a 3-layer TensorFlow/Keras neural network on 2,200 Crop_recommendation.csv records (0.9485 unscaled test accuracy) and exposed a Flask /predict endpoint.",
     "architecture": [
-      "Agricultural Dataset Cleaning & Preprocessing",
-      "MinMaxScaler Feature Normalization (7 Inputs)",
-      "TensorFlow / Keras 22-Class Neural Network",
-      "Flask /predict REST API Endpoint",
-      "Crop Recommendation Web Interface"
+      "Agricultural Dataset Ingestion (Crop_recommendation.csv, 2,200 rows)",
+      "Train/Test Split (70/30) & StandardScaler Exploration",
+      "TensorFlow / Keras 22-Class Neural Network (0.9485 test accuracy)",
+      "Serialized model.pkl Artifact",
+      "Flask /predict Endpoint & Web Form"
     ],
     "engineeringDecisions": [
-      "Model: TensorFlow/Keras neural network performing 22-class crop classification/recommendation from 7 soil and climate features (N, P, K, temperature, humidity, soil pH, rainfall).",
-      "Preprocessing: Normalized disparate input scales (soil pH vs. rainfall) using Scikit-Learn MinMaxScaler fit on training folds.",
-      "Deployment: Exposed a Flask REST /predict endpoint with HTML5/CSS3/JavaScript client interface for real-time crop classification."
+      "Model: TensorFlow/Keras Sequential MLP (256 -> 128 -> 22 softmax) performing 22-class crop classification from 7 soil/climate features.",
+      "Notebook Evaluation: Achieved 0.9584 train / 0.9485 test accuracy on unscaled 70/30 splits (StandardScaler was fit in an earlier cell but not applied to the exported model).",
+      "Deployment: Exposed a Flask /predict endpoint loading model.pkl with an HTML form interface."
     ],
     "keyFeatures": [
       "22-class TensorFlow/Keras crop classification model",
       "7 soil & climate inputs (N, P, K, temp, humidity, pH, rainfall)",
-      "97% reported model accuracy",
-      "Scikit-Learn MinMaxScaler feature normalization",
-      "Flask /predict REST endpoint & web UI"
+      "94.85% notebook test accuracy (0.9485)",
+      "Flask /predict endpoint & web UI"
     ],
     "techStackDetailed": [
       {
@@ -778,19 +747,19 @@
     "challenges": "Scaling heterogeneous soil nutrient and climate units (such as pH vs. rainfall) consistently across training and Flask inference.",
     "quantifiableImpact": [
       {
-        "value": "97%",
-        "label": "Reported model accuracy"
+        "value": "94.85%",
+        "label": "Notebook test accuracy (unscaled)"
       },
       {
         "value": "22",
-        "label": "Crop classes predicted"
+        "label": "Crop classes in dataset"
       },
       {
         "value": "7",
-        "label": "Soil & climate inputs (NPK, temp, humidity, pH, rain)"
+        "label": "Soil & climate inputs"
       }
     ],
-    "lessonsLearned": "Serializing MinMaxScaler alongside Keras model weights prevents training-serving skew during live /predict inference.",
+    "lessonsLearned": "Serializing the fitted scaler and LabelEncoder class mapping alongside model weights is essential to avoid training-serving skew in Flask.",
     "relatedProjectIds": [
       "flight_fare",
       "mlops",
@@ -825,16 +794,16 @@
       },
       {
         "stageNumber": 3,
-        "name": "Feature Scaling & Pipeline Assembly",
+        "name": "Feature Scaling Exploration (StandardScaler)",
         "category": "FEATURE ENGINEERING",
         "tech": [
           "Scikit-Learn",
-          "MinMaxScaler"
+          "StandardScaler"
         ],
         "inputs": "Cleaned 7 agricultural features (N, P, K, temperature, humidity, soil pH, rainfall)",
         "outputs": "Normalized 7-dimensional feature vectors ready for neural network ingestion",
         "responsibility": "Scales diverse feature units (soil pH vs. rainfall) onto a uniform [0, 1] interval.",
-        "engineeringDecision": "Fit MinMaxScaler strictly on training folds and serialized the scaler alongside the model to prevent data leakage."
+        "engineeringDecision": "Explored StandardScaler in notebook preprocessing; the exported Keras model trained directly on raw unscaled feature values."
       },
       {
         "stageNumber": 4,
@@ -845,7 +814,7 @@
           "Keras"
         ],
         "inputs": "Normalized 7-feature training vectors",
-        "outputs": "Trained TensorFlow/Keras 22-class classifier (97% reported model accuracy)",
+        "outputs": "Trained TensorFlow/Keras 22-class classifier (0.9485 notebook test accuracy)",
         "responsibility": "Learns non-linear boundaries between soil nutrients, climate variables, and 22 crop classes.",
         "engineeringDecision": "Trained a multi-layer TensorFlow/Keras classifier rather than yield tonnage regression to recommend optimal crops across 22 classes."
       },
@@ -860,7 +829,7 @@
         "inputs": "7 live soil and climate readings",
         "outputs": "Predicted crop class recommendation",
         "responsibility": "Serves real-time 22-class crop classification via the Flask /predict endpoint.",
-        "engineeringDecision": "Exposed a dedicated /predict Flask route applying the serialized MinMaxScaler prior to Keras inference."
+        "engineeringDecision": "Exposed /predict Flask route loading serialized model.pkl directly."
       },
       {
         "stageNumber": 6,
@@ -890,13 +859,13 @@
       "Streamlit",
       "Python"
     ],
-    "heroImage": "assets/projects/clearview_air_quality.png",
+    "heroImage": "assets/projects/clearview_air_quality.webp",
     "matchmakerKey": "ml_data_environmental",
     "links": {
       "github": "https://github.com/sakethlingerker/ClearView-Interactive-Air-Quality-Insights",
       "demo": "https://air-quality-insight.streamlit.app/"
     },
-    "overview": "An environmental intelligence platform combining Python ETL and Geopandas normalization with Power BI dashboards and a live Streamlit + Plotly explorer tracking 10+ pollutants (PM2.5, PM10, NO2, SO2, CO, O3) across 100+ Indian cities (95% reported data accuracy).",
+    "overview": "An environmental intelligence platform combining Python ETL and Geopandas normalization with Power BI dashboards and a live Streamlit + Plotly explorer tracking 10+ pollutants (PM2.5, PM10, NO2, SO2, CO, O3) across 100+ Indian cities.",
     "problem": "Raw environmental monitoring data across Indian cities is fragmented and hard to interpret for policy and public exploration.",
     "solution": "Built a Python ETL and Geopandas processing pipeline powering Power BI stakeholder dashboards and an interactive Streamlit + Plotly + Matplotlib explorer.",
     "architecture": [
@@ -910,14 +879,13 @@
     "engineeringDecisions": [
       "Data Pipeline: Python, Pandas, NumPy, and Geopandas ETL pipeline normalizing pollutant concentrations across 100+ Indian cities.",
       "Visualization: Power BI dashboards for stakeholder reporting paired with a Streamlit + Plotly + Matplotlib interactive explorer.",
-      "Analytics: Multi-pollutant tracking across 10+ metrics (PM2.5, PM10, NO2, SO2, CO, O3) with 95% reported data accuracy."
+      "Analytics: Multi-pollutant tracking across 10+ metrics (PM2.5, PM10, NO2, SO2, CO, O3)."
     ],
     "keyFeatures": [
       "Multi-pollutant tracking across 10+ metrics (PM2.5, PM10, NO2, SO2, CO, O3)",
       "Coverage across 100+ Indian cities",
       "Power BI & Streamlit + Plotly interactive visualizations",
-      "Geopandas geographic & historical trend aggregation",
-      "95% reported data accuracy"
+      "Geopandas geographic & historical trend aggregation"
     ],
     "techStackDetailed": [
       {
@@ -948,16 +916,16 @@
     "challenges": "Normalizing heterogeneous pollutant station feeds across 100+ Indian cities into consistent time-series datasets.",
     "quantifiableImpact": [
       {
-        "value": "95%",
-        "label": "Reported data accuracy"
-      },
-      {
         "value": "10+",
         "label": "Pollutants tracked"
       },
       {
         "value": "100+",
         "label": "Indian cities covered"
+      },
+      {
+        "value": "Power BI + Web",
+        "label": "Dual analytics delivery"
       }
     ],
     "lessonsLearned": "Gained expertise in spatial-temporal data normalization with Geopandas and dual Power BI / Streamlit analytics delivery.",
@@ -989,7 +957,7 @@
           "NumPy"
         ],
         "inputs": "Raw station records with varying pollutant scales",
-        "outputs": "Cleaned, unit-normalized pollutant time-series (95% reported data accuracy)",
+        "outputs": "Cleaned, unit-normalized pollutant time-series",
         "responsibility": "Cleans missing readings and aligns pollutant units and timestamps across stations.",
         "engineeringDecision": "Standardized pollutant measurements into consistent units to support cross-city comparisons."
       },
@@ -1060,7 +1028,7 @@
       "PyTorch",
       "Computer Vision"
     ],
-    "heroImage": "assets/projects/ai_interior_designer.png",
+    "heroImage": "assets/projects/ai_interior_designer.webp",
     "matchmakerKey": "genai_visual",
     "links": {
       "github": "https://github.com/sakethlingerker/AI-Driven-Virtual-Interior-Designer"
@@ -1212,7 +1180,7 @@
   "flight_fare": {
     "id": "flight_fare",
     "title": "Real-Time Flight Fare Prediction",
-    "subtitle": "Predicts airline ticket prices from route, carrier, and timing features using a Random Forest pipeline (R² = 0.9695 on test data) via Flask.",
+    "subtitle": "Predicts airline ticket prices from route, carrier, and timing features using an ExtraTreesRegressor model (R² = 0.9696 on test data) via Flask.",
     "category": "datascience",
     "isFeatured": false,
     "tags": [
@@ -1221,32 +1189,32 @@
       "Flask",
       "Data Science"
     ],
-    "heroImage": "assets/projects/flight_fare_prediction.png",
+    "heroImage": "assets/projects/flight_fare_prediction.webp",
     "matchmakerKey": "ml_data_financial",
     "links": {
       "github": "https://github.com/sakethlingerker/Flight-Price-Prediction"
     },
-    "overview": "I trained a Scikit-Learn Random Forest regression pipeline on flight booking data to predict ticket prices from airline, route, departure time, duration, and stops (R² = 0.9695 on test data), and served it through a Flask web app.",
+    "overview": "I compared 10 Scikit-Learn regression models on 300,153 flight booking records and saved the top-performing ExtraTreesRegressor (R² = 0.9696, Adj. R² = 0.9696, MAE = 1,839.13 on test data), serving fare estimates through a Flask web app.",
     "problem": "Airline ticket prices shift quickly by route, carrier, and timing, making it hard to estimate a fair fare before booking.",
-    "solution": "I engineered temporal and route features in Scikit-Learn, tuned a Random Forest regressor, and serialized the pipeline behind a Flask prediction endpoint.",
+    "solution": "I applied LabelEncoder and MinMaxScaler preprocessing in Scikit-Learn, benchmarked 10 regressors, and serialized the winning ExtraTreesRegressor (flight_model.pkl) behind a Flask web app.",
     "architecture": [
-      "Raw Flight Telemetry Data Extraction",
-      "Temporal Datetime Feature Engineering",
-      "Scikit-Learn Ensemble Model (Random Forest)",
-      "Flask Web API Real-Time Inference Backend",
+      "Flight Booking Dataset Ingestion (300,153 rows)",
+      "LabelEncoder & MinMaxScaler Preprocessing",
+      "10-Model Benchmark & ExtraTreesRegressor Selection (R² = 0.9696)",
+      "Flask Web Inference Backend",
       "Client Ticket Price Estimation Form"
     ],
     "engineeringDecisions": [
-      "ML Model: Ensemble methods (Scikit-learn) trained on flight data with temporal pattern feature engineering.",
-      "Web Application: Flask backend with HTML/CSS frontend for real-time predictions using pre-trained serialized model.",
-      "Data Processing: Feature extraction from raw flight data including categorical encoding and datetime engineering."
+      "ML Model: Benchmarked 10 regressors in flight_fare_prediction.ipynb; selected ExtraTreesRegressor (R² = 0.9696, MAE = 1,839.13) over KNeighborsRegressor and RandomForestRegressor.",
+      "Preprocessing: Applied LabelEncoder for categorical fields and MinMaxScaler on 70/30 train-test splits.",
+      "Web Application: Flask backend loading serialized flight_model.pkl with an HTML form frontend."
     ],
     "keyFeatures": [
-      "Random Forest regression ensemble (R² = 0.9695 on test data)",
-      "Flask RESTful web application endpoint",
-      "Temporal feature engineering (departure, duration, stops)",
-      "Real-time fare estimation engine",
-      "Serialized Scikit-Learn ColumnTransformer & estimator pipeline"
+      "ExtraTreesRegressor model (R² = 0.9696 on held-out test data)",
+      "10-regressor comparative evaluation in performance1.csv",
+      "LabelEncoder & MinMaxScaler preprocessing",
+      "Flask web application endpoint",
+      "Serialized ExtraTreesRegressor pickle artifact"
     ],
     "techStackDetailed": [
       {
@@ -1269,12 +1237,16 @@
     "challenges": "Handling highly complex cyclical datetime variables (departure time, duration, arrival time) effectively.",
     "quantifiableImpact": [
       {
-        "value": "96.95%",
-        "label": "R² score on test data"
+        "value": "0.9696",
+        "label": "ExtraTreesRegressor test R²"
       },
       {
-        "value": "~20%",
-        "label": "Average cost savings for users"
+        "value": "1,839",
+        "label": "Test MAE (INR)"
+      },
+      {
+        "value": "10 Models",
+        "label": "Benchmarked in notebook"
       }
     ],
     "lessonsLearned": "Reinforced the power of feature engineering over basic model selection in tabular datasets.",
@@ -1312,29 +1284,30 @@
       },
       {
         "stageNumber": 3,
-        "name": "Categorical Encoding & Pipeline Assembly",
+        "name": "Label Encoding & MinMaxScaler Preprocessing",
         "category": "PREPROCESSING",
         "tech": [
           "Scikit-Learn",
-          "OneHotEncoder"
+          "LabelEncoder",
+          "MinMaxScaler"
         ],
         "inputs": "Categorical features (airline, source city, destination city, stops)",
         "outputs": "Transformed, encoded feature matrix ready for regression modeling",
         "responsibility": "Encodes multi-class carrier and routing categories into sparse feature matrices.",
-        "engineeringDecision": "Used Scikit-Learn Pipeline and ColumnTransformer to eliminate data leakage and ensure uniform pre-processing during inference."
+        "engineeringDecision": "Applied LabelEncoder and MinMaxScaler across 9 input features before model benchmarking."
       },
       {
         "stageNumber": 4,
-        "name": "Ensemble Model Training & Hyperparameter Tuning",
+        "name": "10-Model Benchmark & ExtraTreesRegressor Training",
         "category": "MODEL TRAINING",
         "tech": [
-          "Random Forest",
+          "ExtraTreesRegressor",
           "Scikit-Learn"
         ],
         "inputs": "Preprocessed training feature matrices and ticket price labels",
-        "outputs": "Tuned Random Forest regressor achieving R² = 0.9695 on test data",
+        "outputs": "Trained ExtraTreesRegressor achieving R² = 0.9696 on test data",
         "responsibility": "Trains ensemble regressor capturing non-linear interactions between routes, carrier, and timing.",
-        "engineeringDecision": "Tuned Random Forest with RandomizedSearchCV for optimal tree depth and estimators, achieving high predictive accuracy across diverse routes."
+        "engineeringDecision": "Selected ExtraTreesRegressor after benchmarking 10 regressors in performance1.csv (R² = 0.9696, Adj. R² = 0.9696)."
       },
       {
         "stageNumber": 5,
@@ -1368,41 +1341,41 @@
   "polyglot": {
     "id": "polyglot",
     "title": "Polyglot AI – Language Detection System",
-    "subtitle": "Classifies 17+ languages (99%+ reported accuracy) using LinearSVC and 3–5 character n-gram TF-IDF features behind a Flask REST API.",
+    "subtitle": "Classifies 10 languages (86.99% notebook test accuracy) using SGDClassifier and CountVectorizer behind Flask and Streamlit.",
     "category": "ai-ml",
     "isFeatured": false,
     "tags": [
       "NLP",
       "Scikit-Learn",
-      "MultinomialNB",
+      "SGDClassifier",
       "Python"
     ],
-    "heroImage": "assets/projects/polyglot_language_detection.png",
+    "heroImage": "assets/projects/polyglot_language_detection.webp",
     "matchmakerKey": "genai_language",
     "links": {
-      "github": "https://github.com/sakethlingerker/Polyglot-AI"
+      "github": "https://github.com/sakethlingerker/Polyglot-AI-Language-Detection-System"
     },
-    "overview": "I trained a LinearSVC classifier on 3–5 character n-gram TF-IDF features to classify 17+ languages (99%+ reported detection accuracy), and exposed it via a lightweight Flask REST API for multilingual text routing.",
+    "overview": "I trained a Scikit-Learn SGDClassifier on word-level CountVectorizer features across 10 retained languages from Language_Detection.csv (0.8699 notebook test accuracy), paired with deep-translator (GoogleTranslator) in Flask (/detect) and Streamlit interfaces.",
     "problem": "Multilingual applications need fast, lightweight language detection to route incoming text before downstream translation or processing.",
-    "solution": "I trained a LinearSVC model with 3–5 character n-gram TF-IDF features for fast classification across 17+ languages.",
+    "solution": "I trained an SGDClassifier over CountVectorizer bag-of-words features across 10 languages and paired it with deep-translator behind Flask and Streamlit UIs.",
     "architecture": [
-      "Multilingual Corpus Text Ingestion",
-      "Character N-gram TF-IDF Vectorization",
-      "Linear SVM Multilingual Classifier",
-      "REST API Real-Time Endpoint Gateway",
-      "Client Language Classification Response"
+      "Multilingual Corpus Ingestion (10 Retained Languages)",
+      "CountVectorizer Word-Token Feature Extraction",
+      "SGDClassifier 10-Language Classifier (86.99% test accuracy)",
+      "deep-translator English Translation Integration",
+      "Flask (/detect) & Streamlit Web Interfaces"
     ],
     "engineeringDecisions": [
-      "Model: Linear SVM classifier with TF-IDF feature extraction trained on multilingual text corpus spanning 17+ languages.",
-      "API: REST API endpoint for real-time language detection designed for pipeline integration.",
-      "Preprocessing: Text normalization and feature engineering optimized for cross-lingual character patterns."
+      "Model: Scikit-Learn SGDClassifier with word-level CountVectorizer trained on 10 retained languages (after dropping 7 low-sample/mixed scripts in notebook).",
+      "Translation & API: Integrated deep-translator (GoogleTranslator) alongside Flask /detect and Streamlit interfaces.",
+      "Evaluation Caveat: Notebook logged 0.8699 test accuracy with CountVectorizer fit on the full dataset prior to splitting."
     ],
     "keyFeatures": [
-      "99%+ reported detection accuracy across 17+ classes",
-      "3–5 character n-gram TF-IDF vectorization",
-      "17+ international languages supported",
-      "LinearSVC sparse matrix classifier",
-      "Flask REST API real-time detection endpoint"
+      "86.99% (0.8699) notebook test accuracy across 10 languages",
+      "Scikit-Learn SGDClassifier + CountVectorizer pipeline",
+      "10 languages (English, Portuguese, French, Spanish, German, Danish, Italian, Turkish, Arabic, Russian)",
+      "English translation via deep-translator (GoogleTranslator)",
+      "Flask /detect endpoint & Streamlit web UI"
     ],
     "techStackDetailed": [
       {
@@ -1421,16 +1394,16 @@
     "challenges": "Distinguishing between closely related Romance and Slavic languages on very short sentence fragments.",
     "quantifiableImpact": [
       {
-        "value": "99%+",
-        "label": "Reported detection accuracy across 17 classes"
+        "value": "86.99%",
+        "label": "Notebook test accuracy (SGDClassifier)"
       },
       {
-        "value": "LinearSVC",
-        "label": "3–5 char n-gram TF-IDF model"
+        "value": "10",
+        "label": "Retained languages"
       },
       {
-        "value": "17+",
-        "label": "Languages supported"
+        "value": "Flask + UI",
+        "label": "Detection & translation endpoints"
       }
     ],
     "lessonsLearned": "Character n-grams are vastly superior to word tokens when identifying languages with flexible syntax.",
@@ -1442,81 +1415,82 @@
     "architectureStages": [
       {
         "stageNumber": 1,
-        "name": "Multilingual Corpus Ingestion",
+        "name": "10-Language Corpus Filtering",
         "category": "DATA INGESTION",
         "tech": [
           "Pandas",
           "Python"
         ],
-        "inputs": "Raw text samples across 17+ languages (Latin, Cyrillic, Asian, Indic scripts)",
-        "outputs": "Consolidated, labeled multilingual training dataset",
-        "responsibility": "Ingests diverse text corpora representing distinct language families.",
-        "engineeringDecision": "Balanced multilingual datasets across 17+ languages to prevent dominant language bias in classifier decision boundaries."
+        "inputs": "Language_Detection.csv across 17 raw language labels",
+        "outputs": "Filtered dataset retaining 10 languages (7 dropped)",
+        "responsibility": "Loads Language_Detection.csv and filters out 7 languages to focus on 10 target languages.",
+        "engineeringDecision": "Filtered the dataset down to 10 target languages in Copy_of_NLP (1).ipynb and language_detection.py."
       },
       {
         "stageNumber": 2,
-        "name": "Text Normalization & Cleansing",
+        "name": "Train/Test Split & Corpus Prep",
         "category": "PREPROCESSING",
         "tech": [
-          "Python",
-          "Regex"
+          "Scikit-Learn",
+          "Python"
         ],
-        "inputs": "Raw multilingual text strings containing punctuation, URLs, and numbers",
-        "outputs": "Standardized text strings preserving script-specific character sets",
-        "responsibility": "Removes extraneous symbols and digits while strictly preserving language-specific alphabets.",
-        "engineeringDecision": "Preserved unique unicode ranges and diacritical marks essential for accurate low-resource language discrimination."
+        "inputs": "Filtered 10-language text & label series",
+        "outputs": "Train/test text splits",
+        "responsibility": "Splits text samples for classifier training and evaluation.",
+        "engineeringDecision": "Separated training and test slices with train_test_split(random_state=42)."
       },
       {
         "stageNumber": 3,
-        "name": "Character N-Gram & TF-IDF Extraction",
+        "name": "CountVectorizer Feature Extraction",
         "category": "VECTORIZATION",
         "tech": [
           "Scikit-Learn",
-          "TfidfVectorizer"
+          "CountVectorizer"
         ],
-        "inputs": "Cleaned multilingual text samples",
-        "outputs": "High-dimensional character n-gram TF-IDF sparse matrix",
-        "responsibility": "Extracts sub-word character n-gram patterns that generalize across grammar and vocabulary.",
-        "engineeringDecision": "Selected sub-word character n-grams (3-5 characters) over word tokens, allowing accurate language detection even for short fragments."
+        "inputs": "Multilingual text strings",
+        "outputs": "Word-level bag-of-words sparse matrix",
+        "responsibility": "Converts input text into word-frequency token counts via CountVectorizer(analyzer='word').",
+        "engineeringDecision": "Used CountVectorizer word counts (noted in audit: notebook fit vocabulary prior to split; refactoring to train-only char n-grams is tracked)."
       },
       {
         "stageNumber": 4,
-        "name": "Linear SVM Classifier Optimization",
+        "name": "SGDClassifier Training",
         "category": "MODEL TRAINING",
         "tech": [
-          "LinearSVC",
+          "SGDClassifier",
           "Scikit-Learn"
         ],
-        "inputs": "TF-IDF feature matrices and language class labels",
-        "outputs": "Trained Linear Support Vector Classifier across 17+ language classes (99%+ reported accuracy)",
-        "responsibility": "Trains maximum-margin hyperplanes to separate 17+ language classes in high-dimensional space.",
-        "engineeringDecision": "Chose Linear Support Vector Classification for low-latency linear inference on high-dimensional sparse TF-IDF matrices."
+        "inputs": "CountVectorizer sparse matrices and 10 language labels",
+        "outputs": "Trained SGDClassifier achieving 0.8699 notebook test accuracy",
+        "responsibility": "Trains a linear SGDClassifier (alpha=0.001, max_iter=15) across 10 languages.",
+        "engineeringDecision": "Selected SGDClassifier for fast linear training and lightweight pickle serialization (NLP.pkl / language_model.pkl)."
       },
       {
         "stageNumber": 5,
-        "name": "Cross-Lingual Evaluation & Benchmark",
-        "category": "EVALUATION",
+        "name": "English Translation Integration",
+        "category": "TRANSLATION",
         "tech": [
-          "Scikit-Learn",
-          "Classification Metrics"
+          "deep-translator",
+          "GoogleTranslator"
         ],
-        "inputs": "Held-out multilingual test set",
-        "outputs": "Confusion matrix and per-class precision/recall metrics across all 17+ language classes",
-        "responsibility": "Evaluates classification accuracy and validates zero degradation across similar languages.",
-        "engineeringDecision": "Validated model performance on challenging closely-related language pairs (e.g., Spanish vs. Portuguese; Hindi vs. Marathi)."
+        "inputs": "Detected non-English text snippet",
+        "outputs": "Translated English text",
+        "responsibility": "Translates detected input text into English via deep-translator.",
+        "engineeringDecision": "Paired local language classification with GoogleTranslator via deep-translator."
       },
       {
         "stageNumber": 6,
-        "name": "REST API Gateway Deployment",
-        "category": "API DEPLOYMENT",
+        "name": "Flask & Streamlit Deployment",
+        "category": "API & UI",
         "tech": [
-          "Flask REST API",
+          "Flask",
+          "Streamlit",
           "Python"
         ],
-        "inputs": "JSON payload containing arbitrary text snippet",
-        "outputs": "Predicted language ISO code and classification confidence score",
-        "responsibility": "Provides real-time language detection microservice for integration into larger NLP pipelines.",
-        "engineeringDecision": "Built a lightweight Flask REST endpoint designed for plug-and-play integration into multilingual routing pipelines."
+        "inputs": "User text input via web form or /detect POST request",
+        "outputs": "Predicted language label and English translation",
+        "responsibility": "Serves language detection and translation across app.py (Flask /detect) and main.py (Streamlit).",
+        "engineeringDecision": "Provided both a Flask /detect route and a Streamlit UI for interactive testing."
       }
     ]
   },
@@ -1532,7 +1506,7 @@
       "API Integration",
       "HTML5"
     ],
-    "heroImage": "assets/projects/cloudcast_weather.png",
+    "heroImage": "assets/projects/cloudcast_weather.webp",
     "matchmakerKey": "engineering_frontend",
     "links": {
       "github": "https://github.com/sakethlingerker/Cloudcast---Advanced-Weather-Application/",

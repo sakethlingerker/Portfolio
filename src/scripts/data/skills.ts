@@ -101,7 +101,7 @@ export const skillsData: SkillCategory[] = [
       { name: "PyTorch", icon: "devicon-pytorch-original", tier: "core" },
       { name: "LangChain", icon: "fas fa-link", tier: "core" },
       { name: "FAISS", icon: "fas fa-bolt", tier: "core" },
-      { name: "ChromaDB", icon: "fas fa-cubes", tier: "core" },
+      { name: "Sentence-Transformers", icon: "fas fa-cubes", tier: "core" },
       { name: "Scikit-learn", icon: "devicon-python-plain", tier: "core" },
       { name: "TensorFlow", icon: "devicon-tensorflow-original", tier: "foundational" },
       { name: "Hugging Face", icon: "fas fa-robot", tier: "foundational" },
@@ -110,7 +110,7 @@ export const skillsData: SkillCategory[] = [
       {
         id: "enterprise_rag",
         title: "Enterprise-Ready RAG Agent",
-        role: "FAISS / ChromaDB retrieval & page-cited LLM answers",
+        role: "FAISS retrieval & page-cited LLM answers",
       },
       {
         id: "ats_resume",

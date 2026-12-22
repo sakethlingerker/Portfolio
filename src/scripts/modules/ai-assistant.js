@@ -195,6 +195,7 @@ function createWidgetDOM() {
   drawer.setAttribute("aria-modal", "false");
   drawer.setAttribute("aria-label", `${AI_BRAND_NAME} \u2014 ${AI_BRAND_SUBTITLE}`);
   drawer.setAttribute("aria-hidden", "true");
+  drawer.inert = true;
 
   drawer.innerHTML = `
     <div class="ai-drawer-surface">
@@ -361,6 +362,7 @@ export function initPortfolioAI() {
     drawer.classList.toggle("is-open", shouldOpen);
     toggleBtn.classList.toggle("is-open", shouldOpen);
     drawer.setAttribute("aria-hidden", String(!shouldOpen));
+    drawer.inert = !shouldOpen;
     toggleBtn.setAttribute("aria-expanded", String(shouldOpen));
     toggleBtn.setAttribute(
       "aria-label",
@@ -665,6 +667,23 @@ export function initPortfolioAI() {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     sendQuestion(inputField.value);
+  });
+
+  drawer.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab" || !drawer.classList.contains("is-open")) return;
+    const focusables = Array.from(
+      drawer.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter((el) => !el.closest("[hidden]") && el.getClientRects().length > 0);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
   });
 
   window.addEventListener("keydown", (e) => {
