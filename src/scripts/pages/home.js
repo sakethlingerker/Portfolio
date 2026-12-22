@@ -44,27 +44,12 @@ async function initHomePage() {
 
 function initBootPreloader() {
   const bootScreen = document.querySelector(".boot");
-  if (!bootScreen) {
-    document.body.classList.add("hero-ready");
-    window.dispatchEvent(new CustomEvent("hero:ready"));
-    return;
-  }
-
-  const hideBoot = () => {
-    if (bootScreen.classList.contains("boot-hidden")) return;
-    bootScreen.classList.add("boot-hidden");
+  if (!bootScreen || bootScreen.classList.contains("boot-hidden") || document.documentElement.classList.contains("splash-skip")) {
     document.body.classList.remove("preloader-active");
-    document.body.classList.add("hero-ready");
-    window.dispatchEvent(new CustomEvent("hero:ready"));
-    setTimeout(() => {
-      bootScreen.style.display = "none";
-    }, 700);
-  };
-
-  if (document.readyState === "complete") {
-    setTimeout(hideBoot, 200);
-  } else {
-    window.addEventListener("load", () => setTimeout(hideBoot, 200));
+    if (!document.body.classList.contains("hero-ready")) {
+      document.body.classList.add("hero-ready");
+      window.dispatchEvent(new CustomEvent("hero:ready"));
+    }
   }
 }
 

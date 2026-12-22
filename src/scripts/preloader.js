@@ -1,54 +1,125 @@
 /**
- * Preloader Logic
- * Handles the full-screen loading animation lifecycle.
+ * Preloader / Intro Splash Logic
+ * Plays at most once per browser session, skips for prefers-reduced-motion,
+ * and allows instant dismissal via click/tap or Escape.
  */
 
+const SPLASH_SEEN_KEY = "splashSeen";
+
+function hasSeenSplash() {
+  try {
+    return window.sessionStorage.getItem(SPLASH_SEEN_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markSplashSeen() {
+  try {
+    window.sessionStorage.setItem(SPLASH_SEEN_KEY, "1");
+  } catch {
+    // Ignore storage errors in private/restricted browsing contexts
+  }
+}
+
 (function initPreloader() {
-  const preloader = document.getElementById('preloader') || document.querySelector('.boot');
-  
-  if (!preloader) return;
+  const preloader = document.getElementById("preloader") || document.querySelector(".boot");
+  const prefersReduced =
+    typeof window !== "undefined" &&
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // 1. Lock scrolling immediately
-  document.body.classList.add('preloader-active');
+  const signalHeroReady = () => {
+    document.body.classList.remove("preloader-active");
+    document.body.classList.add("hero-ready");
+    window.dispatchEvent(new CustomEvent("hero:ready"));
+  };
 
-  // 2. Define removal function
-  const removePreloader = () => {
-    if (preloader.classList.contains('slide-out') || preloader.classList.contains('boot-hidden')) return;
-
-    preloader.classList.add('slide-out');
-    preloader.classList.add('boot-hidden');
-    
-    // Immediately unlock and signal hero readiness as preloader slides out
-    document.body.classList.remove('preloader-active');
-    document.body.classList.add('hero-ready');
-    window.dispatchEvent(new CustomEvent('hero:ready'));
-
-    // Wait for transition to finish (matches CSS 0.8s)
-    setTimeout(() => {
-      if (typeof preloader.remove === 'function') {
+  if (!preloader || prefersReduced || hasSeenSplash()) {
+    markSplashSeen();
+    document.documentElement.classList.add("splash-skip");
+    if (preloader) {
+      preloader.classList.add("slide-out", "boot-hidden");
+      preloader.style.display = "none";
+      if (typeof preloader.remove === "function") {
         preloader.remove();
-      } else {
-        preloader.style.display = 'none';
       }
-    }, 800);
-  };
-
-  // 3. Listen for window load (all assets loaded)
-  const onReady = () => {
-    setTimeout(removePreloader, 400); 
-  };
-
-  if (document.readyState === 'complete') {
-    onReady();
-  } else {
-    window.addEventListener('load', onReady);
+    }
+    signalHeroReady();
+    return;
   }
 
-  // Fallback: If load event doesn't fire within 6 seconds, remove anyway
-  setTimeout(() => {
-    if (document.body.classList.contains('preloader-active')) {
-      removePreloader();
-    }
-  }, 6000);
+  let dismissed = false;
+  let loadTimerId = null;
+  let fallbackTimerId = null;
 
+  // Record session view immediately so repeat homepage visits in this session skip the splash
+  markSplashSeen();
+  document.body.classList.add("preloader-active");
+
+  const cleanupListeners = () => {
+    preloader.removeEventListener("click", handleInstantDismiss);
+    window.removeEventListener("keydown", handleKeyDown);
+  };
+
+  const finalizeRemoval = () => {
+    if (typeof preloader.remove === "function") {
+      preloader.remove();
+    } else {
+      preloader.style.display = "none";
+    }
+  };
+
+  const removePreloader = (immediate = false) => {
+    if (dismissed) return;
+    dismissed = true;
+
+    if (loadTimerId) clearTimeout(loadTimerId);
+    if (fallbackTimerId) clearTimeout(fallbackTimerId);
+    cleanupListeners();
+    markSplashSeen();
+
+    if (immediate) {
+      preloader.style.transition = "none";
+      preloader.classList.add("slide-out", "boot-hidden");
+      preloader.style.display = "none";
+      signalHeroReady();
+      finalizeRemoval();
+      return;
+    }
+
+    preloader.classList.add("slide-out", "boot-hidden");
+    signalHeroReady();
+    setTimeout(finalizeRemoval, 700);
+  };
+
+  const handleInstantDismiss = () => {
+    removePreloader(true);
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Escape") {
+      removePreloader(true);
+    }
+  };
+
+  preloader.addEventListener("click", handleInstantDismiss);
+  window.addEventListener("keydown", handleKeyDown);
+
+  const onReady = () => {
+    loadTimerId = setTimeout(() => removePreloader(false), 350);
+  };
+
+  if (document.readyState === "complete") {
+    onReady();
+  } else {
+    window.addEventListener("load", onReady, { once: true });
+  }
+
+  // Fallback: if load event stalls, dismiss cleanly anyway
+  fallbackTimerId = setTimeout(() => {
+    if (!dismissed) {
+      removePreloader(false);
+    }
+  }, 5000);
 })();
